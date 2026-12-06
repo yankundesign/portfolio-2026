@@ -199,7 +199,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink-soft);
   /* Visual alignment — mono caps sit a hair below the serif baseline. */
@@ -218,8 +218,9 @@
 
 .colophonLine {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
-  letter-spacing: 0.1em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink-soft);
   margin: 0;

@@ -14,17 +14,18 @@
 
 .dt {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 .dd {
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  font-weight: 300;
-  line-height: 1.6;
+  font-family: var(--font-reading);
+  font-size: var(--text-aside);
+  font-weight: var(--weight-aside);
+  line-height: var(--leading-aside);
   color: var(--ink);
   margin: 0;
   display: flex;
@@ -32,8 +33,10 @@
   gap: 0 0.45rem;
 }
 
+/* At 20% ink the dots vanished and the roles read as one run of words. */
 .sep {
-  color: var(--ink-muted);
+  color: var(--ink-soft);
+  opacity: 0.6;
 }
 
 @media (max-width: 560px) {

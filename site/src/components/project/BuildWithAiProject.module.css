@@ -2,9 +2,10 @@
   max-width: 78em;
   margin: 0 auto;
   padding: 0 1px;
-  --build-body-xs: clamp(0.9375rem, 1vw, 1rem);
-  --build-body-sm: clamp(1rem, 1.1vw, 1.0625rem);
-  --build-body-md: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  /* Three steps of the reading face (tokens.css): aside, body, lead. */
+  --build-body-xs: var(--text-aside);
+  --build-body-sm: var(--text-reading);
+  --build-body-md: var(--text-reading-lead);
 }
 
 @media (min-width: 1920px) {
@@ -72,7 +73,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--chrome-tracking);
   line-height: 1.35;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -91,17 +92,20 @@
 .stackItem p,
 .closingText,
 .contributionList p {
-  font-family: var(--font-body);
+  font-family: var(--font-reading);
   font-size: var(--build-body-sm);
-  font-weight: 300;
-  line-height: 1.55;
+  font-weight: var(--weight-reading);
+  line-height: 1.65;
+  max-width: var(--measure-reading);
   color: var(--ink);
   margin: 0;
+  text-wrap: pretty;
 }
 
 .indexText {
   font-size: var(--build-body-xs);
-  line-height: 1.5;
+  font-weight: var(--weight-aside);
+  line-height: var(--leading-aside);
   margin-top: 0.7rem;
 }
 
@@ -140,7 +144,7 @@
 
 .toolIntro {
   font-size: var(--build-body-md);
-  line-height: 1.5;
+  line-height: var(--leading-reading-lead);
   max-width: 25em;
 }
 
@@ -170,14 +174,16 @@
 
 .metaText {
   font-size: var(--build-body-xs);
-  line-height: 1.45;
+  font-weight: var(--weight-aside);
+  line-height: var(--leading-aside);
 }
 
 .textLink {
   width: fit-content;
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink);
   text-decoration: none;
@@ -225,7 +231,8 @@
 
 .stepText {
   font-size: var(--build-body-xs);
-  line-height: 1.55;
+  font-weight: var(--weight-aside);
+  line-height: var(--leading-aside);
   margin-top: 0.75rem;
 }
 
@@ -247,10 +254,11 @@
 .learningList li {
   position: relative;
   padding-left: 1.2rem;
-  font-family: var(--font-body);
+  max-width: var(--measure-reading);
+  font-family: var(--font-reading);
   font-size: var(--build-body-sm);
-  font-weight: 300;
-  line-height: 1.55;
+  font-weight: var(--weight-reading);
+  line-height: 1.65;
   color: var(--ink);
 }
 
@@ -258,7 +266,7 @@
   content: '';
   position: absolute;
   left: 0;
-  top: 0.78em;
+  top: 0.82em;
   width: 0.45rem;
   height: 1px;
   background: var(--ink);
@@ -294,7 +302,7 @@
 
 .nextText {
   font-size: var(--build-body-md);
-  line-height: 1.5;
+  line-height: var(--leading-reading-lead);
   color: var(--ink-soft);
 }
 
@@ -380,8 +388,9 @@
 .methodItem::before {
   content: counter(method, decimal-leading-zero);
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
-  letter-spacing: 0.16em;
+  letter-spacing: var(--chrome-tracking);
   color: var(--ink-soft);
   padding-top: 0.42rem;
   grid-row: 1 / span 2;
@@ -448,8 +457,9 @@
   flex-wrap: wrap;
   gap: 0 0.5rem;
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
-  letter-spacing: 0.1em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink-soft);
   margin: 0;

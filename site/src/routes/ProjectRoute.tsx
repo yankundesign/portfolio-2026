@@ -5,8 +5,10 @@ import ChaiNotebook from '../components/project/ChaiNotebook';
 import ControlHubAgenticProject from '../components/project/ControlHubAgenticProject';
 import ControlHubAgenticNotebook from '../components/project/ControlHubAgenticNotebook';
 import SapFieldglassProject from '../components/project/SapFieldglassProject';
+import SapFieldglassNotebook from '../components/project/SapFieldglassNotebook';
 import BuildWithAiProject from '../components/project/BuildWithAiProject';
 import EbbProject from '../components/project/EbbProject';
+import EbbNotebook from '../components/project/EbbNotebook';
 import Grain from '../components/shared/Grain';
 import { projects } from '../data/projects';
 import styles from './ProjectRoute.module.css';
@@ -15,7 +17,9 @@ import styles from './ProjectRoute.module.css';
  * /works/:slug — project detail route.
  *
  * CHAI, Control Hub Agentic, Build with AI, SAP Fieldglass, and Ebb have
- * bespoke layouts. Other projects render a stub with the canvas-card info.
+ * bespoke layouts. CHAI, Control Hub Agentic, Ebb and SAP Fieldglass share
+ * the notebook layout (NotebookCase.tsx); their older pages stay at ?v=3.
+ * Other projects render a stub with the canvas-card info.
  *
  * /works/smart-search was retired in canvas v0.7 — the slug now resolves to
  * the 404 stub. Smart Search remains a proof beat *inside* the CHAI case
@@ -76,10 +80,12 @@ export default function ProjectRoute() {
 
   if (externalUrl) return null;
 
-  // The notebook case studies (Control Hub Workflows, CHAI) carry their own
-  // running head, back link included. Their v3 pages stay at ?v=3.
+  // The notebook case studies (Control Hub Workflows, CHAI, SAP Fieldglass)
+  // carry their own running head, back link included. Their older pages stay
+  // at ?v=3.
   const v3 = new URLSearchParams(location.search).get('v') === '3';
-  const ownsHead = (slug === 'control-hub-agentic' || slug === 'chai') && !v3;
+  const ownsHead =
+    (slug === 'control-hub-agentic' || slug === 'chai' || slug === 'sap-fieldglass' || slug === 'ebb') && !v3;
 
   return (
     <div className={styles.page}>
@@ -102,9 +108,9 @@ export default function ProjectRoute() {
         ) : slug === 'build-with-ai' ? (
           <BuildWithAiProject />
         ) : slug === 'sap-fieldglass' ? (
-          <SapFieldglassProject />
+          v3 ? <SapFieldglassProject /> : <SapFieldglassNotebook backTo={backToWorks} />
         ) : slug === 'ebb' ? (
-          <EbbProject />
+          v3 ? <EbbProject /> : <EbbNotebook backTo={backToWorks} />
         ) : project ? (
           <ProjectStub project={project} />
         ) : (

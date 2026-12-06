@@ -56,6 +56,15 @@
   background-size: auto;
 }
 
+/* Wash (Ebb): its own watercolour. */
+.field[data-tone='wash'] .scrim {
+  background: var(--paper-soft) url('/images/ebb/wash.webp') center / cover no-repeat;
+}
+
+.field[data-tone='wash'] .screen {
+  background: var(--paper);
+}
+
 .field[data-tone='haze'] .scrim::before,
 .field[data-tone='haze'] .scrim::after,
 .field[data-tone='vellum'] .scrim::after {
@@ -177,8 +186,9 @@
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   white-space: nowrap;
   box-shadow: 0 6px 16px rgba(8, 14, 34, 0.3);
@@ -187,7 +197,8 @@
 
 .field[data-tone='paper'] .close > span,
 .field[data-tone='bare'] .close > span,
-.field[data-tone='vellum'] .close > span {
+.field[data-tone='vellum'] .close > span,
+.field[data-tone='wash'] .close > span {
   background: var(--ink-lift);
   color: var(--paper);
 }

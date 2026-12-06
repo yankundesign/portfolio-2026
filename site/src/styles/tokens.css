@@ -42,6 +42,23 @@
   --font-display: 'Fraunces', serif;
   --font-body: 'Fraunces', serif;
   --font-mono: 'JetBrains Mono', monospace;
+  /* Reading face: the case studies' running prose (2026-12-06). Geist, to one
+   * spec: weight 330 at 16px on 28.5px. Fraunces keeps every title, claim and
+   * quote there; the homepage, About and CV keep Fraunces for body too. The
+   * works page's raised plate sets its summary and figure labels in it.
+   * --measure-reading caps a line at about 70 characters (Geist averages
+   * 0.45em a character). Asides are margin notes and other short-line text:
+   * a narrow column takes tighter leading and a little more weight. */
+  --font-reading: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  --text-reading: 1rem;            /* 16px */
+  --leading-reading: 1.78125;      /* 28.5px */
+  --weight-reading: 330;
+  --measure-reading: 33rem;        /* 528px */
+  --text-reading-lead: 1.125rem;   /* 18px, an opening paragraph */
+  --leading-reading-lead: 1.6667;  /* 30px */
+  --text-aside: 0.9375rem;         /* 15px */
+  --leading-aside: 1.6;            /* 24px */
+  --weight-aside: 350;
   /* --font-hand (Caveat) removed in v0.4 — handwriting is not part of the
    * Swiss editorial plate register. */
 
@@ -131,6 +148,12 @@
   --plate-margin: 40px;                        /* chrome inset from viewport on desktop */
   --plate-margin-tablet: 24px;
   --plate-margin-mobile: 16px;
+}
+
+/* A phone's line is about 45 characters, and a short line takes less leading:
+ * 27px in place of 28.5px. */
+@media (max-width: 719px) {
+  :root { --leading-reading: 1.6875; }
 }
 
 /* Browsers without linear() easing get the nearest curve without the overshoot. */

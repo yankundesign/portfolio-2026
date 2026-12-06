@@ -59,7 +59,9 @@ export const chapters: readonly Chapter[] = [
 export const context = {
   lede: 'Control Hub is where Webex admins configure services, monitor usage and troubleshoot devices. In June 2024 the team introduced the first cut of the Control Hub AI Assistant, CHAI: a help-only chatbot inside the console.',
   roadmapLabel: 'The roadmap',
-  roadmap: 'I framed the roadmap around three jobs: find information, understand what’s happening, fix problems. The hard question was no longer what else the assistant could do. It was how to make it legible enough for admins to trust.',
+  /* One paragraph, split: its first sentence is the title. */
+  roadmapTitle: 'I framed the roadmap around three jobs: find information, understand what’s happening, fix problems.',
+  roadmap: 'The hard question was no longer what else the assistant could do. It was how to make it legible enough for admins to trust.',
 } as const;
 
 /** The roadmap as a drawing: three jobs, then agentic AI. Each job is a chapter of this page. */
@@ -76,7 +78,15 @@ export const roadmapNext = {
 } as const;
 
 export const evolution = {
-  lede: 'CHAI 1.0 was a basic Q&A assistant: static prompts, no thread history, answers detached from the page around them. For 2.0, I led the redesign around threads, better suggested prompts and one interaction language.',
+  /* The chapter's two paragraphs, set as its three releases. The sentences
+     are the paragraphs' own; "That exposed the bigger problem:" was cut from
+     the front of the line that now opens the chapter. */
+  lede: 'The more capable CHAI became, the less obvious it was what to ask it.',
+  releases: [
+    { word: '1.0', text: 'A basic Q&A assistant: static prompts, no thread history, answers detached from the page around them.' },
+    { word: '2.0', text: 'I led the redesign around threads, better suggested prompts and one interaction language.' },
+    { word: '3.0', text: 'I stopped treating the assistant as one blank box. Clearer entry points and skills meet admins where they already work.' },
+  ],
   board: {
     screens: [
       {
@@ -89,7 +99,6 @@ export const evolution = {
     caption: 'CHAI 1.0 → 2.0 · 2024.07 → 2025.05 · 1.0 not my design',
     tone: 'bare',
   } satisfies Board,
-  turn: 'That exposed the bigger problem: the more capable CHAI became, the less obvious it was what to ask it. In 3.0 I stopped treating the assistant as one blank box. Clearer entry points and skills meet admins where they already work.',
   boards: [
     {
       screens: [
@@ -116,7 +125,10 @@ export const evolution = {
 
 export const find = {
   lede: 'Search was already where admins went when they didn’t know where a setting lived. So I put AI there: a natural-language query returns the right setting, with enough context to decide.',
-  call: 'The design call was the handoff. Suggested questions sit inside the search result, and clicking one opens CHAI with the search context intact. Search became an entry point, not a dead end.',
+  callLabel: 'The handoff',
+  /* One paragraph, split: its last sentence is the title. */
+  callTitle: 'Search became an entry point, not a dead end.',
+  call: 'The design call was the handoff. Suggested questions sit inside the search result, and clicking one opens CHAI with the search context intact.',
   board: {
     screens: [
       {
@@ -149,7 +161,9 @@ export const understand = {
     caption: 'Report analysis · the Assistant opened on one report · shipped',
   } satisfies Board,
   acrossLabel: 'Across reports',
-  across: 'Then the model learned to read across reports, so the entry grew: the Reports page got its own way in. It only grew once the context was reliable.',
+  /* One paragraph, split: its last sentence is the title. */
+  acrossTitle: 'It only grew once the context was reliable.',
+  across: 'Then the model learned to read across reports, so the entry grew: the Reports page got its own way in.',
   acrossBoard: {
     screens: [
       {
@@ -179,6 +193,7 @@ export const understand = {
     tone: 'paper',
   } satisfies Board,
   reportsLabel: 'AI reports',
+  /* The sentence is the title; the note on trust is its text. */
   reports: 'Custom reports flipped the workflow: describe the report you want, and CHAI builds it.',
   reportsNote: 'The report itself is the trust mechanism: metrics, filters and schedule to review before committing.',
   reportsBoard: {
@@ -224,7 +239,9 @@ export const outcome = {
   text: 'Over that period, I redesigned CHAI from a help-only chatbot into entry points across search, reports, dashboards and devices.',
   scope: 'The figure covers CHAI across Control Hub. It doesn’t isolate any one feature.',
   nextLabel: 'What came next',
-  next: 'Enterprise AI can’t depend on one blank input and a perfect prompt. It needs context, clear entry points, and a way to show how it got there. The agentic work picks up from there.',
+  /* One paragraph, split: its first sentence is the title. */
+  nextTitle: 'Enterprise AI can’t depend on one blank input and a perfect prompt.',
+  next: 'It needs context, clear entry points, and a way to show how it got there. The agentic work picks up from there.',
 } as const;
 
 export const credits = v3Credits;

@@ -16,7 +16,8 @@ import {
 import layout from './ReadingLayout.module.css';
 
 /**
- * Ebb — source-locked iOS case study.
+ * Ebb — source-locked iOS case study. The older page, kept at ?v=3: the
+ * live page is EbbNotebook.tsx, which sets this page's text on the fold.
  *
  * It follows the established project-detail chapter structure with a shorter,
  * product-forward cadence. Breath patterns and the setup guide are the two
@@ -139,7 +140,7 @@ export default function EbbProject() {
           <span aria-hidden="true" className={layout.sep}>·</span>
           <span>First build in two weeks, with Claude &amp; Codex</span>
           <span aria-hidden="true" className={layout.sep}>·</span>
-          <span>Typeset in Fraunces &amp; JetBrains Mono</span>
+          <span>Typeset in Fraunces, Geist &amp; JetBrains Mono</span>
         </p>
       </footer>
     </article>

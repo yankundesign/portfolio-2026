@@ -8,7 +8,8 @@ export interface LayersDiagramProps {
   builtOn: string;
   platform: { title: string; label: string };
   notBuilt: { title: string; label: string; note: string };
-  caption: string;
+  /** Under the drawing. Leave it out where the layout labels the drawing itself. */
+  caption?: string;
 }
 
 /**
@@ -74,7 +75,7 @@ export default function LayersDiagram({
           <p className={styles.note}>{notBuilt.note}</p>
         </div>
       </div>
-      <figcaption className={styles.caption}>{caption}</figcaption>
+      {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
     </RevealOnScroll>
   );
 }

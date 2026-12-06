@@ -61,8 +61,9 @@
 
 .caps {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 13px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   fill: var(--ink);
 }
@@ -133,6 +134,7 @@
   gap: 0.6rem;
   margin: 2rem 0 0;
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -141,6 +143,7 @@
 
 .caption {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
   letter-spacing: 0.08em;
   color: var(--ink-soft);

@@ -219,7 +219,7 @@ export default function BuildWithAiProject() {
         <p className={styles.colophonLine}>
           <span>fig. 03 of iv</span>
           <span aria-hidden="true" className={styles.sep}>·</span>
-          <span>Typeset in Fraunces &amp; JetBrains Mono</span>
+          <span>Typeset in Fraunces, Geist &amp; JetBrains Mono</span>
         </p>
       </footer>
     </article>

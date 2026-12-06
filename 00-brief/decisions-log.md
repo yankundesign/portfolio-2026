@@ -4,6 +4,43 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-06 · Geist for case-study reading text (adopted, not yet deployed)
+
+**Decision:** The case studies' running prose is Geist: weight 330, 16px on 28.5px (Yankun's setting from the prototype's tuner). All five: Control Hub Workflows, CHAI, SAP Fieldglass, Ebb, Build with AI, and the v3 pages through the shared components. Fraunces keeps every title, claim, quote, chapter word and drawing label. The homepage, works page, About and CV are unchanged, pixel for pixel, and never load the Geist file.
+
+**The system (tokens.css):**
+- `--font-reading`, `--text-reading` 16px, `--leading-reading` 28.5px (27px on phones, where a line is about 45 characters), `--weight-reading` 330.
+- `--measure-reading` 33rem. At 16px the notebook's six-column text track ran past 90 characters a line, and the older layouts' reading column past 110. Text now stops at about 70; plates and boards keep the full column.
+- Lead (older layouts' opening paragraph): 18px on 30px. Asides (margin notes, contents lines, credits): 15px on 24px at 350. A narrow column takes tighter leading.
+
+**Mono labels on case studies:** 12px, weight 400, tracked 0.08em (were 11px, mostly weight 300, tracked 0.12–0.2em). A label takes the same length of line with larger, firmer letters. Set once on `.page` in `ProjectRoute.module.css` (`--text-caption`, `--chrome-tracking`); 75 label rules now read those tokens.
+
+**Hierarchy and spacing changes made with it:**
+- CHAI, Find: 86% and 14% are set as figures (Fraunces, the chapter-word size) with the sentence as their label. They were 11px mono kickers. Workflows' outcome labels are words and stay kickers.
+- A drawing's caption stays with the drawing: the paragraph after "Should we pause?"'s drawing stands further off than the caption does.
+- Margin labels sit on the first baseline of the paragraph beside them; on phones they stack with space under them.
+- Credits: the dots between roles were 20% ink and vanished. Now ink-soft at 60%.
+- Ebb's App Store button was the page's one system-font element. Now Geist 500.
+- Colophon lines read "Typeset in Fraunces, Geist & JetBrains Mono".
+
+**Loading:** Geist is not preloaded with the homepage's faces. `index.html` asks for it early on `/works/` pages only. Until it arrives, text sets in a local sans scaled to Geist's width (`Geist Fallback`, size-adjust 103.7%), so lines hold their breaks.
+
+**Works page, later the same day:** the raised plate's notes follow the case studies, and were then rebuilt for hierarchy (Yankun: the title was unclear, the summary competed with it, the figures were the largest type and said the least, and the foot read like everything above it). Four levels now, read in order:
+1. The title: Fraunces 350 at 3.4cqh (26px at a 756px spread; it was 16px), flush with the plate's left edge, the year in mono on its baseline. The number is gone from the notes; the band beside it carries it.
+2. The summary: Geist 350, 14px on 22.4px (Yankun's size; the aside's weight and leading), roman, the column's full width. It was Fraunces italic at 18px.
+3. The figures: a ledger under a hairline. Each row is the figure (Fraunces, 18px; it was 35px) and, on its baseline, what it measures (Geist 350, 12.5px, ink-soft). The figure's column is one width for every project. They were two columns of display figures.
+4. The facts: unchanged, mono on the page's foot. With the rest re-scaled it is the only small caps line near the bottom, so it reads as the foot.
+
+Every project's notes now end at the same height, about where the contents end on the left page. The facts stay on the foot from a 520px spread to a 907px one. The works page fetches Geist when the book is first opened (`loadPlates`); the homepage still never asks for it. The contents rows' captions and the phone list are still Fraunces.
+
+**Not changed, needs Yankun:** `buildWithAiContent.ts` line 246 says "Two colors, Fraunces and JetBrains Mono". That is case-study copy, so it was left as written.
+
+**How it got here:** the trial prototype, `03-prototype-explore/geist-body-agentic/index.html` (a static render of the Workflows page with a Fraunces / Geist switch and a tuner). Its first defaults matched Fraunces by measurement (size ×0.94, the same line length; weight 330, the same ink). Yankun tuned it down to 16px / 28.5px. The prototype's Fraunces mode uses the live page's own DOM and CSS; only its first screen was compared pixel for pixel.
+
+**Files:** Geist variable roman and italic from Vercel's `geist` package (v1.9.2, OFL), subset to Latin: `site/public/fonts/geist-latin.woff2` (32 KB) and `geist-italic-latin.woff2` (34 KB). No npm dependency.
+
+---
+
 ## 2026-11-16 · Case-study boards: Haze for Workflows, Vellum for CHAI
 
 **Decision:** The boards behind the screens leave the cover's navy cloth. Each case study has one ground:

@@ -246,7 +246,7 @@ export default function ControlHubAgenticProject() {
         <p className={layout.colophonLine}>
           <span>fig. 02 of iv</span>
           <span aria-hidden="true" className={layout.sep}>·</span>
-          <span>Typeset in Fraunces &amp; JetBrains Mono</span>
+          <span>Typeset in Fraunces, Geist &amp; JetBrains Mono</span>
         </p>
       </footer>
     </article>

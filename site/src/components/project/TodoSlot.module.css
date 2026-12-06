@@ -15,8 +15,9 @@
 
 .label {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink-soft);
   margin: 0;
@@ -44,7 +45,7 @@
 }
 
 .hint {
-  font-family: var(--font-body);
+  font-family: var(--font-reading);
   font-size: 0.95rem;
   line-height: 1.55;
   color: var(--ink-soft);
@@ -54,6 +55,7 @@
 
 .ref {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   color: var(--ink-soft);

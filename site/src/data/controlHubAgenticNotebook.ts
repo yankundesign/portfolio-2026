@@ -61,16 +61,29 @@ export const chapters: readonly Chapter[] = [
 ];
 
 export const task = {
-  lede: 'After CHAI, the team wanted a north star for agentic AI in Control Hub. My part was to make it concrete enough to decide on.',
-  ticketFrom: 'The ticket · Francis, a Firefighter in our research',
+  brief: 'After CHAI, the team wanted a north star for agentic AI in Control Hub. My part was to make it concrete enough to decide on.',
+  ticketLabel: 'The ticket',
+  ticketFrom: 'Francis, a Firefighter in our research',
   cost: 'It sounds like one click. It isn’t: twelve screens, four stops, done between interruptions. More than 60% of reported top-task time goes to upkeep like this (a directional figure), and a miss breaks a line for someone else.',
-  diagramCaption: 'One task, then every page and tab: the manual path',
+  /* The drawing's caption, set over it as its label. */
+  pathLabel: 'By hand · 12 screens, 4 stops',
 } as const;
 
 export const answer = {
-  lede: 'It’s the run at the top of this page. Francis picks the task in the Assistant he already uses and names the two devices. He reads a four-step plan. Nothing changes until he runs it. The summary says what changed: ATA-2 matches ATA-1.',
+  lede: 'It’s the run at the top of this page.',
+  /* The run as its steps, in the layer drawing's words (Ask → Plan → Run →
+     Report; approving is the Run button). Each line is a sentence of the old
+     paragraph, unchanged. */
+  steps: [
+    { word: 'Ask', text: 'Francis picks the task in the Assistant he already uses and names the two devices.' },
+    { word: 'Plan', text: 'He reads a four-step plan.' },
+    { word: 'Run', text: 'Nothing changes until he runs it.' },
+    { word: 'Report', text: 'The summary says what changed: ATA-2 matches ATA-1.' },
+  ],
   engineLabel: 'The engine',
-  engine: 'Every step the Assistant runs is built here, in the workflow builder, once per task. The Assistant is what admins see. The builder is the engine behind it.',
+  /* One paragraph, split: its last two sentences are the title. */
+  engineTitle: 'The Assistant is what admins see. The builder is the engine behind it.',
+  engine: 'Every step the Assistant runs is built here, in the workflow builder, once per task.',
   board: {
     screens: [
       {
@@ -273,11 +286,15 @@ export const research = {
   text: 'Trust builds over time, and the tasks worth doing first were high value and low risk. This finding turned the work.',
 } as const;
 
+/* Two paragraphs, each split into a title (left page) and its text (right
+   page). The sentences are unchanged. */
 export const turn = {
   phrase: 'Should we pause?',
   from: 'The PM, after the Agent Builder news',
-  text: 'Cloud Control, the platform above Control Hub, was building its own Agent Builder. Our agent work looked redundant. I didn’t argue in the abstract. I answered with a model.',
-  call: 'Their builder was Cloud Control’s to build. How an admin asks, checks and approves was still ours. The PM and engineering agreed, so we built our own instead of waiting.',
+  answer: 'I didn’t argue in the abstract. I answered with a model.',
+  text: 'Cloud Control, the platform above Control Hub, was building its own Agent Builder. Our agent work looked redundant.',
+  call: 'Their builder was Cloud Control’s to build. How an admin asks, checks and approves was still ours.',
+  agreed: 'The PM and engineering agreed, so we built our own instead of waiting.',
   tradeoff: 'Admins give up full autonomy. Fine for now: they’re still learning what AI can do.',
   diagramCaption: 'The agent that decides, dropped · the steps the admin checks, kept',
 } as const;

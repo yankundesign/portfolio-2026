@@ -7,7 +7,8 @@ export interface TaskPathDiagramProps {
   request: string;
   /** The four stops along the manual path, in order. */
   stops: readonly string[];
-  caption: string;
+  /** Under the drawing. Leave it out where the layout labels the drawing itself. */
+  caption?: string;
   /** The section's opening (header, prose), set in the text column above the request. */
   children?: ReactNode;
   /**
@@ -108,7 +109,7 @@ export default function TaskPathDiagram({
             ))}
           </ol>
         </div>
-        <figcaption className={styles.caption}>{caption}</figcaption>
+        {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
       </RevealOnScroll>
   );
 

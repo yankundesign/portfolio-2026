@@ -52,6 +52,7 @@ Paper grain: subtle SVG noise at ~6% opacity, fixed to viewport, multiply blend 
 |---|---|---|---|
 | Display | Fraunces | 300, 400, 500 | `opsz` variable axis. Use 144 for headlines, 36–72 for subheads. Slight negative tracking at display sizes. |
 | Body | Fraunces | 300, 400 italic | 18px / 1.55 line-height for essay body. Italic for emphasis and taglines. |
+| Case-study reading text | Geist | 330 (asides 350) | Added 2026-12-06. Running prose in the case studies only: 16px / 28.5px, lines held to 33rem (about 70 characters). Margin notes and credits 15px / 24px. Fraunces keeps every title, claim and quote; the homepage, About and CV keep Fraunces for body. The works page's raised plate sets its summary (14px, the aside's weight and leading) and figure labels in it, scaled with the book. |
 | Metadata | JetBrains Mono | 300, 400 | 10–12px. Tracked 0.1–0.15em. Uppercase for labels, mixed-case for data. |
 | Marginalia (v1) | Caveat | 400, 500 | Handwriting stand-in. Swap for real handwriting before ship. |
 
@@ -61,7 +62,8 @@ Paper grain: subtle SVG noise at ~6% opacity, fixed to viewport, multiply blend 
 - Display M (section heads): 32–40px
 - Body large (essay lead): 22px / 1.5
 - Body (essay): 18px / 1.55
-- Caption / metadata: 11–12px, tracked 0.1em
+- Case-study reading text: Geist 16px / 28.5px (lead 18px / 30px, asides 15px / 24px)
+- Caption / metadata: 11–12px, tracked 0.1em. On case studies: 12px, weight 400, tracked 0.08em
 
 **Rules:**
 - One display voice per page. No mixing weights in a single headline unless for deliberate emphasis (italic word in a roman line).

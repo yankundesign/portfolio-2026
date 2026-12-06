@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import ClothBoard from './ClothBoard';
 import ScreenInspector from './ScreenInspector';
 import RoadmapDrawing from './RoadmapDrawing';
-import { RunningHead, CaseOpener, ChapterMark, Statement, PosterLine, MarginNote, CaseEnd } from './NotebookCase';
+import { RunningHead, CaseOpener, ChapterMark, Pair, StepStrip, Finding, Entry, PosterLine, CaseEnd } from './NotebookCase';
 import { contents } from '../../data/projects';
 import { casePosition, type Chapter } from '../../data/notebookCase';
 import {
@@ -33,11 +33,15 @@ const position = casePosition('chai', contents);
 const workflows = casePosition(roadmapNext.slug, contents);
 
 /**
- * Control Hub AI Assistant (CHAI) — v4, the notebook layout, in the same
- * system as Control Hub Workflows (NotebookCase.tsx and its stylesheet):
- * the running head, the title set like the homepage's name, chapters that
- * open like the works page's Contents, every screen tipped onto the
- * notebook's navy cloth, and one four-step type scale.
+ * Control Hub AI Assistant (CHAI) — the notebook layout, on the fold, in
+ * the same system as Control Hub Workflows (NotebookCase.tsx and its
+ * stylesheet): the running head, the title set like the homepage's name,
+ * chapters that open like the works page's Contents, every screen on a
+ * board, and one type scale.
+ *
+ * The fold: what to keep (the claim, a title, a quote, in Fraunces) is on
+ * the left page; why (the reading text, in Geist) is on the right. Boards
+ * and the roadmap take the whole spread.
  *
  * The chapters follow CHAI's own roadmap (find, understand, fix), drawn in
  * ink in the first chapter; each job in the drawing links to its chapter.
@@ -60,16 +64,14 @@ export default function ChaiNotebook({ backTo }: ChaiNotebookProps) {
 
       {/* ---- 01 Context ------------------------------------------ */}
       <section id="context" className={s.chapter} aria-labelledby="context-word">
-        <ChapterMark total={TOTAL} chapter={chapterById('context')} />
-        <div className={s.row}>
-          <p className={`${s.t} ${s.lede}`}>{context.lede}</p>
-        </div>
-        <div className={`${s.row} ${s.sub}`}>
-          <p className={`${s.l} ${s.label}`}>{context.roadmapLabel}</p>
-          <p className={`${s.t} ${s.body}`}>{context.roadmap}</p>
-        </div>
+        <ChapterMark total={TOTAL} chapter={chapterById('context')}>
+          <p className={s.lead}>{context.lede}</p>
+        </ChapterMark>
+        <Pair kicker={context.roadmapLabel} title={context.roadmapTitle} className={s.module}>
+          <p className={s.body}>{context.roadmap}</p>
+        </Pair>
         <div className={`${s.row} ${s.diagram}`}>
-          <div className={s.w}>
+          <div className={s.f}>
             <RoadmapDrawing
               stages={roadmapStages}
               next={{ ...roadmapNext, number: workflows.number }}
@@ -81,35 +83,31 @@ export default function ChaiNotebook({ backTo }: ChaiNotebookProps) {
 
       {/* ---- 02 Evolution ---------------------------------------- */}
       <section id="evolution" className={s.chapter} aria-labelledby="evolution-word">
-        <ChapterMark total={TOTAL} chapter={chapterById('evolution')} />
-        <div className={s.row}>
-          <p className={`${s.t} ${s.lede}`}>{evolution.lede}</p>
-        </div>
+        <ChapterMark total={TOTAL} chapter={chapterById('evolution')}>
+          <p className={s.lead}>{evolution.lede}</p>
+        </ChapterMark>
+        <StepStrip steps={evolution.releases} label="CHAI’s three releases" numbered={false} />
         <ClothBoard board={evolution.board} className={s.board} />
-        <div className={`${s.row} ${s.more}`}>
-          <p className={`${s.t} ${s.body}`}>{evolution.turn}</p>
-        </div>
-        {evolution.boards.map((b, i) => (
-          <ClothBoard key={b.caption} board={b} className={i === 0 ? s.board : s.boardNext} />
+        {evolution.boards.map((b) => (
+          <ClothBoard key={b.caption} board={b} className={s.boardNext} />
         ))}
       </section>
 
       {/* ---- 03 Find --------------------------------------------- */}
       <section id="find" className={s.chapter} aria-labelledby="find-word">
-        <ChapterMark total={TOTAL} chapter={chapterById('find')} />
-        <div className={s.row}>
-          <p className={`${s.t} ${s.lede}`}>{find.lede}</p>
-        </div>
-        <div className={`${s.row} ${s.sub}`}>
-          <p className={`${s.t} ${s.body}`}>{find.call}</p>
-        </div>
+        <ChapterMark total={TOTAL} chapter={chapterById('find')}>
+          <p className={s.lead}>{find.lede}</p>
+        </ChapterMark>
+        <Pair kicker={find.callLabel} title={find.callTitle} className={s.module}>
+          <p className={s.body}>{find.call}</p>
+        </Pair>
         <ClothBoard board={find.board} className={s.board} />
         {/* The result sits under the state that earned it. */}
-        <dl className={`${s.row} ${s.outcomes}`}>
-          {find.metrics.map((m) => (
-            <div key={m.big} className={s.outcomeItem}>
+        <dl className={`${s.row} ${s.blocks}`}>
+          {find.metrics.map((m, i) => (
+            <div key={m.big} className={`${i === 0 ? s.a : s.b} ${s.block} ${s.figure}`}>
               <dt>{m.big}</dt>
-              <dd>{m.text}</dd>
+              <dd className={s.body}>{m.text}</dd>
             </div>
           ))}
         </dl>
@@ -117,63 +115,57 @@ export default function ChaiNotebook({ backTo }: ChaiNotebookProps) {
 
       {/* ---- 04 Understand --------------------------------------- */}
       <section id="understand" className={s.chapter} aria-labelledby="understand-word">
-        <ChapterMark total={TOTAL} chapter={chapterById('understand')} />
-        <div className={s.row}>
-          <p className={`${s.t} ${s.lede}`}>{understand.lede}</p>
-        </div>
+        <ChapterMark total={TOTAL} chapter={chapterById('understand')}>
+          <p className={s.lead}>{understand.lede}</p>
+        </ChapterMark>
         <ClothBoard board={understand.report} className={s.board} />
 
-        <div className={`${s.row} ${s.more}`}>
-          <p className={`${s.l} ${s.label} ${s.subLabel}`}>{understand.acrossLabel}</p>
-          <p className={`${s.t} ${s.body}`}>{understand.across}</p>
-        </div>
+        <Pair kicker={understand.acrossLabel} title={understand.acrossTitle} className={s.module}>
+          <p className={s.body}>{understand.across}</p>
+        </Pair>
         <ClothBoard board={understand.acrossBoard} className={s.board} />
 
-        <Statement phrase={understand.quote.phrase} from={understand.quote.attribution} />
-        <div className={`${s.row} ${s.sub}`}>
-          <p className={`${s.l} ${s.label} ${s.subLabel}`}>{understand.widgetsLabel}</p>
-          <p className={`${s.t} ${s.body}`}>{understand.widgets}</p>
-        </div>
+        {/* What an admin asked for, and what I built to answer it. */}
+        <Finding label={understand.quote.attribution} phrase={understand.quote.phrase}>
+          <p className={s.body}>{understand.widgets}</p>
+        </Finding>
         <ClothBoard board={understand.widgetsBoard} className={s.board} />
 
-        <div className={`${s.row} ${s.more} ${s.reason}`}>
-          <p className={`${s.l} ${s.label} ${s.subLabel}`}>{understand.reportsLabel}</p>
-          <p className={`${s.t} ${s.body}`}>{understand.reports}</p>
-          <MarginNote label="Trust" text={understand.reportsNote} />
-        </div>
+        <Pair kicker={understand.reportsLabel} title={understand.reports} className={s.module}>
+          <p className={s.body}>{understand.reportsNote}</p>
+        </Pair>
         <ClothBoard board={understand.reportsBoard} className={s.board} />
       </section>
 
       {/* ---- 05 Fix ---------------------------------------------- */}
       <section id="fix" className={s.chapter} aria-labelledby="fix-word">
-        <ChapterMark total={TOTAL} chapter={chapterById('fix')} />
-        <div className={s.row}>
-          <p className={`${s.t} ${s.lede}`}>{fix.lede}</p>
-        </div>
+        <ChapterMark total={TOTAL} chapter={chapterById('fix')}>
+          <p className={s.lead}>{fix.lede}</p>
+        </ChapterMark>
         <ClothBoard board={fix.board} className={s.board} />
       </section>
 
       {/* ---- 06 Outcome: the page's one line at poster scale ----- */}
       <section id="outcome" className={s.chapter} aria-labelledby="outcome-word">
         <ChapterMark total={TOTAL} chapter={chapterById('outcome')} />
-        <div className={s.outcomePoster}>
-          <PosterLine from={outcome.from}>{outcome.figure}</PosterLine>
-        </div>
-        <div className={`${s.row} ${s.reason}`}>
-          <p className={`${s.t} ${s.body}`}>{outcome.text}</p>
-          <MarginNote label="Scope" text={outcome.scope} />
-        </div>
-        <div className={`${s.row} ${s.more}`}>
-          <p className={`${s.l} ${s.label} ${s.subLabel}`}>{outcome.nextLabel}</p>
-          <div className={`${s.t} ${s.body}`}>
-            <p>{outcome.next}</p>
-            <p>
-              <Link to={`/works/${roadmapNext.slug}`} className={s.inlineLink}>
-                {workflows.number} · {roadmapNext.label} →
-              </Link>
-            </p>
+        {/* The figure on the left page, what it means on the right. */}
+        <div className={`${s.row} ${s.posterSpread}`}>
+          <div className={s.a}>
+            <PosterLine from={outcome.from}>{outcome.figure}</PosterLine>
+          </div>
+          <div className={s.b}>
+            <p className={s.lead}>{outcome.text}</p>
+            <Entry label="Scope" text={outcome.scope} />
           </div>
         </div>
+        <Pair kicker={outcome.nextLabel} title={outcome.nextTitle} className={s.module}>
+          <p className={s.body}>{outcome.next}</p>
+          <p className={s.linkLine}>
+            <Link to={`/works/${roadmapNext.slug}`} className={s.inlineLink}>
+              {workflows.number} · {roadmapNext.label} →
+            </Link>
+          </p>
+        </Pair>
       </section>
 
       <CaseEnd credits={credits} next={position.next} ofTotal={position.ofTotal} />

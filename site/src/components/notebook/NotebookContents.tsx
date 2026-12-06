@@ -19,9 +19,9 @@ export interface NotebookContentsProps {
    */
   onOpenProject: (project: Project, plate?: PlateSource) => void;
   /**
-   * Load the raised plate's full-size PNGs. False until the book is first
-   * opened, so the homepage doesn't fetch them; until one arrives, the raised
-   * plate shows the contact sheet's light copy.
+   * Load the raised plate's full-size PNGs, and the notes' reading face.
+   * False until the book is first opened, so the homepage doesn't fetch them;
+   * until a PNG arrives, the raised plate shows the contact sheet's light copy.
    */
   loadPlates: boolean;
 }
@@ -60,9 +60,11 @@ function RowBody({ project, i }: { project: Project; i: number }) {
  * leaves the sheet in place. A project with a preview loop plays it in the
  * raised plate.
  *
- * The raised plate carries its notes: the caption, a summary, at most two
- * figures set in the sheet's two columns, and a line of facts on the page's
- * foot, level with the contents' foot. They follow the plate in, one after
+ * The raised plate carries its notes in four levels, read in this order: the
+ * title (Fraunces, the page's heading, with the year on its baseline), a
+ * summary (Geist, the case studies' reading face), at most two figures as a
+ * short ledger (a figure and what it measures on one line), and a line of
+ * facts on the page's foot, level with the contents' foot. They follow the plate in, one after
  * another, and play again when the reader points at another title.
  *
  * A plate can be on the sheet without a contents row (inContents: false); it
@@ -88,6 +90,10 @@ export default function NotebookContents({ projects, contents, onOpenProject, lo
   // A title pointed at may be opened next: have its case study's opening still ready.
   const pointed = playing?.slug;
   useEffect(() => { if (pointed) plateCarry.expect(pointed); }, [pointed]);
+
+  // The notes' summary and labels are set in Geist, which the homepage never
+  // asks for: fetch it with the plates, so it is there before one is raised.
+  useEffect(() => { if (loadPlates) void document.fonts.load('330 1em Geist'); }, [loadPlates]);
 
   // Back from the top of a case study: its opening board is carried home to
   // its thumbnail on the sheet. Nothing is selected; the thumbnail takes over.
@@ -237,12 +243,9 @@ export default function NotebookContents({ projects, contents, onOpenProject, lo
           <figcaption className={styles.plateCaption}>
             {shown && (
               <div key={shown.slug} className={styles.notes}>
-                <span className={styles.cap} style={k(0)}>
-                  <span className={styles.capLine}>
-                    <span className={styles.capN}>{nn(last)}</span>
-                    <span className={styles.capT}>{shown.title}</span>
-                  </span>
-                  <span>{shown.year}</span>
+                <span className={styles.head} style={k(0)}>
+                  <span className={styles.headT}>{shown.title}</span>
+                  <span className={styles.headY}>{shown.year}</span>
                 </span>
                 {shown.notes && (
                   <>

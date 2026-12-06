@@ -44,7 +44,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 400;
-  letter-spacing: 0.2em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink);
   margin: 0;

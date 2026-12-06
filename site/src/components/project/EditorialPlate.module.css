@@ -137,8 +137,9 @@
   gap: 0.6em;
   padding: 0.5em 0.8em;
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink);
   background: transparent;
@@ -351,14 +352,16 @@
 
 .placeholderLabel {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 .placeholderPath {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 0.75rem;
   color: var(--ink);
   background: rgba(22, 38, 94, 0.05);
@@ -372,6 +375,7 @@
 
 .caption {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
   letter-spacing: 0.08em;
   color: var(--ink-soft);

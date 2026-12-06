@@ -27,6 +27,7 @@
 .label {
   margin: 0;
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -78,6 +79,7 @@
 .mineLabel {
   margin: 0;
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -91,6 +93,7 @@
   flex-wrap: wrap;
   gap: 0.35rem 0;
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--type-mono, 0.75rem);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -121,6 +124,7 @@
   top: 50%;
   transform: translateY(-50%);
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -158,6 +162,7 @@
 
 .caption {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
   letter-spacing: 0.08em;
   color: var(--ink-soft);

@@ -1,6 +1,7 @@
 /**
  * Types shared by the notebook case-study layout (NotebookCase.tsx,
- * ClothBoard.tsx): Control Hub Workflows and the Control Hub AI Assistant.
+ * ClothBoard.tsx): Control Hub Workflows, the Control Hub AI Assistant, Ebb
+ * and SAP Fieldglass.
  */
 
 /** One screen tipped onto a board. Sizes are the capture's own pixels. */
@@ -20,6 +21,12 @@ export interface BoardScreen {
   dropped?: boolean;
   /** Transparent artwork (cards with no background): no backing, no lift. */
   cutout?: boolean;
+  /**
+   * A phone's own display, recorded with square corners (Ebb): it gets the
+   * display's corner, and its row is held to the window's height at a phone's
+   * width, not a desktop screen's.
+   */
+  phone?: boolean;
 }
 
 /**
@@ -28,9 +35,11 @@ export interface BoardScreen {
  * 'haze': ink's own hue lifted toward the lamp, with rings and film grain
  * (Control Hub Workflows).
  * 'vellum': ink mixed into paper at 15%, for dark and light screens alike (CHAI).
+ * 'wash': Ebb's own watercolour, the field its slides are composed on (Ebb's
+ * recordings).
  * 'cloth': the cover's navy cloth, the first ground; no page uses it now.
  */
-export type BoardGround = 'cloth' | 'haze' | 'vellum';
+export type BoardGround = 'cloth' | 'haze' | 'vellum' | 'wash';
 
 /** What a board is made of: the case study's ground, or one of the two exceptions. */
 export type BoardTone = BoardGround | 'paper' | 'bare';
@@ -64,6 +73,8 @@ export interface Chapter {
 export interface Fact {
   label: string;
   value: string;
+  /** The fact is a way out of the page (Ebb, on the App Store): the value is a link. */
+  href?: string;
 }
 
 /** One of the three short answers under the opening board. */
@@ -72,7 +83,10 @@ export interface Glance {
   text: string;
 }
 
-/** The opener: the title set like the homepage's name, the facts, the board, the glance. */
+/**
+ * The opener: the title set like the homepage's name, the facts, the board,
+ * the glance. A one-word title (Ebb) is the italic line alone: `roman` is ''.
+ */
 export interface CaseHeader {
   title: { roman: string; italic: string };
   subtitle: string;

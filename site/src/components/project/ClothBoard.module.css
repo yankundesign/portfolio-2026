@@ -1,8 +1,9 @@
 /*
  * ClothBoard — a product screen tipped onto a board.
  *
- * The board is made of the case study's ground: haze (Control Hub Workflows)
- * or vellum (CHAI), both below; the navy cloth is the base they replace.
+ * The board is made of the case study's ground: haze (Control Hub Workflows),
+ * vellum (CHAI) or wash (Ebb), all below; the navy cloth is the base they
+ * replace.
  * 'paper' and 'bare' are the two exceptions a board can ask for.
  *
  * Every board takes the full measure. The board measures itself (container),
@@ -12,7 +13,8 @@
  *   · --row-max  the width at which a screen would pass its capture's pixels
  *   · the window's height, so the whole board is on screen at once
  *     (--k is the row's height over its width; --label-h makes room for the
- *     stamps above two-screen rows).
+ *     stamps above two-screen rows). The height never makes the row narrower
+ *     than --row-min: 26rem, or 15rem for a phone's display.
  */
 
 .figure {
@@ -52,7 +54,7 @@
   width: min(
     100%,
     var(--row-max),
-    max(26rem, calc((100svh - 8rem - var(--pad-top) - var(--pad-foot) - var(--label-h)) / var(--k)))
+    max(var(--row-min, 26rem), calc((100svh - 8rem - var(--pad-top) - var(--pad-foot) - var(--label-h)) / var(--k)))
   );
   margin: 0 auto;
 }
@@ -98,7 +100,8 @@
 
 .paper .inspect:focus-visible,
 .bare .inspect:focus-visible,
-.vellum .inspect:focus-visible {
+.vellum .inspect:focus-visible,
+.wash .inspect:focus-visible {
   outline-color: var(--ink);
 }
 
@@ -226,6 +229,39 @@
   box-shadow: none;
 }
 
+/* Wash (Ebb): the watercolour Ebb's own slides are composed on, so a
+   recording sits on the field its stills already have. Nothing is added to
+   it: no lamp, no grain. */
+.wash {
+  --pad-top: 6cqw;
+  --pad-side: 6cqw;
+  --pad-foot: 6.5cqw;
+  background: var(--paper-soft) url('/images/ebb/wash.webp') center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(22, 38, 94, 0.07);
+}
+
+.wash .screen {
+  border-radius: clamp(3px, 0.75cqw, 9px);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px rgba(22, 38, 94, 0.1),
+    2px 3px 6px rgba(22, 38, 94, 0.08),
+    6px 16px 30px -12px rgba(22, 38, 94, 0.26),
+    14px 46px 84px -34px rgba(22, 38, 94, 0.42);
+}
+
+.wash .stamp {
+  color: var(--ink-soft);
+  text-shadow: none;
+}
+
+/* A phone's display, recorded with square corners: the display's own corner
+   (62pt on a 402pt-wide screen). The second radius is the same length taken
+   from the height of a 1206 × 2622 capture, so the corner is a circle's. */
+.phone .screen {
+  border-radius: 15.4% / 7.08%;
+}
+
 /* A paper board: the notebook's page, for light artwork with its own mat or
    labels. A hairline frame, no cloth. */
 .paper {
@@ -261,7 +297,7 @@
   width: min(
     100%,
     var(--row-max),
-    max(26rem, calc((100svh - 8rem - var(--label-h)) / var(--k)))
+    max(var(--row-min, 26rem), calc((100svh - 8rem - var(--label-h)) / var(--k)))
   );
   margin: 0;
 }
@@ -290,7 +326,7 @@
   font-family: var(--font-mono);
   font-size: max(11px, var(--text-caption));
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   line-height: 1.3;
   color: var(--cloth-stamp);
@@ -325,8 +361,9 @@
   gap: 0.55em;
   padding: 0.45em 0.75em;
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink);
   background: transparent;

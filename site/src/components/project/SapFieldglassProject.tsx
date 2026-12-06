@@ -17,7 +17,9 @@ import {
 import styles from './ReadingLayout.module.css';
 
 /**
- * SAP Fieldglass - concise project detail page.
+ * SAP Fieldglass - concise project detail page, in the older reading layout.
+ * Kept at ?v=3 for comparison; the page readers get is
+ * SapFieldglassNotebook.tsx.
  *
  * Built as a compact showcase rather than a long case study: one opening,
  * three design proofs, and a short outcome/reflection.
@@ -98,7 +100,7 @@ export default function SapFieldglassProject() {
 
         <footer className={styles.colophon}>
           <p className={styles.colophonLine}>
-            <span>Typeset in Fraunces &amp; JetBrains Mono</span>
+            <span>Typeset in Fraunces, Geist &amp; JetBrains Mono</span>
           </p>
         </footer>
       </article>

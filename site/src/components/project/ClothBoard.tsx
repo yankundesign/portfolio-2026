@@ -56,7 +56,8 @@ function Still({ screen, tone, eager }: { screen: BoardScreen; tone: BoardTone; 
 
 /**
  * A product screen tipped onto a board. The board is made of the case study's
- * ground (useBoardGround): haze for Control Hub Workflows, vellum for CHAI.
+ * ground (useBoardGround): haze for Control Hub Workflows, vellum for CHAI,
+ * wash (its own watercolour) for Ebb.
  * The first ground was the cover's navy cloth, which gave the component its
  * name (references: Actual Source's bounded evidence, Hofmann's dark field,
  * Upstream's whole interface; see
@@ -68,7 +69,9 @@ function Still({ screen, tone, eager }: { screen: BoardScreen; tone: BoardTone; 
  * growing when a screen reaches its native width, or when the board would be
  * taller than the window (a `tall` board, a whole page read by scrolling,
  * drops that second limit). Two screens share one row, each at its weight,
- * bottoms on one line, each with a stamp above it.
+ * bottoms on one line, each with a stamp above it. A phone's display (`phone`)
+ * is held to the window's height down to a phone's width, so its board fits
+ * the window even where the board takes one page of the spread.
  *
  * The caption sits under the board on paper, with the one Play / Pause
  * control a recording carries. A board holds at most one recording.
@@ -93,6 +96,7 @@ export default function ClothBoard({ board, eager = false, className, landing }:
   const rowMax = Math.min(...screens.map((s, i) => s.size[0] / shares[i]));
   const labelled = screens.some((s) => s.label);
   const hasVideo = screens.some((s) => s.kind === 'video');
+  const phone = screens.every((s) => s.phone);
   const ground = useBoardGround();
   const tone = board.tone ?? ground;
 
@@ -101,6 +105,8 @@ export default function ClothBoard({ board, eager = false, className, landing }:
     '--row-max': `${Math.floor(rowMax)}px`,
     '--gap': `${GAP * 100}%`,
     '--label-h': labelled ? '2.25rem' : '0rem',
+    // the narrowest the window's height may make the row
+    ...(phone ? { '--row-min': '15rem' } : null),
   } as CSSProperties;
 
   return (
@@ -118,9 +124,14 @@ export default function ClothBoard({ board, eager = false, className, landing }:
             {screens.map((s, i) => (
               <div
                 key={s.src}
-                className={[styles.slot, s.dropped ? styles.dropped : '', s.cutout ? styles.cutout : '']
-                  .join(' ')
-                  .trim()}
+                className={[
+                  styles.slot,
+                  s.dropped ? styles.dropped : '',
+                  s.cutout ? styles.cutout : '',
+                  s.phone ? styles.phone : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 style={{ '--share': `${(shares[i] * 100).toFixed(3)}%` } as CSSProperties}
               >
                 {s.label && <p className={styles.stamp}>{s.label}</p>}
