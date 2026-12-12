@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Pluck: the rag, in tune (lab prototype)</title>
+<!-- Prototype only. Not part of the deployed site. Opens from disk (file://) or from the "prototypes" launch config. -->
+<link rel="stylesheet" href="shared/base.css" />
+<style>
+/* Pluck. One rule: every line of the text sits on a string as long as the line,
+ * and a string's length is its pitch. The frets are where a string of that
+ * length is a note of one scale. Ink and paper only. */
+body { background: var(--dot) 12px 12px / 24px 24px, var(--paper); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--m); }
+
+.head { position: sticky; top: 0; z-index: 6; background: var(--paper); }
+.head-in { height: 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding-bottom: 14px; }
+.head-in > :last-child { justify-self: end; }
+.head .string { margin: -15.5px 0 -14.5px; }
+.back-link i { font-style: normal; display: inline-block; margin-right: 8px; transition: transform 520ms var(--ease-settle); }
+.back-link:hover i { transform: translateX(-6px); }
+.text-btn { border-bottom: 1px solid var(--ink-muted); padding-bottom: 1px; transition: border-color 160ms var(--ease-out); }
+.text-btn:hover, .text-btn[aria-pressed='true'] { border-bottom-color: var(--ink); }
+
+.opener { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: end; padding: clamp(40px, 9vh, 96px) 0 clamp(40px, 7vh, 80px); }
+.opener h1 {
+  grid-column: 1 / 8; margin-left: -0.05em; font-size: clamp(4.5rem, 13.2vw, 11.5rem); font-style: italic; font-weight: 300; line-height: 0.92;
+  letter-spacing: -0.045em; font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
+}
+.opener .say { grid-column: 8 / 13; padding-bottom: 1.6vw; }
+.say p { font-style: italic; font-weight: 300; font-size: clamp(1.0625rem, 0.6rem + 0.85vw, 1.3125rem); line-height: 1.28; font-variation-settings: 'opsz' 36, 'SOFT' 50; text-wrap: balance; }
+.say .mono { margin-bottom: 14px; color: var(--ink-soft); font-style: normal; font-size: 12px; }
+
+.sec { padding-bottom: clamp(72px, 12vh, 128px); }
+.sec > .string { margin: 0 0 -15px; }
+.fold { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); align-items: start; padding-top: 28px; }
+h2 { font-weight: 350; font-size: 1.8125rem; line-height: 1.15; letter-spacing: -0.012em; font-variation-settings: 'opsz' 48, 'SOFT' 30; text-wrap: balance; }
+.read { font-family: var(--font-reading); font-weight: 330; font-size: 1rem; line-height: 1.78125; max-width: 33rem; }
+.read + .read { margin-top: 0.9em; }
+
+/* ── The sheet ── */
+.sheet { position: relative; margin-top: 12px; padding: 34px 0 20px; --measure: 36rem; }
+.text {
+  position: relative; z-index: 1; width: var(--measure); min-height: 64px; outline: none; white-space: pre-wrap; overflow-wrap: break-word;
+  font-size: 1.8125rem; font-weight: 350; line-height: 64px; letter-spacing: -0.008em; font-variation-settings: 'opsz' 36, 'SOFT' 20;
+  caret-color: var(--ink);
+}
+.strs { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.strs path { fill: none; stroke: var(--ink); stroke-width: 1; }
+.strs line { stroke: var(--ink); stroke-width: 1; }
+/* The frets: where a string that long is a note of the scale. */
+.strs .fret { stroke: var(--ink-muted); stroke-dasharray: 1 5; }
+.strs .fret.g { stroke-dasharray: none; stroke: rgba(22, 38, 94, 0.14); }
+.strs text { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; fill: var(--ink-soft); text-anchor: middle; }
+/* The margin is the instrument's far bridge: drag it and every line is set again. */
+.margin { position: absolute; top: 0; bottom: 0; left: var(--measure); width: 1px; background: var(--ink-muted); }
+.grip {
+  position: absolute; left: -15px; top: -4px; width: 31px; height: 100%; cursor: ew-resize; touch-action: none;
+}
+.grip::after {
+  content: ''; position: absolute; left: 11px; top: 0; width: 9px; height: 26px; border-radius: 0 0 5px 5px; background: var(--ink-lift);
+  transition: height 320ms var(--ease-settle), background 160ms var(--ease-out);
+}
+.grip:hover::after, .grip:focus-visible::after, .sheet[data-dragging] .grip::after { height: 40px; background: var(--ink); }
+.grip-label { position: absolute; left: 14px; bottom: 4px; white-space: nowrap; color: var(--ink-soft); pointer-events: none; }
+/* Each line's reading, on the line, past the margin. */
+.notes { position: absolute; left: calc(var(--measure) + 28px); top: 0; }
+.notes li { position: absolute; left: 0; white-space: nowrap; color: var(--ink-soft); transition: color 160ms var(--ease-out); font-variant-numeric: tabular-nums; }
+.notes li b { display: inline-block; min-width: 3.2em; font-weight: 500; color: var(--ink); }
+.notes li[data-hit] { color: var(--ink); }
+
+.bar { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline; margin-top: 20px; color: var(--ink-soft); }
+.bar .text-btn { color: var(--ink); }
+.bar .hint { margin-left: auto; }
+
+/* ── What sets the note: a ledger ── */
+.spec { margin-top: 28px; border-top: 1px solid var(--ink-muted); }
+.spec li { display: grid; grid-template-columns: calc(25% - 18px) 1fr calc(25% - 18px); column-gap: var(--gutter); align-items: baseline; padding: 15px 0 17px; border-bottom: 1px solid var(--ink-muted); }
+.spec b { font-weight: 350; font-size: 1.1875rem; font-variation-settings: 'opsz' 24; }
+.spec span { font-family: var(--font-reading); font-weight: 350; font-size: 0.9375rem; line-height: 1.6; }
+.spec .mono { text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* ── Take it with you ── */
+.take { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); row-gap: 28px; margin-top: 32px; align-items: start; }
+.faders { display: grid; row-gap: 18px; }
+.fader { display: grid; grid-template-columns: 7.5em 1fr 5.5em; column-gap: 16px; align-items: center; }
+.fader output { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: none; cursor: ew-resize; }
+input[type='range']::-webkit-slider-runnable-track { height: 1px; background: var(--ink); }
+input[type='range']::-moz-range-track { height: 1px; background: var(--ink); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 22px; margin-top: -11px; border-radius: 3px; background: var(--ink-lift); transition: background 160ms var(--ease-out); }
+input[type='range']::-moz-range-thumb { width: 9px; height: 22px; border: 0; border-radius: 3px; background: var(--ink-lift); }
+input[type='range']:hover::-webkit-slider-thumb, input[type='range']:focus-visible::-webkit-slider-thumb { background: var(--ink); }
+.plot { display: block; width: 100%; height: 132px; margin-top: 22px; overflow: visible; }
+.plot path { fill: none; stroke: var(--ink); stroke-width: 1; }
+.plot line { stroke: var(--ink-muted); stroke-width: 1; }
+.plot-foot { display: flex; justify-content: space-between; margin-top: 6px; color: var(--ink-soft); }
+/* The same curve as an easing: the dot crosses with it. */
+.try { position: relative; height: 44px; margin-top: 26px; border-bottom: 1px solid var(--ink-muted); cursor: pointer; width: 100%; display: block; }
+.try i { position: absolute; left: 0; bottom: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); transition: left 1000ms var(--ease-string, linear); }
+.try[data-there] i { left: calc(62% - 9px); }
+.try span { position: absolute; right: 0; bottom: 10px; color: var(--ink-soft); }
+.code { position: relative; border: 1px solid var(--ink-muted); background: var(--paper); }
+.code pre { margin: 0; padding: 18px 20px 20px; max-height: 318px; overflow: auto; font-family: var(--font-mono); font-size: 12px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; color: var(--ink); }
+.code-bar { display: flex; gap: 24px; padding: 12px 20px 13px; border-top: 1px solid var(--ink-muted); }
+
+.nots { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); row-gap: 20px; }
+.nots p { font-family: var(--font-reading); font-weight: 350; font-size: 0.9375rem; line-height: 1.6; max-width: 31rem; }
+
+.close-rule { display: block; width: 100%; height: 72px; overflow: visible; }
+.close-rule path { fill: none; stroke: var(--ink); stroke-width: 1; }
+.foot { display: flex; justify-content: space-between; padding: 10px 0 64px; color: var(--ink-soft); }
+
+@media (max-width: 900px) {
+  .opener, .fold, .take, .nots { grid-template-columns: 1fr; row-gap: 20px; }
+  .opener h1, .opener .say { grid-column: 1; }
+  .sheet { --measure: 100% !important; }
+  .text { font-size: 1.375rem; line-height: 52px; }
+  .margin, .notes { display: none; }
+  .spec li { grid-template-columns: 1fr; row-gap: 4px; } .spec .mono { text-align: left; }
+  .bar .hint { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .try i, .grip::after, .back-link i { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="wrap">
+    <div class="head-in mono">
+      <a class="back-link" href="index.html#playground"><i aria-hidden="true">←</i>Playground</a>
+      <span>Pluck</span>
+      <button type="button" class="mono text-btn" id="sound" aria-pressed="false">Sound off</button>
+    </div>
+    <svg class="string" data-string aria-hidden="true"><path /></svg>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="opener">
+    <h1>Pluck</h1>
+    <div class="say">
+      <p class="mono">The rag, in tune</p>
+      <!-- STAND-IN COPY: Yankun to write. -->
+      <p>A paragraph is a set of strings. Its ragged right edge is the tuning.</p>
+    </div>
+  </section>
+
+  <!-- ── The instrument ── -->
+  <section class="sec">
+    <svg class="string" data-string aria-hidden="true"><path /></svg>
+    <div class="sheet" id="sheet">
+      <!-- STAND-IN COPY: the specimen describes itself. Yankun to write. -->
+      <div class="text" id="text" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="The text. Type to retune.">Every line here sits on a string,
+and the string
+is as long as the line.
+A long line is a low note;
+a short one,
+high.
+So the ragged right edge
+is the tuning.
+Cross a line to pluck it.
+Sweep down to strum.</div>
+      <svg class="strs" id="strs" aria-hidden="true"></svg>
+      <div class="margin"><button type="button" class="grip" id="grip" aria-label="Measure. Drag, or use the left and right arrow keys."></button><span class="grip-label mono" id="gripLabel"></span></div>
+      <ol class="notes mono" id="notes" aria-label="Each line's length and note"></ol>
+    </div>
+    <p class="bar mono">
+      <button type="button" class="mono text-btn" id="play">Play it</button>
+      <button type="button" class="mono text-btn" id="tuned" aria-pressed="true">Tuned</button>
+      <button type="button" class="mono text-btn" id="reset">Reset</button>
+      <span class="hint" id="hint">Sound is off. Play it turns it on.</span>
+    </p>
+  </section>
+
+  <!-- ── What sets the note ── -->
+  <section class="sec">
+    <svg class="string" data-string aria-hidden="true"><path /></svg>
+    <div class="fold"><div class="a"><h2>Three things set the note</h2></div></div>
+    <ul class="spec">
+      <li><b>Length</b><span>A line's width. Twice as long is an octave lower: 196 Hz × 528 px ÷ length. Tuned, each string stops at the nearest fret.</span><span class="mono" id="vLength">–</span></li>
+      <li><b>Speed</b><span>How fast the cursor crosses the line. Faster is louder, and brighter.</span><span class="mono" id="vSpeed">–</span></li>
+      <li><b>Place</b><span>Where along the line it was crossed. Near an end is thin; toward the middle is round.</span><span class="mono" id="vPlace">–</span></li>
+    </ul>
+  </section>
+
+  <!-- ── Take it with you ── -->
+  <section class="sec">
+    <svg class="string" data-string aria-hidden="true"><path /></svg>
+    <div class="fold">
+      <div class="a"><h2>Take the string with you</h2></div>
+      <div class="b"><p class="read">The line you watch and the curve below are one spring: the notebook cover's. Tune it here and every rule on this page rings that way; the code is what the page runs.</p></div>
+    </div>
+    <div class="take">
+      <div>
+        <div class="faders mono">
+          <label class="fader"><span>Decay</span><input type="range" id="fDecay" min="1.5" max="9" step="0.1" value="4.4" /><output id="oDecay">4.4</output></label>
+          <label class="fader"><span>Rate</span><input type="range" id="fFreq" min="1" max="6" step="0.1" value="3.2" /><output id="oFreq">3.2 Hz</output></label>
+        </div>
+        <svg class="plot" id="plot" aria-hidden="true"><line /><path /></svg>
+        <p class="plot-foot mono"><span>0</span><span id="plotEq"></span><span>1 s</span></p>
+        <button type="button" class="try mono" id="try" aria-label="Send the dot across with this easing"><i></i><span>Click: the same curve, as an easing</span></button>
+      </div>
+      <div class="code">
+        <pre id="code"></pre>
+        <p class="code-bar mono"><button type="button" class="mono text-btn" id="copy">Copy CSS</button><a class="text-btn" href="shared/string.js" download="string.js">Download string.js</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── What it is not ── -->
+  <section class="sec">
+    <svg class="string" data-string aria-hidden="true"><path /></svg>
+    <div class="fold"><div class="a"><h2>What it is not</h2></div></div>
+    <!-- STAND-IN COPY: the facts are the model's; the wording is Yankun's to write. -->
+    <div class="nots">
+      <p>The line you watch rings at a few hertz so the eye can follow it. The one you hear is the same line at its real pitch. They are two models of one string.</p>
+      <p>Pitch follows length alone. A real string's pitch also depends on its tension and its weight; here every line is the same wire, pulled as tight as the next.</p>
+      <p>Nothing is sampled. The sound is a burst of noise going round a delay line one period long, losing a little of its top on each pass (Karplus–Strong).</p>
+      <p>Tuned, a string is not quite its line: it stops at the nearest fret, up to a tenth of its length away. Turn Tuned off to hear the rag as it falls.</p>
+    </div>
+  </section>
+
+  <svg class="close-rule" id="closeRule" aria-hidden="true"><path /></svg>
+  <p class="foot mono"><span>Pluck · a lab from the playground</span><span>Typeset in Fraunces, Geist &amp; JetBrains Mono</span></p>
+</main>
+
+<div class="grain" aria-hidden="true"></div>
+
+<script src="shared/string.js"></script>
+<script>
+(() => {
+const { Strings, SPRING, audio, noteName, springPath, springEasing, clamp, reduced } = window.PG;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg';
+const narrow = () => matchMedia('(max-width: 900px)').matches;
+
+/* ── Every rule on the page is a string ── */
+const strings = new Strings();
+const RULE_FEEL = { spread: 90, gain: 8, min: 2.5, max: 12, step: 4 };
+$$('svg.string').forEach((svg) => {
+  const path = $('path', svg);
+  strings.add([path], RULE_FEEL, () => {
+    const r = svg.getBoundingClientRect();
+    if (!r.width || r.bottom < -40 || r.top > innerHeight + 40) return null;
+    return { left: r.left, vy: r.top + 15, width: r.width, y: 15 };
+  });
+});
+
+/* ── The sheet: one string per line of the paragraph ──
+ * A line's string runs from the text's left edge to the line's last letter,
+ * 0.28em under the baseline. Its note: 196 Hz (G3) at 528 px, the site's
+ * reading measure, and in proportion from there: f = 196 × 528 / length. */
+const F_REF = 196, L_REF = 528;
+// The frets: a pentatonic scale on G, as string lengths. 1, 8/9, 4/5, 2/3, 3/5
+// of the reference, and their octaves: G A B D E.
+const RATIOS = [1, 8 / 9, 4 / 5, 2 / 3, 3 / 5];
+const fretsUpTo = (max) => {
+  const out = [];
+  for (let k = -2; k <= 4; k++) for (const r of RATIOS) {
+    const len = (L_REF * r) / 2 ** k;
+    if (len >= 76 && len <= max + 0.5) out.push({ len, g: r === 1 });
+  }
+  return out.sort((a, b) => b.len - a.len);
+};
+let tuned = true;
+const FEEL = { spread: 60, gain: 9, min: 2.5, max: 13, step: 4 };
+const sheet = $('#sheet'), text = $('#text'), strs = $('#strs'), notes = $('#notes'), grip = $('#grip'), gripLabel = $('#gripLabel');
+const ORIGINAL = text.textContent;
+let lines = [];   // { line, len, freq, y, li }
+let queued = 0;
+
+function lineRects() {
+  const range = document.createRange();
+  range.selectNodeContents(text);
+  const out = [];
+  for (const r of range.getClientRects()) {
+    if (r.width < 1) continue;
+    const row = out.find((o) => Math.abs(o.top - r.top) < r.height * 0.5);
+    if (row) { row.left = Math.min(row.left, r.left); row.right = Math.max(row.right, r.right); }
+    else out.push({ top: r.top, bottom: r.bottom, left: r.left, right: r.right });
+  }
+  return out.sort((a, b) => a.top - b.top);
+}
+
+function layout() {
+  queued = 0;
+  strings.drop(lines.map((l) => l.line));
+  strs.textContent = ''; notes.textContent = '';
+  const fs = parseFloat(getComputedStyle(text).fontSize);
+  const box = sheet.getBoundingClientRect(), tl = text.getBoundingClientRect().left;
+  const x0 = tl - box.left;
+  const measure = text.getBoundingClientRect().width;
+  const frets = fretsUpTo(measure);
+  let lastLabel = Infinity;
+  for (const f of frets) {
+    const x = x0 + f.len;
+    const l = document.createElementNS(NS, 'line');
+    l.setAttribute('class', f.g ? 'fret g' : 'fret');
+    l.setAttribute('x1', x); l.setAttribute('x2', x); l.setAttribute('y1', 22); l.setAttribute('y2', box.height - 8);
+    strs.appendChild(l);
+    if (lastLabel - x >= 30) {
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', x); t.setAttribute('y', 13);
+      t.textContent = noteName((F_REF * L_REF) / f.len);
+      strs.appendChild(t);
+      lastLabel = x;
+    }
+  }
+  const nearest = (len) => frets.reduce((a, f) => (!a || Math.abs(Math.log(f.len / len)) < Math.abs(Math.log(a.len / len)) ? f : a), null);
+  lines = lineRects().map((r) => {
+    // Fraunces' descender is 0.255em: the baseline is that far above the rect's foot.
+    const y = r.bottom - 0.255 * fs + 0.28 * fs - box.top;
+    const natural = Math.max(76, r.right - tl);   // nothing shorter than the top fret: above it is only a click
+    const len = tuned && frets.length ? nearest(natural).len : natural;
+    const freq = (F_REF * L_REF) / len;
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('transform', `translate(${x0.toFixed(1)} 0)`);
+    path.setAttribute('d', `M0 ${y.toFixed(1)} L${len.toFixed(1)} ${y.toFixed(1)}`);
+    strs.appendChild(path);
+    for (const x of [x0, x0 + len]) {                       // the pins
+      const t = document.createElementNS(NS, 'line');
+      t.setAttribute('x1', x); t.setAttribute('x2', x); t.setAttribute('y1', y - 4); t.setAttribute('y2', y + 4);
+      strs.appendChild(t);
+    }
+    const li = document.createElement('li');
+    li.style.top = `${(y - 11).toFixed(1)}px`;
+    li.innerHTML = `<b>${noteName(freq)}</b>${Math.round(freq)} Hz · ${Math.round(len)} px`;
+    notes.appendChild(li);
+    const item = { len, freq, y, li, line: null };
+    item.line = strings.add([path], FEEL, () => {
+      const b = sheet.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > innerHeight) return null;
+      return { left: b.left + x0, vy: b.top + y, width: len, y };
+    });
+    item.line.onPluck = (x, amp) => heard(item, x, amp);
+    return item;
+  });
+  gripLabel.textContent = `Measure ${Math.round(measure)} px`;
+  if (lines.length) {
+    const lo = lines.reduce((a, b) => (a.len > b.len ? a : b)), hi = lines.reduce((a, b) => (a.len < b.len ? a : b));
+    $('#vLength').textContent = lo === hi || Math.abs(lo.len - hi.len) < 2 ? `${noteName(lo.freq)} · one note` : `${noteName(lo.freq)} to ${noteName(hi.freq)}`;
+  }
+}
+const relayout = () => { if (!queued) queued = requestAnimationFrame(layout); };
+
+function heard(item, x, amp) {
+  const force = Math.abs(amp) / FEEL.max, at = x / item.len;
+  audio.pluck(item.freq, force, Math.min(at, 1 - at) + 0.04, (at - 0.5) * 0.7);
+  $('#vSpeed').textContent = `${(Math.abs(amp) / FEEL.gain).toFixed(2)} px/ms`;
+  $('#vPlace').textContent = `${Math.round(at * 100)}% along`;
+  item.li.dataset.hit = '';
+  clearTimeout(item.timer);
+  item.timer = setTimeout(() => { delete item.li.dataset.hit; }, 500);
+}
+
+text.addEventListener('input', relayout);
+addEventListener('resize', relayout);
+// Touch: a tap plucks the nearest line where it was tapped.
+sheet.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'touch') return;
+  const b = sheet.getBoundingClientRect(), y = e.clientY - b.top;
+  const near = lines.reduce((a, l) => (!a || Math.abs(l.y - y) < Math.abs(a.y - y) ? l : a), null);
+  if (!near || Math.abs(near.y - y) > 40) return;
+  near.line.pluck(clamp(e.clientX - b.left, 4, near.len - 4), 9);
+  strings.kick();
+});
+
+/* ── The margin: drag it, or arrow keys ── */
+function setMeasure(px) {
+  const max = sheet.clientWidth - (narrow() ? 0 : 220);
+  sheet.style.setProperty('--measure', `${clamp(px, 220, max).toFixed(0)}px`);
+  layout();
+}
+grip.addEventListener('pointerdown', (e) => {
+  grip.setPointerCapture(e.pointerId);
+  sheet.dataset.dragging = '';
+  const off = e.clientX - text.getBoundingClientRect().right;
+  const move = (ev) => setMeasure(ev.clientX - off - text.getBoundingClientRect().left);
+  const up = () => { delete sheet.dataset.dragging; grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up); };
+  grip.addEventListener('pointermove', move);
+  grip.addEventListener('pointerup', up);
+  grip.addEventListener('pointercancel', up);
+});
+grip.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault();
+  setMeasure(text.getBoundingClientRect().width + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 48 : 8));
+});
+
+/* ── Sound, and the bar ── */
+const soundBtn = $('#sound'), hint = $('#hint');
+function setSound(on) {
+  if (on) audio.enable(); else audio.disable();
+  soundBtn.textContent = audio.on ? 'Sound on' : 'Sound off';
+  soundBtn.setAttribute('aria-pressed', audio.on);
+  hint.textContent = audio.on ? 'Cross a line. Sweep down to strum.' : 'Sound is off. Play it turns it on.';
+}
+soundBtn.addEventListener('click', () => setSound(!audio.on));
+// Play it: the paragraph read aloud, a line at a time, each plucked 30% along.
+$('#play').addEventListener('click', () => {
+  setSound(true);
+  lines.forEach((l, i) => setTimeout(() => {
+    if (reduced()) heard(l, l.len * 0.3, 8); else { l.line.pluck(l.len * 0.3, 8); strings.kick(); }
+  }, i * 170));
+});
+$('#tuned').addEventListener('click', (e) => {
+  tuned = !tuned;
+  e.currentTarget.setAttribute('aria-pressed', tuned);
+  layout();
+});
+$('#reset').addEventListener('click', () => {
+  text.textContent = ORIGINAL; sheet.style.removeProperty('--measure');
+  tuned = true; $('#tuned').setAttribute('aria-pressed', 'true');
+  layout();
+});
+
+/* ── Take it with you: the spring, tuned, and what it is in CSS ── */
+const fDecay = $('#fDecay'), fFreq = $('#fFreq'), plot = $('#plot'), code = $('#code'), tryBtn = $('#try');
+let css = '';
+function tune() {
+  SPRING.decay = +fDecay.value; SPRING.freq = +fFreq.value;
+  $('#oDecay').textContent = SPRING.decay.toFixed(1);
+  $('#oFreq').textContent = `${SPRING.freq.toFixed(1)} Hz`;
+  $('#plotEq').textContent = `e^(−${SPRING.decay.toFixed(1)}t) · cos(2π · ${SPRING.freq.toFixed(1)}t)`;
+  // The curve over one second: the cover's line, at these numbers.
+  const w = plot.getBoundingClientRect().width || 1, h = 132, base = h / 2, amp = h / 2 - 6;
+  let d = '';
+  for (let x = 0; x <= w; x += 1.5) {
+    const t = x / w;
+    d += `${d ? ' L' : 'M'}${x.toFixed(1)} ${(base - amp * Math.exp(-SPRING.decay * t) * Math.cos(2 * Math.PI * SPRING.freq * t)).toFixed(2)}`;
+  }
+  $('path', plot).setAttribute('d', d);
+  const ax = $('line', plot);
+  ax.setAttribute('x1', 0); ax.setAttribute('x2', w); ax.setAttribute('y1', base); ax.setAttribute('y2', base);
+  const ease = springEasing(SPRING.decay, SPRING.freq);
+  document.documentElement.style.setProperty('--ease-string', ease);
+  css = `:root {\n  /* A string: 1 − e^(−${SPRING.decay.toFixed(1)}t) · cos(2π · ${SPRING.freq.toFixed(1)}t), over one second, at 41 points. */\n  --ease-string: ${ease};\n}\n\n.thing {\n  transition: transform 1000ms var(--ease-string);\n}\n\n/* And the line itself, from string.js:\n *   const strings = new PG.Strings();\n *   PG.SPRING.decay = ${SPRING.decay.toFixed(1)}; PG.SPRING.freq = ${SPRING.freq.toFixed(1)};\n *   strings.add([path], { spread: 90, gain: 8, min: 2.5, max: 12, step: 4 }, measure);\n */`;
+  code.textContent = css;
+  drawClose();
+}
+fDecay.addEventListener('input', tune);
+fFreq.addEventListener('input', tune);
+tryBtn.addEventListener('click', () => tryBtn.toggleAttribute('data-there'));
+$('#copy').addEventListener('click', async (e) => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(css); b.textContent = 'Copied'; }
+  catch { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: copy it'; }
+  setTimeout(() => { b.textContent = 'Copy CSS'; }, 1600);
+});
+
+/* ── The closing rule: the cover's line, at the numbers above ── */
+function drawClose() {
+  const svg = $('#closeRule'), w = svg.getBoundingClientRect().width || 1;
+  const len = Math.min(240, w * 0.3);
+  $('path', svg).setAttribute('d', springPath({ width: w, len, amp: 26 * Math.min(1, len / 240), base: 36 }));
+}
+
+addEventListener('resize', tune);
+document.fonts.ready.then(() => { layout(); tune(); });
+})();
+</script>
+</body>
+</html>

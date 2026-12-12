@@ -1,0 +1,88 @@
+/* Shared base for the playground prototypes (index.html, pluck.html).
+ * Prototype only: not part of the deployed site. Tokens mirror site/src/styles/tokens.css.
+ * Fonts are copies of site/public/fonts, kept beside the pages so they load from file://. */
+
+@font-face { font-family: 'Fraunces'; src: url('../fonts/fraunces-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/fraunces-italic-latin.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('../fonts/geist-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
+
+:root {
+  --ink: #16265e;
+  --ink-soft: #2a3a7a;
+  --ink-muted: rgba(22, 38, 94, 0.2);
+  --ink-faint: rgba(22, 38, 94, 0.08);
+  --ink-lift: #3049a6;
+  --paper: #f4f1ea;
+  --paper-soft: #ebe6d9;
+  --paper-shadow: #ddd6c2;
+  --sticky: #f1e6b8;
+  --cloth: #14224f;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-reading: 'Geist', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-page: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* The cover's spring, gentled to one overshoot: 1 − e^(−6.5u)·cos(2π·1.25u). */
+  --ease-settle: linear(0, 0.1663, 0.3325, 0.4893, 0.6309, 0.7535, 0.8557, 0.9375, 1, 1.0452, 1.0754, 1.093, 1.1006, 1.1006, 1.095, 1.0857, 1.0743, 1.0619, 1.0496, 1.0379, 1.0274, 1.0183, 1.0107, 1.0046, 1, 0.9966, 0.9944, 0.9931, 0.9925, 0.9925, 0.9929, 0.9936, 0.9945, 0.9954, 0.9963, 0.9972, 0.998, 0.9986, 0.9992, 0.9997, 1);
+
+  --m: clamp(24px, 4.2vw, 60px);
+  --gutter: 24px;
+  /* The playground's paper is dotted: one dot every 24px. */
+  --dot: radial-gradient(circle, rgba(22, 38, 94, 0.2) 0.9px, transparent 1.3px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img, video { display: block; max-width: 100%; }
+img { user-select: none; -webkit-user-drag: none; }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Paper grain: SVG noise, ~6%, multiply, fixed to the viewport. */
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 90;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.09  0 0 0 0 0.15  0 0 0 0 0.37  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+}
+
+/* A hairline that is a string (shared/string.js). The svg is 30px tall and the
+ * line sits at y 15, so it has room to ring. */
+.string { display: block; width: 100%; height: 30px; overflow: visible; pointer-events: none; }
+.string path { fill: none; stroke: var(--ink-muted); stroke-width: 1; }
+
+/* Prototype note: a mono bar on the foot of the window. */
+.proto-note {
+  position: fixed; left: 50%; bottom: 14px; z-index: 95; translate: -50% 0;
+  padding: 7px 12px 6px; border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  opacity: 0.92;
+}
+.proto-note kbd { font: inherit; padding: 1px 5px; border: 1px solid rgba(244, 241, 234, 0.4); border-radius: 4px; }
+@media (max-width: 900px) { .proto-note { display: none; } }

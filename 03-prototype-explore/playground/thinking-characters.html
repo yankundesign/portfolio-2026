@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thinking states: four characters in ink (prototype)</title>
+<link rel="stylesheet" href="shared/base.css" />
+<style>
+/* A comparison sheet, not a page of the site. One character, drawn four ways.
+ * What is shared: the body is one closed curve, r(θ), and each state has a
+ * silhouette of its own (a page, a cloud, an egg, a cog, a crumpled sheet, a
+ * pebble); the drawn curve eases from one to the next. The face is dots, a
+ * mouth of one stroke, and brows. The line "boils": it is redrawn a little
+ * differently every 150 ms, as hand-drawn film is.
+ * What differs is only how it is drawn: pen, brush, cut-out, print. */
+body { overflow: auto; background: var(--paper); color: var(--ink); }
+.sheet { max-width: 1340px; margin: 0 auto; padding: 40px 32px 72px; }
+.sheet h1 { font-weight: 350; font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; }
+.sheet h1 em { font-weight: 400; }
+.lede { margin-top: 10px; max-width: 46rem; font-family: var(--font-reading); font-weight: 350; font-size: 0.9375rem; line-height: 1.6; color: rgba(22, 38, 94, 0.78); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 26px 0 22px; padding-top: 16px; border-top: 1px solid var(--ink-muted); }
+.bar button { height: 32px; padding: 0 14px; border-radius: 16px; border: 1px solid var(--ink-muted); font-family: var(--font-reading); font-weight: 450; font-size: 0.8125rem; transition: background 160ms var(--ease-out), color 160ms var(--ease-out); }
+.bar button:hover { border-color: var(--ink); }
+.bar button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.bar .gap { flex: 1; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 24px; }
+.opt h2 { font-weight: 350; font-size: 1.375rem; line-height: 1.2; white-space: nowrap; }
+.opt h2 .mono { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 0.1em; white-space: normal; }
+.opt .why { margin: 6px 0 14px; min-height: 6.2em; font-family: var(--font-reading); font-weight: 350; font-size: 0.8125rem; line-height: 1.5; color: rgba(22, 38, 94, 0.74); }
+/* The stage is the tile's: Vellum, and the soft white card. */
+.stage { padding: 22px 14px; background: #d6d5d7; background: color-mix(in srgb, var(--ink) 13%, var(--paper)); }
+.card { margin: 0 auto; width: min(100%, 292px); padding: 10px 18px 20px; border-radius: 28px; background: #fefdfb; text-align: center; font-family: var(--font-reading); box-shadow: 0 0 0 1px rgba(22, 38, 94, 0.05), 0 2px 4px rgba(22, 38, 94, 0.05), 0 30px 56px -20px rgba(22, 38, 94, 0.34); }
+.card svg { display: block; width: 184px; height: 184px; margin: 0 auto -6px; overflow: visible; }
+.card b { display: block; font-weight: 560; font-size: 1.0625rem; letter-spacing: -0.012em; }
+.card span { display: block; margin-top: 4px; font-size: 0.8125rem; line-height: 1.4; color: rgba(22, 38, 94, 0.68); }
+.six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 2px; }
+.six button { padding: 6px 0 8px; background: #fefdfb; text-align: center; }
+.six button:hover, .six button[aria-pressed='true'] { background: #f3f1ec; }
+.six svg { display: block; width: 86px; height: 86px; margin: 0 auto; overflow: visible; }
+.six .mono { font-size: 11px; letter-spacing: 0.08em; color: rgba(22, 38, 94, 0.74); }
+.foot { margin-top: 36px; font-size: 11px; letter-spacing: 0.08em; color: rgba(22, 38, 94, 0.74); }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<!-- The brush's edge: the same turbulence nudges every brushed line. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+
+<main class="sheet">
+  <h1>Thinking states, <em>four ways to draw it</em></h1>
+  <p class="lede">The same character each time: six silhouettes, one for each state, and a face of dots, brows and one stroke of a mouth. Only the drawing changes. Pick a state to see all four in it; point at a card while it waits and it looks at you.</p>
+  <div class="bar" id="bar" role="group" aria-label="State"></div>
+  <div class="opts" id="opts"></div>
+  <p class="foot mono">Prototype · the six lines under the names are stand-in copy</p>
+</main>
+
+<script src="shared/string.js"></script>
+<script>
+(() => {
+  const { clamp, lerp, smooth, reduced } = window.PG;
+  const TAU = Math.PI * 2, N = 168, R = 50, CX = 100, CY = 100, DUR = 3.6;
+  const INK = '#16265e', PAPER = '#f4f1ea', WASH = 'rgba(48, 73, 166, 0.24)';
+  let seed = 11;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const f2 = (x) => x.toFixed(2);
+
+  /* ── Six silhouettes: r(θ) as a share of R. θ runs clockwise from the right; the top is −π/2. ── */
+  const sup = (th, a, b, n) => 1 / (Math.abs(Math.cos(th) / a) ** n + Math.abs(Math.sin(th) / b) ** n) ** (1 / n);
+  const VERT = Array.from({ length: 11 }, () => 0.8 + 0.3 * rnd());   // the crumpled sheet's corners
+  const crumple = (th) => {
+    const u = ((((th / TAU) % 1) + 1) % 1) * 11, i = Math.floor(u), a0 = (i / 11) * TAU, a1 = ((i + 1) / 11) * TAU, r0 = VERT[i], r1 = VERT[(i + 1) % 11];
+    const x0 = r0 * Math.cos(a0), y0 = r0 * Math.sin(a0), ex = r1 * Math.cos(a1) - x0, ey = r1 * Math.sin(a1) - y0;
+    return (x0 * ey - y0 * ex) / (Math.cos(th) * ey - Math.sin(th) * ex);   // where the ray meets the straight edge
+  };
+  const M = {
+    rest: [-4, 0, -1.5, 1.6, 1.5, 1.6, 4, 0], hmm: [0, 1, 2.5, 0.5, 5, -0.5, 7.5, -2.2], smile: [-7, -1, -3.5, 4.6, 3.5, 4.6, 7, -1],
+    set: [-6, 0, -2, 0, 2, 0, 6, 0], wavy: [-8.5, 1, -3.5, -6, 3.5, 7, 8.5, -1], grin: [-10.5, -2.5, -6, 9.5, 6, 9.5, 10.5, -2.5],
+  };
+  const ZERO = { gx: 0, gy: 0, eL: 1, eR: 1, eS: 1, joy: 0, bOp: 0, bL: 0, bR: 0, bY: 0, tilt: 0, bob: 0, shx: 0, leg: 0, knee: 0, marks: 0, pw: 0 };
+  // STAND-IN COPY: the six lines. `pose` is the moment drawn in the small sheet.
+  const STATES = [
+    { name: 'Reading', line: 'Going through what you gave it.', pose: 0.5,
+      shape: (th) => sup(th, 0.84, 1.06, 4.2),   // a page, standing
+      at: (t) => ({ gx: lerp(-7, 7, smooth(clamp(((t % 1.6) / 1.6) * 1.2, 0, 1))), gy: -2.5 + (Math.floor(t / 1.6) % 3) * 2.5, tilt: -0.03, m: M.rest }) },
+    { name: 'Planning', line: 'Working out the steps before it starts.', pose: 1.2,
+      shape: (th) => 0.85 + 0.19 * Math.abs(Math.sin(2.5 * (th + 0.3))) ** 0.75,   // a cloud of five
+      at: (t) => ({ gx: 4 * Math.sin(0.9 * t), gy: -7, bOp: 1, bR: -10, bY: 3, bob: 2.5 * Math.sin(1.4 * t), m: M.hmm }) },
+    { name: 'Waiting on you', line: 'It needs an answer before it goes on.', pose: 0.45,
+      shape: (th) => (1 + 0.07 * Math.sin(th)) * sup(th, 0.95, 1.02, 2),   // an egg
+      at: (t) => { const u = (t % 2.6) / 0.9; return { eS: 1.25, pw: 1, marks: u < 1 ? Math.sin(Math.PI * u) : 0, m: M.smile }; } },
+    { name: 'Acting', line: 'Making the changes it planned.', pose: 0.3, spin: 1.8,
+      shape: (th, rot) => 0.97 + (0.08 * Math.tanh(2.2 * Math.cos(8 * (th - rot)))) / Math.tanh(2.2),   // a cog of eight, turning
+      at: (t) => ({ gy: 2, eL: 0.72, eR: 0.72, bOp: 1, bL: 16, bR: -16, bY: -1.5, leg: 1, bob: 0.8 * Math.sin(TAU * 4 * t), m: M.set }) },
+    { name: 'Stuck', line: 'It tried twice and can’t get through.', pose: 0.9,
+      shape: crumple,   // the sheet, crumpled
+      at: (t) => ({ gx: 6 * Math.tanh(2 * Math.sin(1.3 * t) + 1.4 * Math.sin(2.9 * t)), eR: 0.4, bOp: 1, bL: -16, bR: 16, knee: 1, shx: 1.1 * Math.sin(31 * t) * (0.5 + 0.5 * Math.sin(1.3 * t)), m: M.wavy }) },
+    { name: 'Done', line: 'Finished. Nothing left to do.', pose: 0.35,
+      shape: (th) => sup(th, 1.12, 0.9, 2.6),   // a pebble, at rest
+      at: (t) => ({ gy: -1, joy: 1, bob: 3, marks: t < 0.7 ? Math.sin((Math.PI * t) / 0.7) : 0, m: M.grin }) },
+  ];
+  const target = (i, t) => { const S = STATES[i], o = { ...ZERO, ...S.at(t) }; o.m.forEach((x, k) => { o[`m${k}`] = x; }); delete o.m; return o; };
+
+  /* ── Drawing. P is a pose: rs (the curve), v (the face and the rest), and what moves on springs. ── */
+  const boilAt = (th, ph) => 0.011 * (Math.sin(2 * th + ph[0]) + Math.sin(3 * th + ph[1]) + Math.sin(5 * th + ph[2]));
+  function points(P, grow = 0) {
+    const v = P.v, out = [];
+    for (let i = 0; i < N; i++) {
+      const th = (i / N) * TAU, r = R * P.scale * (P.rs[i] + boilAt(th, P.ph)) + grow;
+      out.push([CX + v.shx + r * Math.cos(th + v.tilt), CY + v.bob + r * Math.sin(th + v.tilt)]);
+    }
+    return out;
+  }
+  const closed = (pts) => `${pts.map((p, i) => `${i ? 'L' : 'M'}${f2(p[0])} ${f2(p[1])}`).join('')}Z`;
+  const topOf = (pts) => pts.reduce((a, p) => (p[1] < a[1] ? p : a));
+  const footOf = (pts) => pts.reduce((a, p) => (p[1] > a[1] ? p : a));
+  function face(P, c, er, mw) {
+    const v = P.v, fx = CX + v.shx + v.gx, fy = CY - 6 + v.bob + v.gy;
+    let s = '';
+    for (const sg of [-1, 1]) {
+      const ex = fx + sg * 15, k = sg < 0 ? v.eL : v.eR, rr = er * v.eS;
+      if (v.joy < 0.98) s += `<ellipse cx="${f2(ex)}" cy="${f2(fy)}" rx="${f2(rr)}" ry="${f2(Math.max(0.7, rr * k * P.blink))}" fill="${c}" opacity="${f2(1 - v.joy)}" />`;
+      if (v.joy > 0.02) s += `<path d="M${f2(ex - 6)} ${f2(fy + 2)}Q${f2(ex)} ${f2(fy - 6.5)} ${f2(ex + 6)} ${f2(fy + 2)}" fill="none" stroke="${c}" stroke-width="${mw + 0.4}" stroke-linecap="round" opacity="${f2(v.joy)}" />`;
+      if (v.bOp > 0.02) {
+        const a = ((sg < 0 ? v.bL : v.bR) * Math.PI) / 180, by = fy - 10.5 - (sg > 0 ? v.bY : 0) - Math.max(0, v.bY) * 0.3, dx = 5.5 * Math.cos(a), dy = 5.5 * Math.sin(a);
+        s += `<path d="M${f2(ex - dx)} ${f2(by - dy)}L${f2(ex + dx)} ${f2(by + dy)}" fill="none" stroke="${c}" stroke-width="${mw}" stroke-linecap="round" opacity="${f2(v.bOp)}" />`;
+      }
+    }
+    const my = fy + 18;
+    return `${s}<path d="M${f2(fx + v.m0)} ${f2(my + v.m1)}C${f2(fx + v.m2)} ${f2(my + v.m3)} ${f2(fx + v.m4)} ${f2(my + v.m5)} ${f2(fx + v.m6)} ${f2(my + v.m7)}" fill="none" stroke="${c}" stroke-width="${mw}" stroke-linecap="round" />`;
+  }
+  // Marks around the head: three at the upper right while it waits (every 2.6 s), nine over the top once when it is done.
+  function marks(P, w) {
+    const v = P.v;
+    if (v.marks < 0.03) return '';
+    const done = v.joy > 0.5, n = done ? 9 : 3, a0 = done ? -170 : -72, a1 = done ? -10 : -28;
+    let s = '';
+    for (let i = 0; i < n; i++) {
+      const a = (lerp(a0, a1, i / (n - 1)) * Math.PI) / 180, r0 = R * 1.3, r1 = R * (1.3 + 0.17 * v.marks);
+      s += `<path d="M${f2(CX + v.shx + r0 * Math.cos(a))} ${f2(CY + v.bob + r0 * Math.sin(a))}L${f2(CX + v.shx + r1 * Math.cos(a))} ${f2(CY + v.bob + r1 * Math.sin(a))}" />`;
+    }
+    return `<g fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" opacity="${f2(Math.min(1, v.marks * 1.6))}">${s}</g>`;
+  }
+  const hair = (P, pts, w) => { const t = topOf(pts); return `<path d="M${f2(t[0] + 2)} ${f2(t[1] + 3)}Q${f2(t[0] + 2 + P.hx * 0.2)} ${f2(t[1] - 9)} ${f2(t[0] + 9 + P.hx)} ${f2(t[1] - 12 + Math.abs(P.hx) * 0.2)}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" />`; };
+
+  const OPTS = [
+    { id: 'pen', name: 'Pen', after: 'After Tove Jansson', why: 'A thin, even line with the paper showing inside. The quietest of the four, and the closest to the notebook’s own ink.',
+      draw(P) { const pts = points(P); return `${marks(P, 2.2)}${hair(P, pts, 2.6)}<path d="${closed(pts)}" fill="${PAPER}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" />${face(P, INK, 3.4, 2.6)}`; } },
+    { id: 'brush', name: 'Brush', after: 'After Jean Jullien', why: 'One loaded stroke, heavy where the brush lands and thin where it lifts, left open where it began. Bold and a little funny.',
+      draw(P) {
+        // The stroke starts at the upper left, goes round clockwise, and runs out of ink before it closes.
+        const a = points(P), outer = [], inner = [], c = [CX + P.v.shx, CY + P.v.bob];
+        for (let i = 0; i < N; i++) {
+          const u = ((((i / N) * TAU + 2.3) / TAU) % 1 + 1) % 1, w = u > 0.965 ? 0 : 7.2 * Math.min(1, u / 0.03) * (1 - 0.72 * smooth(clamp((u - 0.45) / 0.5, 0, 1)));
+          const dx = a[i][0] - c[0], dy = a[i][1] - c[1], d = Math.hypot(dx, dy) || 1;
+          outer.push([a[i][0] + (dx / d) * w * 0.5, a[i][1] + (dy / d) * w * 0.5]); inner.push([a[i][0] - (dx / d) * w * 0.5, a[i][1] - (dy / d) * w * 0.5]);
+        }
+        return `<g filter="url(#rough)">${marks(P, 3.4)}<path d="${closed(outer)}${closed(inner)}" fill="${INK}" fill-rule="evenodd" />${face(P, INK, 4.4, 3.6)}</g>`;
+      } },
+    { id: 'cut', name: 'Cut-out', after: 'After Barbapapa and Mr. Men', why: 'A solid ink shape on two legs; the face is the paper showing through. The silhouette does the most work here, so the six states read from across a room.',
+      draw(P) {
+        const pts = points(P), v = P.v, b = footOf(pts), sw = v.leg * 7 * Math.sin(TAU * 4 * P.t);
+        const leg = (sg) => { const x = CX + v.shx + sg * 12, fx = x + sg * sw - sg * v.knee * 7; return `<path d="M${f2(x)} ${f2(b[1] - 8)}L${f2(fx)} ${f2(b[1] + 12)}h${sg * 6.5}" />`; };
+        return `${marks(P, 2.8)}<g fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${leg(-1)}${leg(1)}</g><path d="${closed(pts)}" fill="${INK}" />${face(P, PAPER, 3.9, 3)}`;
+      } },
+    { id: 'print', name: 'Print', after: 'After two-colour picture books', why: 'A brushed line over a flat colour laid slightly off, the way a second plate never quite lands. The warmest; the colour is the ink, lifted.',
+      draw(P) {
+        const pts = points(P), v = P.v, fx = CX + v.shx + v.gx, fy = CY - 6 + v.bob + v.gy;
+        return `<path d="${closed(pts)}" fill="${WASH}" transform="translate(5 4.5)" /><circle cx="${f2(fx - 24)}" cy="${f2(fy + 9)}" r="5.2" fill="${WASH}" /><circle cx="${f2(fx + 24)}" cy="${f2(fy + 9)}" r="5.2" fill="${WASH}" /><g filter="url(#rough)">${marks(P, 2.8)}${hair(P, pts, 3.4)}<path d="${closed(pts)}" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round" />${face(P, INK, 3.7, 3)}</g>`;
+      } },
+  ];
+
+  /* ── The sheet ── */
+  const bar = document.getElementById('bar'), opts = document.getElementById('opts');
+  const stillPose = (i) => ({ rs: Float32Array.from({ length: N }, (_, k) => STATES[i].shape((k / N) * TAU, 0.2)), v: { ...target(i, STATES[i].pose), marks: i === 2 || i === 5 ? 1 : 0, pw: 0 }, scale: 1, hx: 0, blink: 1, t: 0.03, ph: [1, 2.2, 4] });
+  const stateBtns = STATES.map((S, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = S.name; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { auto = false; sync(); set(i, true); });
+    bar.appendChild(b);
+    return b;
+  });
+  bar.insertAdjacentHTML('beforeend', '<span class="gap"></span><button type="button" id="run"></button>');
+  const run = document.getElementById('run');
+  const cards = OPTS.map((O, n) => {
+    const el = document.createElement('section');
+    el.className = 'opt'; el.id = `opt-${O.id}`;
+    el.innerHTML = `<h2>${'ABCD'[n]} · ${O.name}<span class="mono">${O.after}</span></h2><p class="why">${O.why}</p>
+      <div class="stage"><div class="card"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><b></b><span></span></div></div>
+      <div class="six">${STATES.map((S, i) => `<button type="button" data-i="${i}" aria-label="${S.name}, drawn as ${O.name}" aria-pressed="false"><svg viewBox="0 0 200 200" aria-hidden="true">${O.draw(stillPose(i))}</svg><span class="mono">${S.name.split(' ')[0]}</span></button>`).join('')}</div>`;
+    el.querySelectorAll('.six button').forEach((b) => b.addEventListener('click', () => { auto = false; sync(); set(+b.dataset.i, true); }));
+    opts.appendChild(el);
+    return { O, svg: el.querySelector('.card svg'), name: el.querySelector('.card b'), line: el.querySelector('.card span'), thumbs: [...el.querySelectorAll('.six button')], g: [0, 0] };
+  });
+
+  const P = { rs: new Float32Array(N).fill(1), v: target(0, 0), scale: 1, hx: 0, blink: 1, t: 0, ph: [0, 0, 0] };
+  let cur = 0, auto = true, t = 0, total = 0, rot = 0, om = 0, vs = 0, hv = 0, boilT = 0, raf = 0, last = 0, mx = -1e4, my = -1e4;
+  addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; });
+  function sync() { const still = reduced(); run.textContent = still ? 'Next state' : auto ? 'Pause the run' : 'Play the run'; }
+  run.addEventListener('click', () => { if (reduced()) { set((cur + 1) % 6, true); return; } auto = !auto; sync(); if (auto) set((cur + 1) % 6, true); });
+  function set(i, flick) {
+    cur = i; t = 0;
+    stateBtns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    cards.forEach((c) => { c.name.textContent = STATES[i].name; c.line.textContent = STATES[i].line; c.thumbs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); });
+    if (flick) { vs += i === 5 ? 0.05 : 0.022; hv += i === 5 ? 130 : 80; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  function frame(now) {
+    raf = 0;
+    const still = reduced(), dt = Math.min(0.05, (now - last) / 1000 || 0.016), ease = (k) => (still ? 1 : k);
+    last = now; t += dt; total += dt; P.t = total;
+    const S = STATES[cur], to = target(cur, still ? S.pose : t);
+    if (still) to.marks = cur === 2 || cur === 5 ? 1 : 0;
+    for (const k in to) P.v[k] += (to[k] - P.v[k]) * ease(k === 'marks' || k === 'shx' ? 0.5 : 0.18);
+    om += ((still ? 0 : S.spin || 0) - om) * 0.08; rot += om * dt;
+    for (let i = 0; i < N; i++) P.rs[i] += (S.shape((i / N) * TAU, still ? 0.2 : rot) - P.rs[i]) * ease(0.14);
+    vs += (1 - P.scale) * 0.14; vs *= 0.8; P.scale += vs;
+    const lean = still ? 0 : clamp(-om * 5, -9, 9);
+    hv += (-120 * (P.hx - lean) - 9 * hv) * dt; P.hx += hv * dt;
+    if (still) { P.scale = 1; vs = 0; P.hx = 0; hv = 0; }
+    P.blink += ((!still && P.v.joy < 0.5 && total % 3.4 < 0.13 ? 0.1 : 1) - P.blink) * 0.5;
+    if (!still && (boilT += dt) > 0.15) { boilT = 0; P.ph = [rnd() * TAU, rnd() * TAU, rnd() * TAU]; }   // the line is drawn again
+    cards.forEach((c) => {
+      // Each one looks at the cursor from where it stands.
+      const b = c.svg.getBoundingClientRect(), dx = mx - (b.left + b.width / 2), dy = my - (b.top + b.height / 2), d = Math.hypot(dx, dy) || 1, m = still ? 0 : Math.min(8, d / 14);
+      c.g[0] += ((dx / d) * m - c.g[0]) * 0.2; c.g[1] += ((dy / d) * m - c.g[1]) * 0.2;
+      const v = P.v, keep = [v.gx, v.gy, v.tilt];
+      v.gx += v.pw * c.g[0]; v.gy += v.pw * c.g[1]; v.tilt += (v.pw * c.g[0] * 0.14) / 8;
+      c.svg.innerHTML = c.O.draw(P);
+      [v.gx, v.gy, v.tilt] = keep;
+    });
+    if (auto && !still && t > DUR) set((cur + 1) % 6, true);
+    if (!still && !document.hidden && !raf) raf = requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } });
+  sync(); set(0, false);
+  window.Chars = { set: (i) => { auto = false; sync(); set(i, true); }, state: () => ({ cur, auto, name: STATES[cur].name, len: cards.map((c) => c.svg.innerHTML.length) }) };
+})();
+</script>
+</body>
+</html>
