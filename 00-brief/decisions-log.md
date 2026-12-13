@@ -8,7 +8,7 @@ Track design and build decisions as they're made.
 
 **Decision:** `/playground` is the site's page for side projects and small interaction pieces. Its principle is show, not tell: a wall of things that run (Thinking states, Shopping Canvas for AI, Hold to approve, the team's recognitions as messages, Rewind, the Radio, ZAO charts, Write Like Webex), each with its name and one fact; a ledger and more of the thing are one click in.
 
-**Entries:** the works page's sixth plate (six cards on the cover's cloth, the card under the cursor rising) and a fifth line on the homepage index, whose cards are dealt from under the notebook when it is pointed at. From either, the page opens as a window that grows out of the cards, and closes back to them from the top of the page. A direct visit, phones and reduced motion get an ordinary page.
+**Entries:** the works page's sixth plate (six cards on the cover's cloth, the card under the cursor rising) and a line on the homepage index, whose cards are dealt from under the notebook when it is pointed at. (It went in as a fifth line; the same day Email came off the index and Playground became 04. Email stays on the About page and the CV.) From either, the page opens as a window that grows out of the cards, and closes back to them from the top of the page. A direct visit, phones and reduced motion get an ordinary page.
 
 **Retired:** the Build with AI page, its content file and its images. `/works/build-with-ai` redirects to `/playground`.
 

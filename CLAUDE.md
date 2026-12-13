@@ -9,8 +9,8 @@ Personal portfolio for Yankun, a senior product designer. The site is built arou
 1. **Homepage** (`/`, "01 · Monograph"):
    - The name "Yankun / *Wang*" is set at poster scale in Fraunces, and each letter's weight and softness follow the cursor.
    - The Field Notebook, a 3D book, stands in front of the name. It tilts toward the cursor, and its shadow falls away from it, as if the cursor were a lamp.
-   - A five-line index sits beside it: Works, Résumé (PDF), About, Email, Playground. It answers the cursor like the page around it:
-     - Its rules are strings, like the top rule: crossing one plucks it, and a fast sweep strums all six.
+   - A four-line index sits beside it: Works, Résumé (PDF), About, Playground. (Email is on the About page and the CV.) It answers the cursor like the page around it:
+     - Its rules are strings, like the top rule: crossing one plucks it, and a fast sweep strums all five.
      - Each label's letters swell under the cursor, like the name.
      - The row's rule inks outward from where the cursor came in.
      - Each arrow moves the way it points.
@@ -27,7 +27,7 @@ Personal portfolio for Yankun, a senior product designer. The site is built arou
 3. **Project detail** (`/works/:slug`, the case study): a vertical-scroll editorial layout, long-form and well paced.
 4. **Playground** (`/playground`): side projects and small interaction pieces, running. Show > tell.
    - A wall, pictures first: each tile is the thing itself (a recording playing, or a piece that works), with its name and one fact under it. Everything else is one click in: a ledger beside the picture at full size.
-   - It has two ways in, the homepage's fifth line and the works page's sixth plate (six cards on the cover's cloth). From either it opens as a window: the frame grows from the cards to the page, over the page it came from. “← Works” (or “← Home”) and Esc close it back from the top of the page.
+   - It has two ways in, the homepage's fourth line and the works page's sixth plate (six cards on the cover's cloth). From either it opens as a window: the frame grows from the cards to the page, over the page it came from. “← Works” (or “← Home”) and Esc close it back from the top of the page.
    - A direct visit, a phone and reduced motion get it as an ordinary page.
    - It replaced the Build with AI page in December 2026 (`/works/build-with-ai` goes to `/playground`). The prototype is in `03-prototype-explore/playground/`.
 

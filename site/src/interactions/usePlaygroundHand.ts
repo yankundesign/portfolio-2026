@@ -3,7 +3,7 @@ import { HomeHand } from './playgroundHand';
 import { playgroundWindow } from './playgroundWindow';
 
 /**
- * usePlaygroundHand — the hand of cards under the homepage's fifth line.
+ * usePlaygroundHand — the hand of cards under the homepage's fourth line.
  * Pointing at the row deals it (HomeHand); it is also what the playground
  * opens out of and closes back to (PlaygroundWindow). `active`: the homepage
  * is the page (the notebook closed, not a phone).

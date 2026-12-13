@@ -176,12 +176,12 @@
 
 .aside span { display: block; }
 
-/* Five rows. It sits a little above the page's middle, so the Playground's hand has the paper below it. */
+/* Four rows. The Playground's hand has the paper below them. */
 .index {
   position: absolute;
   left: var(--m);
-  top: calc(50% - 52px + 2vh);
-  top: round(calc(50% - 52px + 2vh), 1px); /* whole pixels, so the drawn rules stay crisp */
+  top: calc(50% + 2vh);
+  top: round(calc(50% + 2vh), 1px); /* whole pixels, so the drawn rules stay crisp */
   z-index: 3;
   width: min(25vw, 360px);
 }

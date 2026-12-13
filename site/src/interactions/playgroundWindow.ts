@@ -2,7 +2,7 @@
  * PlaygroundWindow — what the playground opens from.
  *
  * The playground has two ways in: the sixth plate on the works page's contact
- * sheet, and the hand of cards under the homepage's fifth line. Opened from
+ * sheet, and the hand of cards under the homepage's fourth line. Opened from
  * either, the page lies over the page it came from, and its frame grows from
  * the plate (or the hand) to the window; closing sends it back. Each of the
  * two registers here while it is on the page, so the playground can ask where

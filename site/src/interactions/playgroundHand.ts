@@ -94,7 +94,7 @@ export interface HomeHandParts {
 }
 
 /**
- * HomeHand — the hand under the homepage's fifth line.
+ * HomeHand — the hand under the homepage's fourth line.
  *
  * One number per card, d: 0 is tucked under the notebook's lower left corner,
  * 1 is its place in the hand. Pointing at the Playground row (or at the hand)

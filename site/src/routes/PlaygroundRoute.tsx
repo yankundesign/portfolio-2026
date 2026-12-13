@@ -31,7 +31,7 @@ export interface PlaygroundRouteProps {
  * running. A wall, pictures first: a tile's caption is its name and one fact,
  * and everything else is one click in.
  *
- * It has two ways in, the works page's sixth plate and the homepage's fifth
+ * It has two ways in, the works page's sixth plate and the homepage's fourth
  * line, and from either it opens as a window: the frame grows from the plate
  * to the page (PlaygroundPage). “← Works” and Esc close it back from the top
  * of the page. A direct visit, a phone and reduced motion get the page plainly.

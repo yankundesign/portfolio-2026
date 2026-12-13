@@ -71,8 +71,8 @@ function Glyphs({ text }: { text: string }) {
   );
 }
 
-/** The index's rules as strings: six lines, and the ink of the five under the rows. */
-const ROWS = 5;
+/** The index's rules as strings: five lines, and the ink of the four under the rows. */
+const ROWS = 4;
 
 export interface HomeRouteProps {
   /**
@@ -95,7 +95,7 @@ export interface HomeRouteProps {
  * Narrow screens keep the homepage composition (stacked) and show the works
  * page as a single column instead of a 3D spread.
  *
- * The playground opens from here twice: from the index's fifth line, whose
+ * The playground opens from here twice: from the index's fourth line, whose
  * cards are dealt under it, and from the works page's sixth plate. On a
  * pointer's screen it opens over this page, which stays as it was underneath.
  */
@@ -211,7 +211,7 @@ export default function HomeRoute({ covered }: HomeRouteProps) {
   const [leaving, setLeaving] = useState(false);
   // Coming back with a case study's opening board in the air: the notebook fades in under it.
   const [returning] = useState(() => plateCarry.returning !== null);
-  // The playground, from the index's fifth line or the works page's sixth
+  // The playground, from the index's fourth line or the works page's sixth
   // plate. On a pointer's screen it opens over this page, out of what was
   // clicked (PlaygroundWindow); on a phone, and with motion reduced, the page
   // simply changes.
@@ -310,16 +310,10 @@ export default function HomeRoute({ covered }: HomeRouteProps) {
                 <span className={styles.arrow}><span className={styles.go}>→</span></span>
               </Link>
             </li>
-            <li data-index-row>
-              <a href="mailto:yankunux@gmail.com">
-                <span className={styles.n}>04</span><Glyphs text="Email" />
-                <span className={styles.arrow}><span className={styles.go} data-dir="ne">↗</span></span>
-              </a>
-            </li>
             {/* Playground's arrow points down, at where its cards land. */}
             <li ref={playRowRef} data-index-row>
               <a ref={playLinkRef} href="/playground" onClick={playFromHome}>
-                <span className={styles.n}>05</span><Glyphs text="Playground" />
+                <span className={styles.n}>04</span><Glyphs text="Playground" />
                 <span className={styles.arrow}><span className={styles.go} data-dir="s">↓</span></span>
               </a>
             </li>
