@@ -4,7 +4,7 @@ Track design and build decisions as they're made.
 
 ---
 
-## 2026-12-12 · The playground replaces Build with AI (ported to the site, not yet deployed)
+## 2026-12-12 · The playground replaces Build with AI (ported to the site, deployed 2026-12-12)
 
 **Decision:** `/playground` is the site's page for side projects and small interaction pieces. Its principle is show, not tell: a wall of things that run (Thinking states, Shopping Canvas for AI, Hold to approve, the team's recognitions as messages, Rewind, the Radio, ZAO charts, Write Like Webex), each with its name and one fact; a ledger and more of the thing are one click in.
 
