@@ -5,6 +5,8 @@ import { useContentsStamp } from '../../interactions/useContentsStamp';
 import { usePlateFlight } from '../../interactions/usePlateFlight';
 import { usePlateLoop } from '../../interactions/usePlateLoop';
 import { plateCarry, type PlateSource } from '../../interactions/plateCarry';
+import { usePlaygroundPlate } from '../../interactions/usePlaygroundPlate';
+import PlaygroundPlate from '../playground/PlaygroundCards';
 import styles from './NotebookContents.module.css';
 
 export interface NotebookContentsProps {
@@ -68,7 +70,9 @@ function RowBody({ project, i }: { project: Project; i: number }) {
  * another, and play again when the reader points at another title.
  *
  * A plate can be on the sheet without a contents row (inContents: false); it
- * is unnumbered and raises nothing.
+ * is unnumbered and raises nothing. The Playground is one: its plate is six
+ * cards on the cover's cloth, the card under the cursor rises, and the page
+ * opens out of the plate's frame (usePlaygroundPlate).
  *
  * The contents title and the plates start on one line: the title is trimmed to
  * its caps, so the top of the C sits on the plates' top edge.
@@ -84,8 +88,10 @@ export default function NotebookContents({ projects, contents, onOpenProject, lo
   const { playLoop, videoRef } = usePlateLoop();
   const pageRef = useRef<HTMLElement>(null);
   const tocRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLAnchorElement>(null);
   usePlateFlight(pageRef, plateOf(current));
   useContentsStamp(tocRef, active);
+  usePlaygroundPlate(cardsRef);
 
   // A title pointed at may be opened next: have its case study's opening still ready.
   const pointed = playing?.slug;
@@ -127,7 +133,7 @@ export default function NotebookContents({ projects, contents, onOpenProject, lo
   const linkProps = (project: Project) => {
     if (project.externalUrl) return { href: project.externalUrl };
     return {
-      href: `/works/${project.slug}`,
+      href: project.path ?? `/works/${project.slug}`,
       onClick: (e: MouseEvent) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
@@ -188,6 +194,7 @@ export default function NotebookContents({ projects, contents, onOpenProject, lo
                 <a
                   key={project.slug}
                   {...linkProps(project)}
+                  ref={project.plate === 'cards' ? cardsRef : undefined}
                   className={styles.thumb}
                   tabIndex={row >= 0 ? -1 : undefined}
                   aria-hidden={row >= 0 ? true : undefined}
@@ -196,7 +203,7 @@ export default function NotebookContents({ projects, contents, onOpenProject, lo
                   onPointerLeave={row >= 0 ? release : undefined}
                 >
                   <span className={styles.thumbFrame} data-thumb-frame>
-                    {project.mockup && <img src={mockupThumb(project.mockup)} alt="" draggable={false} />}
+                    {project.plate === 'cards' ? <PlaygroundPlate /> : project.mockup && <img src={mockupThumb(project.mockup)} alt="" draggable={false} />}
                   </span>
                   <span className={styles.thumbCaption}>
                     {row >= 0 && <span className={styles.capN}>{nn(row)}</span>}

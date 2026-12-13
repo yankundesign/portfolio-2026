@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router'
 import { AnimatePresence } from 'framer-motion'
 import HomeRoute from './routes/HomeRoute'
 import ProjectRoute from './routes/ProjectRoute'
@@ -8,10 +8,12 @@ import ColophonRoute from './routes/ColophonRoute'
 import CvRoute from './routes/CvRoute'
 import AboutRoute from './routes/AboutRoute'
 import RadioRoute from './routes/RadioRoute'
+import PlaygroundRoute from './routes/PlaygroundRoute'
 import NotFoundRoute from './routes/NotFoundRoute'
 import InkFilters from './components/shared/InkFilters'
 import PlateCarrier from './components/shared/PlateCarrier'
 import { projects } from './data/projects'
+import { playgroundWindow } from './interactions/playgroundWindow'
 import { WashTuneProvider } from './components/shared/WashTuneContext'
 import WashTuneMount from './components/shared/WashTuneMount'
 
@@ -19,6 +21,12 @@ import WashTuneMount from './components/shared/WashTuneMount'
  * "/" and "/works" are one place: the homepage and its notebook, closed or
  * open. HomeRoute stays mounted across the two so the notebook can animate
  * between them; every other path renders through Routes as before.
+ *
+ * The playground is the one page that can lie over that place: opened from the
+ * homepage's fifth line or the works page's sixth plate, it is a window that
+ * grows out of what was clicked, and the page it came from stays mounted under
+ * it. A direct visit to /playground (and a phone, and reduced motion) gets it
+ * as an ordinary route.
  */
 const SITE = 'Yankun Wang'
 
@@ -31,6 +39,7 @@ function titleFor(pathname: string): string {
   if (path === '/about') return `About — ${SITE}`
   if (path === '/colophon') return `Colophon — ${SITE}`
   if (path === '/radio') return `Radio — ${SITE}`
+  if (path === '/playground') return `Playground — ${SITE}`
   if (path.startsWith('/journal/')) return `Journal — ${SITE}`
   if (path.startsWith('/experiments/')) return SITE
   const project = /^\/works\/([^/]+)$/.exec(path)
@@ -40,18 +49,23 @@ function titleFor(pathname: string): string {
 
 function AnimatedRoutes() {
   const location = useLocation()
-  const isHome = location.pathname === '/' || location.pathname === '/works'
+  // The page the playground lies over, when it was opened over one.
+  const under = location.pathname === '/playground' ? playgroundWindow.under(location.state) : null
+  const isHome = location.pathname === '/' || location.pathname === '/works' || under !== null
   useEffect(() => {
     document.title = titleFor(location.pathname)
   }, [location.pathname])
   return (
+    <>
     <AnimatePresence mode="wait">
-      {isHome ? <HomeRoute key="home" /> : (
+      {isHome ? <HomeRoute key="home" covered={under ?? undefined} /> : (
       <Routes location={location} key={location.pathname}>
         <Route path="/works/:slug" element={<ProjectRoute />} />
         <Route path="/cv" element={<CvRoute />} />
         <Route path="/about" element={<AboutRoute />} />
         <Route path="/radio" element={<RadioRoute />} />
+        <Route path="/playground" element={<PlaygroundRoute />} />
+        <Route path="/works/build-with-ai" element={<Navigate to="/playground" replace />} />
         <Route path="/experiments/data-specimen" element={<DataSpecimenRedirect />} />
         <Route path="/experiments/data-specimen/" element={<DataSpecimenRedirect />} />
         <Route path="/journal/:slug" element={<JournalRoute />} />
@@ -60,6 +74,8 @@ function AnimatedRoutes() {
       </Routes>
       )}
     </AnimatePresence>
+    {under && <PlaygroundRoute over />}
+    </>
   )
 }
 

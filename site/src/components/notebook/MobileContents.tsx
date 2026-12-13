@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import type { Project } from '../../data/projects';
+import PlaygroundPlate from '../playground/PlaygroundCards';
 import styles from './MobileContents.module.css';
 
 export interface MobileContentsProps {
@@ -17,7 +18,8 @@ const nn = (i: number) => String(i + 1).padStart(2, '0');
  * MobileContents — the works page on narrow screens. A 3D spread at phone
  * width would shrink the contents past reading, so the notebook's page is set
  * as a single column: the same contents, each entry with its plate and line.
- * A plate that is on the sheet but not in the contents comes last, unnumbered.
+ * A plate that is on the sheet but not in the contents comes last, unnumbered:
+ * the Playground, whose plate is its six cards.
  * It arrives with a short paper cross-fade.
  */
 export default function MobileContents({ projects, contents, onOpenProject, onClose }: MobileContentsProps) {
@@ -40,11 +42,11 @@ export default function MobileContents({ projects, contents, onOpenProject, onCl
           <li key={project.slug}>
             <a
               className={styles.entry}
-              href={project.externalUrl ?? `/works/${project.slug}`}
+              href={project.externalUrl ?? project.path ?? `/works/${project.slug}`}
               onClick={open(project)}
             >
               <span className={styles.frame}>
-                {project.mockup && <img src={project.mockup} alt="" loading="lazy" draggable={false} />}
+                {project.plate === 'cards' ? <PlaygroundPlate /> : project.mockup && <img src={project.mockup} alt="" loading="lazy" draggable={false} />}
               </span>
               <span className={styles.meta}>{rowOf(project) >= 0 ? `${nn(rowOf(project))} · ` : ''}{project.year}</span>
               <span className={styles.name}>{project.title}</span>

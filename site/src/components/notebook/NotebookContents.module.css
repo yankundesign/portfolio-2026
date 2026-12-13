@@ -245,6 +245,7 @@
 
 /* The plate's edge is the contents' hairline, flush to the screenshot. */
 .thumbFrame {
+  position: relative; /* the Playground's plate fills it */
   display: block;
   aspect-ratio: 1920 / 1200;
   overflow: hidden;

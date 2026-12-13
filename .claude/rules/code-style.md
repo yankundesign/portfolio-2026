@@ -18,7 +18,7 @@
 
 ## Component organization
 
-Three subdirectories in `src/components/`, one per layer, plus `shared/`. The homepage itself is `routes/HomeRoute.tsx`, which serves both `/` and `/works`.
+Four subdirectories in `src/components/`, one per layer, plus `shared/`. The homepage itself is `routes/HomeRoute.tsx`, which serves both `/` and `/works`.
 
 - **`notebook/`**: the Field Notebook (homepage object and works page).
   - `Notebook.tsx`: the 3D book.
@@ -26,6 +26,7 @@ Three subdirectories in `src/components/`, one per layer, plus `shared/`. The ho
   - `NotebookContents.tsx`: the works spread.
   - `MobileContents.tsx`: the works list on phones.
 - **`project/`**: project detail (vertical scroll, plate and reading layouts).
+- **`playground/`**: the playground's tiles (`ThinkingStates`, `CanvasFilm`, `HoldToApprove`, `TeamMessages`, `Rewind`, `Radio`, `ZaoCharts`, `WriteLikeWebex`), the opened view (`Opened`), the six cards (`PlaygroundCards`), and one stylesheet scoped under `.root`. The route is `routes/PlaygroundRoute.tsx`.
 - **`shared/`**: reusable across layers: `Grain.tsx`, `FigCaption.tsx`, ink filters, the wash tuner.
 
 ## CSS
@@ -41,6 +42,7 @@ Three subdirectories in `src/components/`, one per layer, plus `shared/`. The ho
   - `notebookEngine.ts`: a plain class that drives the book.
   - `useNotebook`: the thin hook around the engine.
   - Plain classes: `monographPointer.ts`, `monographIndex.ts`, `pluckedLine.ts`, `cursorLabel.ts`, `plateFlight.ts`, `plateCarry.ts` (the plate carried between the works page and a case study), `contentsStamp.ts`, `ruleStrings.ts` (the case studies' ringing rules), `screenView.ts` (a board's screen enlarged).
+  - `playground/`: the playground's pieces as plain functions, `mountX(): () => void`, each addressing its tile's parts by class name (`kit.ts` has their shared `Scope` and `stage`); `page.ts` is the page as a window. `playgroundHand.ts` (the cards' fan and hand) and `playgroundWindow.ts` (what the page opens from) sit beside them, with `usePlaygroundHand` and `usePlaygroundPlate`.
   - Hooks: `useMonographPointer`, `useTrailingPeek`, `useContentsSelection`, `useContentsStamp`, `useFollowLabel`, `usePlateFlight`, `usePlateLoop`, `usePlateLanding`, `useInputModality`, `useMediaQuery`, `useReducedMotion`, `useRunningHead`, `useBoardVideo`, `useInspect`.
   - `motion.ts`: easing and tween.
 - Each hook returns state and handlers that components consume.

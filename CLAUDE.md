@@ -9,12 +9,13 @@ Personal portfolio for Yankun, a senior product designer. The site is built arou
 1. **Homepage** (`/`, "01 · Monograph"):
    - The name "Yankun / *Wang*" is set at poster scale in Fraunces, and each letter's weight and softness follow the cursor.
    - The Field Notebook, a 3D book, stands in front of the name. It tilts toward the cursor, and its shadow falls away from it, as if the cursor were a lamp.
-   - A four-line index sits beside it: Works, Résumé (PDF), About, Email. It answers the cursor like the page around it:
-     - Its rules are strings, like the top rule: crossing one plucks it, and a fast sweep strums all five.
+   - A five-line index sits beside it: Works, Résumé (PDF), About, Email, Playground. It answers the cursor like the page around it:
+     - Its rules are strings, like the top rule: crossing one plucks it, and a fast sweep strums all six.
      - Each label's letters swell under the cursor, like the name.
      - The row's rule inks outward from where the cursor came in.
      - Each arrow moves the way it points.
      - Pointing at Works cracks the notebook's cover.
+     - Pointing at Playground deals a hand of six cards under the index, from under the notebook's corner. At rest there is nothing there.
    - One sentence in the top right corner states a conviction about the work, in the cover title's italic: "A good tool goes quiet in the hand. I work until the AI does too." It is a belief, not a bio, and it never describes a product as hard or messy (a hiring manager reads that as their product). The cover says what the object is; nothing else on the page repeats it.
    - The notebook *is* the navigation: there is no nav bar.
 2. **Works** (`/works`): the same notebook, open.
@@ -24,6 +25,11 @@ Personal portfolio for Yankun, a senior product designer. The site is built arou
    - `/` and `/works` are one route, `HomeRoute`. The URL decides whether the book is open, and the book animates between the two.
    - On phones (≤ 900px) the works page is a single-column list.
 3. **Project detail** (`/works/:slug`, the case study): a vertical-scroll editorial layout, long-form and well paced.
+4. **Playground** (`/playground`): side projects and small interaction pieces, running. Show > tell.
+   - A wall, pictures first: each tile is the thing itself (a recording playing, or a piece that works), with its name and one fact under it. Everything else is one click in: a ledger beside the picture at full size.
+   - It has two ways in, the homepage's fifth line and the works page's sixth plate (six cards on the cover's cloth). From either it opens as a window: the frame grows from the cards to the page, over the page it came from. “← Works” (or “← Home”) and Esc close it back from the top of the page.
+   - A direct visit, a phone and reduced motion get it as an ordinary page.
+   - It replaced the Build with AI page in December 2026 (`/works/build-with-ai` goes to `/playground`). The prototype is in `03-prototype-explore/playground/`.
 
 The portfolio itself is a product demonstration.
 
@@ -134,6 +140,7 @@ When adding a new image:
   - `NotebookContents.tsx`: the works spread.
   - `MobileContents.tsx`: the works list on phones.
 - `components/project/`: project detail (vertical scroll, plate and reading layouts). Control Hub Workflows (slug `control-hub-agentic`, project 01), the Control Hub AI Assistant (`chai`, 02), Ebb (`ebb`, 03) and SAP Fieldglass (`sap-fieldglass`, 05) use the notebook layout: shared pieces in `NotebookCase.tsx` and `NotebookCase.module.css` (running head, opener, chapter marks, the fold, one type scale), and every screen on a board (`ClothBoard.tsx`). Each case study has one ground, set on its `ScreenInspector`: Haze for Workflows (ink's hue lifted toward the lamp, with rings and grain), Vellum for CHAI (ink mixed into paper at 15%, for dark and light screens alike). Paper is kept for light artwork with its own mat or labels. SAP Fieldglass is on Vellum too: its four role homepages sit two to a board, each a whole page under its role's stamp (`tall`), and its composed slides, which have mats of their own, are shown as themselves (`tone: 'bare'`). Ebb's ground is Wash, the watercolour its own slides are composed on (`images/ebb/wash.webp`): its slides are shown as themselves, and its two phone recordings sit on Wash, each on the left page with its text on the right (`.beside`; a screen marked `phone` gets the display's corner and is held to the window's height). The cover's navy cloth was the first ground and no page uses it now. The options are in `03-prototype-explore/case-study-backdrops/`. Pages: `ControlHubAgenticNotebook.tsx`, `ChaiNotebook.tsx`, `EbbNotebook.tsx`, `SapFieldglassNotebook.tsx`. Their older pages stay at `?v=3`; references in `00-brief/references/agentic-case-study-v4/`.
+- `components/playground/` and `routes/PlaygroundRoute.tsx`: the playground. One stylesheet, `Playground.module.css`, scoped under a local `.root`; inside it the pieces keep their own class names (`:global`), because they are built and driven by plain functions in `interactions/playground/` (`mountThinking`, `mountHold`, `mountRewind`, `mountRadio`, `mountMessages`, `mountRecordings`, `mountOpened`, and `PlaygroundPage`, the page as a window). Each tile's component is its markup and one effect. `PlaygroundCards.tsx` draws the six cards for the works plate, the phone list and the homepage's hand (`playgroundHand.ts`); `playgroundWindow.ts` is where the plate and the hand register as what the page opens from. The pieces are product UI in their own styles, so their colours are their own; the page around them is ink on paper. Recordings and stills are in `public/playground/` (MP4 with JPG posters). The recognitions' words are in `data/playground.ts`, never with a name.
 - `components/shared/`: reusable pieces (`Grain`, `FigCaption`, ink filters, the wash tuner, `StringRule`, `SpringRule`).
 - In the notebook case studies:
   - All four are set on the fold (`.a` and `.b` in `NotebookCase.module.css`): two edges, the page's left edge and its centre. The left page holds what to keep (the claim, a title, a quote, in Fraunces); the right page holds why (Geist). First lines share a baseline. Boards and wide drawings take the whole spread; a phone's recording, a page tall, takes the left page. A sequence is a strip of steps (`StepStrip`: the run in Workflows, the three releases in CHAI), a title and its text a `Pair`, a trade-off or a scope a ledger entry under its reason (`Entry`), a research finding a quote under a full rule (`Finding`). A result that is a number is set as the number (3% → 18%, 1,000+, 12 s and 18 s). The opener's short answers are three across, or four (Fieldglass and Ebb). A one-word title (Ebb) is the italic line alone, and a fact can be a link (Ebb, on the App Store). Serif sizes step by 1.5: 19, 29, 43, 66 at 1440. Under 900px the pages stack, left first.
@@ -168,7 +175,8 @@ Engine-style animation code lives in plain classes, not in hook bodies. The stri
 
 **In:**
 - Monograph homepage with the Field Notebook.
-- Works page (the open notebook). The contents list `contents` from `data/projects.ts`: every project not marked `inContents: false`. The contact sheet shows every project. Build with AI is a plate on the sheet, unnumbered, with no contents row; on phones it comes last in the list, unnumbered.
+- Works page (the open notebook). The contents list `contents` from `data/projects.ts`: every project not marked `inContents: false`. The contact sheet shows every project. The Playground is a plate on the sheet (`plate: 'cards'`, `path: '/playground'`), unnumbered, with no contents row; on phones it comes last in the list, unnumbered.
+- Playground (`/playground`).
 - Case studies.
 - CV page.
 - About page.

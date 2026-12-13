@@ -176,11 +176,12 @@
 
 .aside span { display: block; }
 
+/* Five rows. It sits a little above the page's middle, so the Playground's hand has the paper below it. */
 .index {
   position: absolute;
   left: var(--m);
-  top: calc(50% + 2vh);
-  top: round(calc(50% + 2vh), 1px); /* whole pixels, so the drawn rules stay crisp */
+  top: calc(50% - 52px + 2vh);
+  top: round(calc(50% - 52px + 2vh), 1px); /* whole pixels, so the drawn rules stay crisp */
   z-index: 3;
   width: min(25vw, 360px);
 }
@@ -278,6 +279,33 @@
 
 .index li:hover .go[data-dir='ne'],
 .index li:focus-within .go[data-dir='ne'] { transform: translate(4px, -4px); }
+
+/* Playground's arrow points down, at where its cards land. */
+.index li:hover .go[data-dir='s'],
+.index li:focus-within .go[data-dir='s'] { transform: translateY(5px); }
+
+/* The hand: the playground's six cards on one arc, about a point below them
+ * (HomeHand). It lies under the index and under the notebook, and is nothing
+ * until the Playground row is pointed at. */
+.hand {
+  --ch: min(12.5vh, 124px);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 20px);
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: calc(var(--ch) * 1.14);
+  pointer-events: none;
+}
+
+.hand[data-out] { pointer-events: auto; cursor: pointer; }
+
+.hand > span {
+  width: calc(var(--ch) * 60 / 95);
+  opacity: 0;
+  box-shadow: 0 0 0 1px rgba(22, 38, 94, 0.1), 0 1px 2px rgba(22, 38, 94, 0.16), 0 8px 18px rgba(22, 38, 94, 0.16);
+}
 
 /* About: a photo trails the cursor while the link is hovered. */
 .peek {
@@ -432,6 +460,7 @@
   .peek,
   .rule,
   .strings,
+  .hand,
   .openLabel { display: none; }
 
   .frame {

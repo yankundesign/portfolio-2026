@@ -1,12 +1,11 @@
 import { useEffect, useLayoutEffect } from 'react';
-import { Link, useLocation, useParams } from 'react-router';
+import { Link, Navigate, useLocation, useParams } from 'react-router';
 import ChaiProject from '../components/project/ChaiProject';
 import ChaiNotebook from '../components/project/ChaiNotebook';
 import ControlHubAgenticProject from '../components/project/ControlHubAgenticProject';
 import ControlHubAgenticNotebook from '../components/project/ControlHubAgenticNotebook';
 import SapFieldglassProject from '../components/project/SapFieldglassProject';
 import SapFieldglassNotebook from '../components/project/SapFieldglassNotebook';
-import BuildWithAiProject from '../components/project/BuildWithAiProject';
 import EbbProject from '../components/project/EbbProject';
 import EbbNotebook from '../components/project/EbbNotebook';
 import Grain from '../components/shared/Grain';
@@ -16,8 +15,8 @@ import styles from './ProjectRoute.module.css';
 /**
  * /works/:slug — project detail route.
  *
- * CHAI, Control Hub Agentic, Build with AI, SAP Fieldglass, and Ebb have
- * bespoke layouts. CHAI, Control Hub Agentic, Ebb and SAP Fieldglass share
+ * CHAI, Control Hub Agentic, SAP Fieldglass, and Ebb have bespoke layouts.
+ * Build with AI became the playground: its old address goes to /playground. CHAI, Control Hub Agentic, Ebb and SAP Fieldglass share
  * the notebook layout (NotebookCase.tsx); their older pages stay at ?v=3.
  * Other projects render a stub with the canvas-card info.
  *
@@ -79,6 +78,7 @@ export default function ProjectRoute() {
   }, [slug]);
 
   if (externalUrl) return null;
+  if (slug === 'build-with-ai' || slug === 'playground') return <Navigate to="/playground" replace />;
 
   // The notebook case studies (Control Hub Workflows, CHAI, SAP Fieldglass)
   // carry their own running head, back link included. Their older pages stay
@@ -105,8 +105,6 @@ export default function ProjectRoute() {
           v3 ? <ChaiProject /> : <ChaiNotebook backTo={backToWorks} />
         ) : slug === 'control-hub-agentic' ? (
           v3 ? <ControlHubAgenticProject /> : <ControlHubAgenticNotebook backTo={backToWorks} />
-        ) : slug === 'build-with-ai' ? (
-          <BuildWithAiProject />
         ) : slug === 'sap-fieldglass' ? (
           v3 ? <SapFieldglassProject /> : <SapFieldglassNotebook backTo={backToWorks} />
         ) : slug === 'ebb' ? (

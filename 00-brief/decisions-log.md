@@ -4,6 +4,22 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-12 · The playground replaces Build with AI (ported to the site, not yet deployed)
+
+**Decision:** `/playground` is the site's page for side projects and small interaction pieces. Its principle is show, not tell: a wall of things that run (Thinking states, Shopping Canvas for AI, Hold to approve, the team's recognitions as messages, Rewind, the Radio, ZAO charts, Write Like Webex), each with its name and one fact; a ledger and more of the thing are one click in.
+
+**Entries:** the works page's sixth plate (six cards on the cover's cloth, the card under the cursor rising) and a fifth line on the homepage index, whose cards are dealt from under the notebook when it is pointed at. From either, the page opens as a window that grows out of the cards, and closes back to them from the top of the page. A direct visit, phones and reduced motion get an ordinary page.
+
+**Retired:** the Build with AI page, its content file and its images. `/works/build-with-ai` redirects to `/playground`.
+
+**Rejected on the way (sixteen rounds on the prototype):** a book-page flip as the way in, sticky notes, empty “lab” slots, product-photo cards, stamps, a dotted ground under the wall.
+
+**Open:** three lines are stand-ins for Yankun to write: the opener's sentence, the six Thinking-states lines, and the messages' heading. The plate's caption is still the Build with AI one. Stills are JPG (no WebP encoder was at hand).
+
+**Source:** `03-prototype-explore/playground/`
+
+---
+
 ## 2026-12-06 · Geist for case-study reading text (adopted, not yet deployed)
 
 **Decision:** The case studies' running prose is Geist: weight 330, 16px on 28.5px (Yankun's setting from the prototype's tuner). All five: Control Hub Workflows, CHAI, SAP Fieldglass, Ebb, Build with AI, and the v3 pages through the shared components. Fraunces keeps every title, claim, quote, chapter word and drawing label. The homepage, works page, About and CV are unchanged, pixel for pixel, and never load the Geist file.

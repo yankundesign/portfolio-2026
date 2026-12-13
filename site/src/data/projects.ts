@@ -34,6 +34,13 @@ export interface Project {
   inContents?: boolean;
   /** What the raised plate says on the works page. Omitted: the plate shows its caption only. */
   notes?: PlateNotes;
+  /** Where the project opens, when it is not a case study at /works/:slug. */
+  path?: string;
+  /**
+   * 'cards': the plate is not a picture but the playground's six cards on the
+   * cover's cloth (PlaygroundPlate), and the page opens out of it.
+   */
+  plate?: 'cards';
   year: string;
   collaborators: string[];
   /** One-line impact for the project. Carried into stub case studies. */
@@ -301,8 +308,10 @@ export const projects: Project[] = [
       'Simplified dense workforce-management surfaces for enterprise customers.',
   },
   {
-    slug: 'build-with-ai',
-    title: 'Build with AI',
+    slug: 'playground',
+    title: 'Playground',
+    path: '/playground',
+    plate: 'cards',
     role: 'ai tools and team systems',
     subtitle:
       'A working shelf of AI builds.',
@@ -318,7 +327,6 @@ export const projects: Project[] = [
     gridRow: 3,
     alignVertical: 'start',
     aspect: '1-1',
-    mockup: '/canvas/mockups/build-with-ai.png',
     canvasStatus: 'Ongoing',
     canvasTags: ['Internal tools', 'Prompt systems', 'Team workflows'],
     canvasProofs: ['Experiments → reusable tools'],

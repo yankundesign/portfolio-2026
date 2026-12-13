@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import Notebook from '../components/notebook/Notebook';
 import NotebookContents from '../components/notebook/NotebookContents';
 import MobileContents from '../components/notebook/MobileContents';
+import { Cards } from '../components/playground/PlaygroundCards';
 import Grain from '../components/shared/Grain';
 import { contents, projects, type Project } from '../data/projects';
 import { useNotebook, type NotebookState } from '../interactions/useNotebook';
@@ -12,6 +13,8 @@ import { useInputModality } from '../interactions/useInputModality';
 import { useMediaQuery } from '../interactions/useMediaQuery';
 import { useReducedMotion } from '../interactions/useReducedMotion';
 import { plateCarry, type PlateSource } from '../interactions/plateCarry';
+import { playgroundWindow, type PlaygroundBase, type PlaygroundState } from '../interactions/playgroundWindow';
+import { usePlaygroundHand } from '../interactions/usePlaygroundHand';
 import styles from './HomeRoute.module.css';
 
 const NARROW = '(max-width: 900px)';
@@ -68,8 +71,17 @@ function Glyphs({ text }: { text: string }) {
   );
 }
 
-/** The index's rules as strings: five lines, and the ink of the four under the rows. */
-const ROWS = 4;
+/** The index's rules as strings: six lines, and the ink of the five under the rows. */
+const ROWS = 5;
+
+export interface HomeRouteProps {
+  /**
+   * The playground lies over this page, opened from it (see App): the URL is
+   * /playground, and this is the page underneath, as it was. It is inert until
+   * the playground has gone.
+   */
+  covered?: PlaygroundBase;
+}
 
 /**
  * HomeRoute — the homepage (01 · Monograph) and the works page, as one place.
@@ -82,14 +94,18 @@ const ROWS = 4;
  *
  * Narrow screens keep the homepage composition (stacked) and show the works
  * page as a single column instead of a 3D spread.
+ *
+ * The playground opens from here twice: from the index's fifth line, whose
+ * cards are dealt under it, and from the works page's sixth plate. On a
+ * pointer's screen it opens over this page, which stays as it was underneath.
  */
-export default function HomeRoute() {
+export default function HomeRoute({ covered }: HomeRouteProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
   const narrow = useMediaQuery(NARROW);
   const modality = useInputModality();
-  const wantOpen = location.pathname === '/works';
+  const wantOpen = (covered ?? location.pathname) === '/works';
 
   const rootRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLButtonElement>(null);
@@ -98,12 +114,15 @@ export default function HomeRoute() {
   const ruleRef = useRef<SVGSVGElement>(null);
   const openLabelRef = useRef<HTMLDivElement>(null);
   const indexRef = useRef<HTMLDivElement>(null);
+  const playRowRef = useRef<HTMLLIElement>(null);
+  const playLinkRef = useRef<HTMLAnchorElement>(null);
+  const handRef = useRef<HTMLAnchorElement>(null);
   const firstSync = useRef(true);
 
   // The intro: 'wait' (fonts loading, everything hidden) → 'run' (the rule draws,
   // the name rises, the notebook is set down) → 'done'. A visit that starts on
   // the open book, and reduced motion, skip it.
-  const [intro, setIntro] = useState<'wait' | 'run' | 'done'>(() => (wantOpen || reducedMotion ? 'done' : 'wait'));
+  const [intro, setIntro] = useState<'wait' | 'run' | 'done'>(() => (wantOpen || reducedMotion || covered ? 'done' : 'wait'));
   const playIntro = useRef(intro === 'wait');
 
   // A visit that starts on the open book (a direct link, or back from a case
@@ -120,8 +139,12 @@ export default function HomeRoute() {
   const { peekRef, show: showPeek, hide: hidePeek } = useTrailingPeek(reducedMotion);
   const pointer = useMonographPointer({
     engine, slotRef, nameRef, lampRef, ruleRef, openLabelRef, indexRef,
-    active: bookState === 'closed' && !narrow,
+    active: bookState === 'closed' && !narrow && !covered,
     reducedMotion,
+  });
+  usePlaygroundHand({
+    hostRef: handRef, rowRef: playRowRef, linkRef: playLinkRef, bookRef: slotRef,
+    active: bookState === 'closed' && !narrow,
   });
 
   // The URL decides; the book follows. Re-runs when an animation settles, so
@@ -188,19 +211,40 @@ export default function HomeRoute() {
   const [leaving, setLeaving] = useState(false);
   // Coming back with a case study's opening board in the air: the notebook fades in under it.
   const [returning] = useState(() => plateCarry.returning !== null);
+  // The playground, from the index's fifth line or the works page's sixth
+  // plate. On a pointer's screen it opens over this page, out of what was
+  // clicked (PlaygroundWindow); on a phone, and with motion reduced, the page
+  // simply changes.
+  const openPlayground = useCallback((from: PlaygroundBase) => {
+    const state: PlaygroundState = { from };
+    if (!narrow && !reducedMotion) {
+      playgroundWindow.open(modality === 'keyboard');
+      state.over = playgroundWindow.session;
+    }
+    navigate('/playground', { state });
+  }, [navigate, narrow, reducedMotion, modality]);
+  const playFromHome = (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    openPlayground('/');
+  };
+  // The playground has gone: whatever it closed back to takes the focus.
+  useEffect(() => { if (!covered) playgroundWindow.uncovered(); }, [covered]);
+
   const openProject = useCallback((project: Project, plate?: PlateSource) => {
     if (plateCarry.carrying) return;
+    if (project.path === '/playground') { openPlayground('/works'); return; }
     const go = () => navigate(`/works/${project.slug}`, { state: { fromCanvas: '/works' } });
     if (!plate || narrow || reducedMotion || !plateCarry.lands(project.slug)) { go(); return; }
     void plateCarry.take(project.slug, plate, () => setLeaving(true)).then(go);
-  }, [navigate, narrow, reducedMotion]);
+  }, [navigate, narrow, reducedMotion, openPlayground]);
 
   useEffect(() => {
-    if (!wantOpen) return;
+    if (!wantOpen || covered) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !plateCarry.carrying) closeWorks(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [wantOpen, closeWorks]);
+  }, [wantOpen, covered, closeWorks]);
 
   const homeHidden = narrow ? wantOpen : bookState !== 'closed';
 
@@ -213,6 +257,7 @@ export default function HomeRoute() {
       data-intro={intro}
       data-leaving={leaving || undefined}
       data-returning={returning || undefined}
+      inert={covered !== undefined}
     >
       <div ref={lampRef} className={styles.lamp} aria-hidden="true" />
 
@@ -271,7 +316,18 @@ export default function HomeRoute() {
                 <span className={styles.arrow}><span className={styles.go} data-dir="ne">↗</span></span>
               </a>
             </li>
+            {/* Playground's arrow points down, at where its cards land. */}
+            <li ref={playRowRef} data-index-row>
+              <a ref={playLinkRef} href="/playground" onClick={playFromHome}>
+                <span className={styles.n}>05</span><Glyphs text="Playground" />
+                <span className={styles.arrow}><span className={styles.go} data-dir="s">↓</span></span>
+              </a>
+            </li>
           </ul>
+          {/* The hand: the playground's six cards, dealt from under the notebook when the row is pointed at (HomeHand). */}
+          <a ref={handRef} className={styles.hand} href="/playground" tabIndex={-1} aria-hidden="true" onClick={playFromHome}>
+            <Cards />
+          </a>
           <svg className={styles.strings} aria-hidden="true" data-strings>
             {Array.from({ length: ROWS + 1 }, (_, j) => <path key={`line-${j}`} data-line={j} />)}
             {Array.from({ length: ROWS }, (_, i) => <path key={`ink-${i}`} className={styles.ink} data-ink={i} pathLength={1} />)}

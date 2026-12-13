@@ -97,6 +97,7 @@ React Router v7 with client-side routing:
 | `/cv` | `CvRoute` |
 | `/about` | `AboutRoute` |
 | `/radio` | `RadioRoute` |
+| `/playground` | `PlaygroundRoute`. Opened from the homepage's fifth line or the works page's sixth plate on a pointer's screen, it is rendered in `App.tsx` beside `HomeRoute` (`over`), which stays mounted and inert under it (`covered`); `location.state` is `{ from, over }` (`PlaygroundState`), and `over` must match this load of the app (`playgroundWindow.session`). Otherwise it is an ordinary route. `/works/build-with-ai` redirects here. |
 | `/journal/:slug` | `JournalRoute` |
 | `/colophon` | `ColophonRoute` |
 | `*` | `NotFoundRoute` |
