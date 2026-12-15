@@ -1,0 +1,381 @@
+/*
+ * KitFooter — the About page's foot: the notebook's back board. Navy cloth,
+ * with everything on it in the cover's paper.
+ *
+ * One size drives the kit: --kit, the letters' size. The runner's bars, its
+ * margins, the tag and the gaps are all fractions of it, so the whole kit
+ * scales as one object from a phone to a wide window.
+ */
+
+.foot {
+  --kit: clamp(2.6rem, 15.6vw, 11rem);
+  --bar: max(3px, calc(var(--kit) * 0.034));
+  --stamp: var(--cloth-stamp);
+  /* mono labels as on the case studies: 12px, tracked 0.08em */
+  --text-caption: 0.75rem;
+  --chrome-tracking: 0.08em;
+  position: relative;
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 5vw, var(--grid-margin)) clamp(1.5rem, 2.6vw, 2rem);
+  color: var(--paper);
+  overflow: hidden;
+  background-color: var(--cloth);
+  background-image:
+    /* the lamp, at the top left as everywhere on the site */
+    radial-gradient(120% 120% at 20% 0%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(var(--cloth-shade), var(--cloth-shade)),
+    var(--cloth-weave);
+  background-size: auto, auto, 400px;
+}
+
+.wrap {
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+.mono,
+.links,
+.colophon,
+.no,
+.tag span {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  letter-spacing: var(--chrome-tracking);
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--stamp);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  min-height: 1.75rem;
+}
+
+.count {
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.again {
+  margin-left: 1.5em;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--paper);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.4);
+  cursor: pointer;
+  transition: border-color var(--duration-hover) var(--ease-out);
+}
+
+.again:hover {
+  border-color: var(--paper);
+}
+
+.again:focus-visible,
+.part:focus-visible,
+.line:focus-visible,
+.links a:focus-visible {
+  outline: 1.5px solid var(--paper);
+  outline-offset: 4px;
+}
+
+/* ---- The stage: runner over line --------------------------------- */
+
+.stage {
+  position: relative;
+  margin-top: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+/* One face for the seats, the slots and the parts: a part must land on both. */
+.seat,
+.slot,
+.glyph {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--kit);
+  line-height: 1;
+  letter-spacing: 0;
+  font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 1;
+}
+
+.runner {
+  display: inline-block;
+  padding: calc(var(--kit) * 0.36) calc(var(--kit) * 0.24) calc(var(--kit) * 0.19);
+  border: var(--bar) solid var(--stamp);
+  border-radius: calc(var(--kit) * 0.15);
+}
+
+.rack {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--kit) * 0.17);
+  /* room for the tag at the runner's end */
+  padding-right: calc(var(--kit) * 0.66);
+}
+
+.cell {
+  position: relative;
+  display: block;
+}
+
+/* A seat keeps the part's room on the runner; the part itself lies over it. */
+.seat {
+  visibility: hidden;
+}
+
+.baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+/* The part's number, on the runner over it. */
+.no {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--kit) * -0.27);
+  translate: -50% 0;
+  font-size: max(11px, min(var(--text-caption), calc(var(--kit) * 0.2)));
+}
+
+/* The rail the parts stand on: it lies along their baseline (KitRunner sets --base). */
+.rail {
+  position: absolute;
+  left: calc(var(--kit) * -0.24);
+  right: calc(var(--kit) * -0.24);
+  top: calc(var(--base, 78%) - 1px);
+  height: var(--bar);
+  background: var(--stamp);
+}
+
+/* The runner's tag, standing on the rail at its end. */
+.tag {
+  position: absolute;
+  right: 0;
+  top: calc(var(--kit) * -0.14);
+  bottom: calc(100% - var(--base, 78%));
+  width: calc(var(--kit) * 0.46);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: calc(var(--kit) * 0.05) calc(var(--kit) * 0.065) calc(var(--kit) * 0.06);
+  border-radius: calc(var(--kit) * 0.045) calc(var(--kit) * 0.045) 0 0;
+  background: var(--stamp);
+  color: var(--cloth);
+}
+
+.tag b {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(var(--kit) * 0.34);
+  line-height: 0.9;
+  font-variation-settings: 'opsz' 72, 'SOFT' 50, 'WONK' 1;
+}
+
+.tag span {
+  color: var(--cloth);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.stage:not([data-ready]) .rail,
+.stage:not([data-ready]) .tag,
+.stage:not([data-ready]) .part {
+  visibility: hidden;
+}
+
+/* ---- The line ------------------------------------------------------ */
+
+.line {
+  display: block;
+  margin-top: calc(var(--kit) * 0.2);
+  text-align: right;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lineText {
+  position: relative;
+  display: inline-flex;
+  gap: calc(var(--kit) * 0.24);
+}
+
+.word {
+  display: inline-flex;
+}
+
+/* In outline until its part is seated on it. */
+.slot {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(235, 230, 217, 0.34);
+}
+
+/* The part lands on its outline, and the outline goes. */
+.slot[data-filled] {
+  -webkit-text-stroke-color: transparent;
+  transition: -webkit-text-stroke-color 200ms var(--ease-out) 620ms;
+}
+
+/* Built, the line is a link: its rule inks in from the left. */
+.lineText::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--kit) * -0.02);
+  height: max(1.5px, calc(var(--bar) * 0.3));
+  background: var(--paper);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 900ms var(--transition-ease-out-expo) 520ms;
+}
+
+.stage[data-built] .line {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.stage[data-built] .lineText::after {
+  transform: scaleX(1);
+}
+
+/* ---- The parts ----------------------------------------------------- */
+
+.part {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
+  /* a part turns about its feet */
+  transform-origin: 50% 78%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.part[data-flying] {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.part[data-built] {
+  pointer-events: none;
+}
+
+.glyph {
+  transform-origin: 50% 78%;
+  transition: transform 460ms var(--ease-settle);
+}
+
+/* Pointed at, a part leans in its seat: it will come off. */
+.part:not([data-built]):hover .glyph,
+.part:not([data-built]):focus-visible .glyph {
+  transform: translateY(calc(var(--kit) * -0.035)) rotate(-6deg);
+}
+
+.part:not([data-built]):active .glyph {
+  transform: translateY(calc(var(--kit) * 0.01)) rotate(-2deg) scale(0.97);
+  transition-duration: 90ms;
+}
+
+/* The last part seated: the line settles, letter after letter. */
+.stage[data-built] .part .glyph {
+  animation: seated 760ms var(--ease-settle) both;
+  animation-delay: calc(560ms + var(--at) * 42ms);
+}
+
+@keyframes seated {
+  0% { transform: translateY(0); }
+  28% { transform: translateY(calc(var(--kit) * -0.09)); }
+  100% { transform: translateY(0); }
+}
+
+/* An emptied runner steps back. */
+.runner {
+  transition: opacity 600ms var(--ease-out);
+}
+
+.stage[data-built] .runner {
+  opacity: 0.42;
+}
+
+/* ---- The foot's last rows ------------------------------------------ */
+
+.spring {
+  margin-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.spring svg path {
+  stroke: var(--stamp);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2em;
+}
+
+.links a {
+  color: var(--paper);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.4);
+  transition: border-color var(--duration-hover) var(--ease-out);
+}
+
+.links a:hover {
+  border-color: var(--paper);
+}
+
+@media (max-width: 719px) {
+  .tag span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph,
+  .runner {
+    transition: none;
+  }
+
+  .stage[data-built] .part .glyph {
+    animation: none;
+  }
+
+  .lineText::after {
+    transition: none;
+  }
+
+  .part:not([data-built]):hover .glyph,
+  .part:not([data-built]):focus-visible .glyph {
+    transform: none;
+  }
+}

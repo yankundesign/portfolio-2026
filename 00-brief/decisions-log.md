@@ -4,6 +4,22 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-14 · About: a notebook page, a plan of the site, a kit to build
+
+**Decision:** The About page is rebuilt in the system the homepage, the case studies and the playground now share. The polaroids, their flip, "Back to desk" and the "fig." labels are gone.
+
+- **Opener.** "Hi, I'm / *Yankun.*", set like the homepage's name; its letters swell under the cursor (`LetterField`). The running head has San Francisco's time.
+- **Opening spread.** The portrait on a Vellum board on the left page; on the right, what I do and four short answers (trained as, then, now, on my own), every fact from the résumé.
+- **01 Floor plans.** This site drawn as a floor plan on the page's twelve columns (`SitePlan`): each room is a page, and pointing at one lights it and opens its door. Yogurt sleeps in the About room.
+- **02 Off the clock.** Three photographs on boards, which enlarge as a case study's screens do.
+- **The foot** is the notebook's back board, navy cloth stamped in paper (`KitFooter`, `KitRunner`): the letters of "Say hello" racked on a runner in alphabetical order. Snip each part and it goes to its place in the line; built, the line is the mailto link. The email is also in the last row.
+
+**Why:** Yankun asked for an About that is more fun, more visual and "more me", in line with the homepage, the recent case-study pages and the playground, with a playable footer (reference: footer.design). The plan says architect; the kit says someone who builds.
+
+**Open:** the subtitle, the lead sentence and the plan's two small lines are stand-ins, marked `STAND-IN` in `data/about.ts`, for Yankun to rewrite. The earlier image of software "with no front door" is off the page: positioning copy is about the work, never about a product being hard to use.
+
+---
+
 ## 2026-12-12 · The playground replaces Build with AI (ported to the site, deployed 2026-12-12)
 
 **Decision:** `/playground` is the site's page for side projects and small interaction pieces. Its principle is show, not tell: a wall of things that run (Thinking states, Shopping Canvas for AI, Hold to approve, the team's recognitions as messages, Rewind, the Radio, ZAO charts, Write Like Webex), each with its name and one fact; a ledger and more of the thing are one click in.

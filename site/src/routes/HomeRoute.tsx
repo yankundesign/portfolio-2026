@@ -343,7 +343,7 @@ export default function HomeRoute({ covered }: HomeRouteProps) {
       <div ref={openLabelRef} className={styles.openLabel} aria-hidden="true"><span>Open →</span></div>
 
       <div ref={peekRef} className={styles.peek} aria-hidden="true">
-        <img src="/images/about/me.png" alt="" />
+        <img src="/images/about/me.webp" alt="" />
         <span>Yankun, 2026</span>
       </div>
 

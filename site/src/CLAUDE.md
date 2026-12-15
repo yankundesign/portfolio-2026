@@ -73,6 +73,11 @@ In `src/interactions/`:
   - `ruleStrings.ts` (`RuleStrings`, via `StringRule`): the full-measure chapter rules are `PluckedLine`s with the homepage top rule's feel. One pointer listener and one frame loop for the page; the loop runs only while a string rings, and off-screen rules are never measured. Each rule draws in from the left when it first comes on screen. Touch and reduced motion get the drawn rule only.
   - `SpringRule`: the cover's line, y = e^(−4.4u)·cos(2π·3.2u), then flat across the measure, as the case study's closing rule. It draws in on view.
   - `RevealOnScroll` variants: `set` (boards: set down, settling with the cover's spring), `ink` (quotes: fade in place), `rise` (the default, used by the older layouts).
+- **About (`AboutRoute`, `components/about/`):**
+  - `letterField.ts` (`LetterField`): the title's letters swell under the cursor, by the homepage name's rule (a Gaussian field a fifth of the window wide, eased each frame). Letter centres are measured from the title's own corner once the title has risen in, and on resize; the loop runs only while a letter is moving. The page's scroller is `body`, so nothing here reads `window.scrollY`.
+  - `SitePlan`: room hover is React state (`lit`); a door is a `<line>` turned a quarter about its hinge by a CSS transform with `--ease-settle`. Text is HTML over the SVG, placed by percentage of the viewBox, so mono labels keep their size. Under 720px only the room names show.
+  - `kitRunner.ts` (`KitRunner`): each letter is one absolutely positioned button with two homes, its seat on the runner and its slot in the line, both measured from elements set in the same face, so a part lands exactly on its outline at any size. A flight is one WAAPI animation (up and a turn, then travel on the settle curve); the final transform is set first, so a cancelled flight still ends in place. A `ResizeObserver` and `document.fonts.ready` re-place every part. The runner's rail sits on the measured baseline (`--base`). `--kit`, the letter size, scales the whole kit.
+  - `SpringRule` takes `atPageEnd` for a line within a few lines of the page's end, which the default in-view margin never reaches.
 - **Smaller helpers:**
   - `useInputModality`: keyboard vs. pointer.
   - `useMediaQuery`.

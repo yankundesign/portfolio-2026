@@ -1,0 +1,235 @@
+/*
+ * SitePlan — the site as a floor plan, on a Vellum board (ClothBoard's ground).
+ *
+ * The drawing is ink: walls solid, as a plan's cut walls are, and everything
+ * else in a thin line. A room at rest is dim (the board shows through its
+ * floor a little); the room pointed at, and the one the reader is in, are lit.
+ */
+
+.figure {
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+}
+
+.board {
+  overflow: hidden;
+}
+
+/* cqw is the board's width here: the board is the size container */
+.pad {
+  padding: clamp(1rem, 4cqw, 3.5rem) clamp(0.75rem, 4.5cqw, 4rem) clamp(1.25rem, 4.5cqw, 4rem);
+}
+
+.sheet {
+  position: relative;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.floor {
+  fill: var(--paper);
+  fill-opacity: 0.5;
+  transition: fill-opacity 320ms var(--ease-out);
+}
+
+.floor[data-lit] {
+  fill-opacity: 1;
+}
+
+.walls path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 13;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.thin rect,
+.thin path,
+.dim path,
+.swing path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.thin .solid {
+  fill: var(--ink);
+}
+
+.dim path {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+
+.swing path {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+/* A leaf turns on its hinge with the site's spring. */
+.leaf {
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: butt;
+  transition: transform 620ms var(--ease-settle);
+}
+
+/* ---- The words, laid over the drawing ------------------------- */
+
+.room {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin: 0;
+  padding: clamp(0.5rem, 2.1cqw, 1.5rem) clamp(0.55rem, 2.2cqw, 1.6rem);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.room {
+  cursor: pointer;
+}
+
+a.room:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: -8px;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 320;
+  font-size: clamp(1rem, 2.5cqw, 1.8125rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 72, 'SOFT' 50, 'WONK' 1;
+  transition:
+    font-weight 320ms var(--ease-out),
+    font-variation-settings 320ms var(--ease-out);
+}
+
+/* The room pointed at swells, as the homepage's index labels do. */
+.room[data-lit] .name {
+  font-weight: 520;
+  font-variation-settings: 'opsz' 72, 'SOFT' 100, 'WONK' 1;
+}
+
+.note,
+.mark {
+  font-family: var(--font-mono);
+  font-size: max(11px, var(--text-caption));
+  font-weight: 400;
+  letter-spacing: var(--chrome-tracking);
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.note {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.note b {
+  font-weight: 400;
+  display: inline-block;
+  transition: transform 520ms var(--ease-settle);
+}
+
+.room[data-lit] .note {
+  color: var(--ink);
+}
+
+.room[data-lit] .note b {
+  transform: translateX(5px);
+}
+
+/* You are here: a dot, breathing. */
+.here {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: here 2.4s var(--ease-page) infinite;
+}
+
+@keyframes here {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 38, 94, 0.35); }
+  60% { box-shadow: 0 0 0 7px rgba(22, 38, 94, 0); }
+}
+
+.mark {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* centred on the dimension line, on a patch of the board */
+.dimLabel {
+  translate: -50% -50%;
+  padding: 0 0.9em;
+  background: var(--vellum);
+  /* the lamp lightens the board here: the patch takes the same light */
+  background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2));
+}
+
+.enter {
+  translate: -50% 0.5em;
+}
+
+/* over the scale bar, on the ground outside the building's notch */
+.legend {
+  translate: -50% -100%;
+}
+
+.cat {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* A narrow board: names only. */
+@media (max-width: 719px) {
+  .note,
+  .legend,
+  .dimLabel,
+  .enter {
+    display: none;
+  }
+
+  .room {
+    padding: 0.45rem 0.5rem;
+  }
+
+  .name {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf,
+  .note b,
+  .name {
+    transition-duration: 1ms;
+  }
+
+  .here {
+    animation: none;
+  }
+}

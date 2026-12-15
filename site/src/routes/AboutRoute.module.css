@@ -1,227 +1,135 @@
+/*
+ * AboutRoute — the page around NotebookCase's pieces (the grid, the type
+ * scale, the running head, the opener and the chapter marks are that
+ * stylesheet's). Here: the page's surface, the title's letters, the opening
+ * spread and the row of three boards.
+ */
+
 .page {
   min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
   background: var(--paper);
   color: var(--ink);
-  position: relative;
+  padding: 0 clamp(1.5rem, 5vw, var(--grid-margin));
+  /* mono labels as on the case studies: 12px, regular, tracked 0.08em */
+  --text-caption: 0.75rem;
+  --chrome-tracking: 0.08em;
 }
 
-.main {
-  padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 4vw, 3.75rem) clamp(4rem, 8vw, 6rem);
+.clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.clock b {
+  font-weight: inherit;
+  animation: breathe 2s steps(1) infinite;
+}
+
+@keyframes breathe {
+  50% { opacity: 0.25; }
+}
+
+/* ---- The title: its letters rise in, as the homepage's name does ---- */
+
+.titleLine {
+  /* room for the italic's overhang and the descenders, and nothing below: a
+     letter waiting under its line is out of sight */
+  clip-path: inset(-0.14em -0.3em -0.24em -0.3em);
+}
+
+.ch {
+  display: inline-block;
+  animation: rise 1000ms var(--transition-ease-out-expo) both;
+  animation-delay: calc(120ms + var(--i) * 42ms);
+}
+
+@keyframes rise {
+  from { transform: translate3d(0, 150%, 0); }
+}
+
+/* ---- The opening spread ------------------------------------------- */
+
+.spread {
+  align-items: stretch;
+  row-gap: 2.5rem;
+  margin-top: clamp(1rem, 1.6vw, 1.35rem);
+}
+
+.words {
   display: flex;
-  justify-content: center;
-}
-
-.contentCol {
-  width: 100%;
-  max-width: var(--grid-max);
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-}
-
-.header {
-  margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(2.5rem, 6vw, 4rem);
-  padding-bottom: clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--ink-muted);
-}
-
-.sectionNumber {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: 0.12em;
-  color: var(--ink-soft);
-  text-transform: uppercase;
-}
-
-.title {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 0.95;
-  letter-spacing: 0;
-  margin: clamp(0.75rem, 2vw, 1.25rem) 0 0;
-  color: var(--ink);
-  font-variation-settings: 'opsz' 72;
-}
-
-.heroSection {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.42fr) minmax(0, 0.58fr);
-  gap: clamp(2.5rem, 7vw, 6rem);
-  align-items: center;
-  padding-bottom: clamp(3rem, 8vw, 5rem);
-}
-
-.heroSlot {
-  justify-self: center;
-}
-
-.copySlot {
-  justify-self: start;
-  max-width: 40rem;
-  padding-left: clamp(1rem, 3vw, 2rem);
-  border-left: 1px solid var(--ink-muted);
-}
-
-.codaSection {
-  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2rem, 5vw, 3.5rem);
-  border-top: 1px solid var(--ink-muted);
-}
-
-.codaHeader {
-  display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 1.5rem;
-  margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+  gap: 2.5rem;
+  /* the board's caption hangs under it: the ledger ends on the board's foot */
+  padding-bottom: 2.4rem;
 }
 
-.codaLayer {
-  position: relative;
-  min-height: clamp(290px, 30vw, 400px);
+.point {
+  margin-top: 1.2em;
 }
 
-.codaLayer > * {
-  position: absolute;
+/* Four short answers, two by two: each hangs from a rule, as under a case
+   study's opening board. */
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem var(--gap);
+  margin: 0;
 }
 
-.coda1 {
-  left: clamp(0rem, 8vw, 7rem);
-  top: clamp(1.5rem, 4vw, 3rem);
+.ledgerItem {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--ink);
 }
 
-.coda2 {
-  left: 40%;
-  top: 0;
-}
-
-.coda3 {
-  right: clamp(0rem, 9vw, 8rem);
-  top: clamp(1rem, 3vw, 2.5rem);
-}
-
-.codaLayer > *:hover {
-  z-index: 6;
-}
-
-.footer {
-  padding-top: clamp(1.5rem, 4vw, 2.5rem);
-  border-top: 1px solid var(--ink-muted);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.5rem;
+.ledgerItem dt {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: var(--text-caption);
-  letter-spacing: 0.12em;
-  color: var(--ink-soft);
+  letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
-}
-
-.email {
   color: var(--ink-soft);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition:
-    color var(--duration-hover) var(--ease-out),
-    border-color var(--duration-hover) var(--ease-out);
 }
 
-.email:hover,
-.email:focus-visible {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-  outline: none;
+.ledgerItem dd {
+  margin: 0.6rem 0 0;
+  max-width: 22rem;
+  font-family: var(--font-reading);
+  font-size: var(--text-aside);
+  font-weight: var(--weight-aside);
+  line-height: var(--leading-aside);
+  text-wrap: pretty;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .contentCol > * {
-    animation: content-in 480ms var(--ease-out) both;
-  }
+/* ---- Three boards in a row ---------------------------------------- */
 
-  @keyframes content-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem var(--gap);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (max-width: 899px) {
+  .words {
+    padding-bottom: 0;
   }
 }
 
-@media (max-width: 900px) {
-  .heroSection {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    align-items: start;
-  }
-
-  .heroSlot {
-    justify-self: start;
-  }
-
-  .copySlot {
-    padding-left: clamp(1rem, 3vw, 1.5rem);
-  }
-
-  .codaLayer {
-    min-height: 500px;
-  }
-
-  .coda1 {
-    left: 0;
-    top: 1.25rem;
-  }
-
-  .coda2 {
-    left: auto;
-    right: 0;
-    top: 0.1rem;
-  }
-
-  .coda3 {
-    left: 26%;
-    right: auto;
-    top: 13.5rem;
-  }
-}
-
-@media (max-width: 720px) {
-  .header {
-    margin-top: 2.5rem;
-  }
-
-  .codaHeader {
-    display: block;
-  }
-}
-
-@media (max-width: 520px) {
-  .codaLayer {
-    min-height: 620px;
-  }
-
-  .coda1 {
-    left: 0;
-  }
-
-  .coda2 {
-    right: 0;
-    top: 10.5rem;
-  }
-
-  .coda3 {
-    left: 0;
-    top: 21.5rem;
+@media (max-width: 719px) {
+  .ledger,
+  .trio {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .email {
-    transition: none;
+  .ch {
+    animation: none;
+  }
+
+  .clock b {
+    animation: none;
   }
 }

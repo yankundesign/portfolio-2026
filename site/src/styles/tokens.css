@@ -44,7 +44,8 @@
   --font-mono: 'JetBrains Mono', monospace;
   /* Reading face: the case studies' running prose (2026-12-06). Geist, to one
    * spec: weight 330 at 16px on 28.5px. Fraunces keeps every title, claim and
-   * quote there; the homepage, About and CV keep Fraunces for body too. The
+   * quote there, and on the About page; the homepage and CV keep Fraunces for
+   * body too. The
    * works page's raised plate sets its summary and figure labels in it.
    * --measure-reading caps a line at about 70 characters (Geist averages
    * 0.45em a character). Asides are margin notes and other short-line text:
