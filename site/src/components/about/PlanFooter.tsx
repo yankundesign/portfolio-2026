@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { foot } from '../../data/about';
-import { StandsUp, type StandsUpState } from '../../interactions/standsUp';
+import { StandsUp } from '../../interactions/standsUp';
 import { useReducedMotion } from '../../interactions/useReducedMotion';
 import styles from './PlanFooter.module.css';
 
@@ -18,14 +18,13 @@ export default function PlanFooter() {
   const stageRef = useRef<HTMLDivElement>(null);
   const modelRef = useRef<StandsUp | null>(null);
   const reducedMotion = useReducedMotion();
-  const [state, setState] = useState<StandsUpState>({ phase: 'plan', seconds: 0 });
   const [dark, setDark] = useState(false);
   const [flat, setFlat] = useState(false);
 
   useEffect(() => {
     const host = hostRef.current, stage = stageRef.current;
     if (!host || !stage) return;
-    const model = new StandsUp({ host, stage, cat: foot.cat, reducedMotion, onState: setState, onFail: () => { setFlat(true); setDark(false); } });
+    const model = new StandsUp({ host, stage, cat: foot.cat, reducedMotion, onFail: () => { setFlat(true); setDark(false); } });
     modelRef.current = model;
     return () => { model.destroy(); modelRef.current = null; };
   }, [reducedMotion]);
@@ -39,23 +38,6 @@ export default function PlanFooter() {
   return (
     <footer ref={hostRef} className={styles.foot} data-night={dark || undefined} data-flat={flat || undefined}>
       <div className={styles.wrap}>
-        {!flat && (
-          <div className={styles.row}>
-            <p>{foot.label}</p>
-            <p className={styles.read}>
-              {state.phase === 'plan' || (reducedMotion && state.phase === 'rising') ? (
-                foot.read.plan
-              ) : reducedMotion ? (
-                foot.read.still
-              ) : state.phase === 'rising' ? (
-                <>{foot.read.rising} <b>{state.seconds.toFixed(1)} s</b></>
-              ) : (
-                <>{foot.read.standing} <b>{state.seconds.toFixed(1)} s</b></>
-              )}
-            </p>
-          </div>
-        )}
-
         <div ref={stageRef} className={styles.stage} onClick={onStageClick}>
           <div className={styles.ends}>
             <a className={styles.say} href={`mailto:${foot.email}`} aria-label={`${foot.line}: write to ${foot.email}`}>

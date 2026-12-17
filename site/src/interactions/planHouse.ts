@@ -1,4 +1,4 @@
-import { CUT, INK, LEANING, LYING, PAPER, Person, PlanPen, SEATED, STANDING, type P2, type P3 } from './planPen';
+import { CUT, INK, LEANING, LYING, PAPER, Person, PlanPen, SEATED, STANDING, type P2 } from './planPen';
 
 /**
  * PlanHouse — this site as a small house: what is drawn on the About page's
@@ -20,29 +20,6 @@ export const ROOM_BOX: Record<RoomId, readonly [number, number, number, number]>
   resume: [2, 3, 3, 2],
   about: [7, 3, 5, 2],
 };
-
-/** A note: where its words are, where its line leaves them, and what it names. The
-    words ride at NOTE_LEVEL, so they keep beside their thing as the eye moves. */
-export interface Note {
-  id: string;
-  /** In metres, as seen from the middle of the house. `from` is the end of the line at the words. */
-  at: P2;
-  from: P2;
-  to: P3;
-}
-
-export const NOTE_LEVEL = 0.4;
-
-export const NOTES: Note[] = [
-  { id: 'plates', at: [1.36, 0.98], from: [1.32, 1.06], to: [0.1, 0.98, 1.5] },
-  { id: 'notebook', at: [5.64, 3.22], from: [5.98, 3.19], to: [6.0, 2.55, 0.79] },
-  { id: 'shoes', at: [5.62, 3.5], from: [5.9, 3.67], to: [5.95, 4.36, 0] },
-  { id: 'reels', at: [10.14, 1.3], from: [10.1, 1.38], to: [10.02, 1.06, 0.87] },
-  { id: 'radio', at: [10.94, 2.71], from: [10.9, 2.79], to: [11.62, 2.64, 0.24] },
-  { id: 'sheet', at: [3.98, 3.74], from: [3.94, 3.86], to: [3.28, 4.4, 0.75] },
-  { id: 'cat', at: [8.34, 4.05], from: [8.84, 4.12], to: [9.72, 4.16, 0.15] },
-  { id: 'camellia', at: [0.0, 5.22], from: [0.36, 5.18], to: [0.5, 4.75, 1.6] },
-];
 
 export interface Door {
   room: RoomId | 'front';
@@ -252,24 +229,6 @@ export class PlanHouse {
       c.fillRect(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
     }
     this.cut();
-  }
-
-  /** The line from each note's words to what it names, ending in a dot. */
-  leaders(notes: readonly Note[], dx: number, dy: number) {
-    const p = this.pen, c = p.ctx;
-    for (const n of notes) {
-      const a = p.at(n.from[0] + dx, n.from[1] + dy, CUT), b = p.at(...n.to);
-      c.beginPath();
-      c.moveTo(...a);
-      c.lineTo(...b);
-      p.stroke('fine');
-      c.strokeStyle = INK;
-      c.stroke();
-      c.beginPath();
-      c.arc(b[0], b[1], 1.7, 0, 7);
-      c.fillStyle = INK;
-      c.fill();
-    }
   }
 
   /* ---- Outside ---- */

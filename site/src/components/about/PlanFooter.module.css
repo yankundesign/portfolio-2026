@@ -70,12 +70,6 @@
   color: var(--label);
 }
 
-.read b {
-  font-weight: 400;
-  color: var(--fg);
-  font-variant-numeric: tabular-nums;
-}
-
 /* ---- The model's room, with the link and the switch at its foot ---- */
 
 .stage {

@@ -50,18 +50,6 @@ export const plan = {
   caption: 'This site in plan. Point at a room and its door opens.',
 };
 
-/** The small notes on the plan, by what they name (NOTES in planHouse.ts). STAND-IN */
-export const planNotes: Record<string, string> = {
-  plates: 'plates',
-  notebook: 'navy cloth',
-  shoes: 'your shoes',
-  reels: 'two reels',
-  radio: 'radio, on',
-  sheet: 'one page',
-  cat: 'Yogurt',
-  camellia: 'camellia',
-};
-
 /**
  * Three photographs, each on a board. The captions keep the words that were
  * on the page before (“My cat, Yogurt”, “Outside, sometimes”, “Off-hours”).
@@ -103,25 +91,13 @@ export const offClock: Board[] = [
 ];
 
 /**
- * The foot: HELLO as a floor plan, which stands up (PlanFooter). The
- * seconds in its readout are measured.
+ * The foot: HELLO as a floor plan, which stands up (PlanFooter).
  */
 export const foot = {
   line: 'Say hello',
   email: contact.email,
   linkedin: contact.linkedin,
   resume: pdfHref,
-  /* STAND-IN */
-  label: 'Hello, as a plan',
-  /* STAND-IN */
-  read: {
-    plan: 'Plan',
-    rising: 'Going up,',
-    /** Before the seconds: “Standing in 0.9 s”. */
-    standing: 'Standing in',
-    /** Reduced motion: it is there already, so there is no time to give. */
-    still: 'Standing',
-  },
   /** Yogurt asleep, cut out of card: red is how light the drawing is, alpha the outline. */
   cat: { src: '/cats/sleep-cutout.webp', size: [368, 208] as [number, number] },
 };

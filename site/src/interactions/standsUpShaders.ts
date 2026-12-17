@@ -136,7 +136,7 @@ void main() {
   float pool = lit * (26. / (6. + r * r * 1.05)); // by night the lamp falls off
   if (uGround > .5) {
     // the light evens out under the foot's words, so they can always be read
-    float y = gl_FragCoord.y / uDensity, open = smoothstep(120., 250., y) * smoothstep(60., 170., uView.y - y);
+    float y = gl_FragCoord.y / uDensity, open = smoothstep(120., 250., y);
     pool *= mix(.34, 1., open);
     vec2 cat = (vP.xy - uCat.xy) / vec2(1.12, .34);
     float under = exp(-dot(cat, cat) * 1.6) * uCat.z;

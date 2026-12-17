@@ -18,12 +18,6 @@ import { CAT_FRAG, CAT_VERT, MAP_FRAG, MAP_VERT, MODEL_FRAG, MODEL_VERT } from '
  * had again from the same element.
  */
 
-export interface StandsUpState {
-  phase: 'plan' | 'rising' | 'standing';
-  /** Seconds since the walls began to go up; the time it took, once standing. */
-  seconds: number;
-}
-
 export interface StandsUpOptions {
   /** The foot: the canvas fills it, and the lamp follows the cursor over it. */
   host: HTMLElement;
@@ -32,7 +26,6 @@ export interface StandsUpOptions {
   /** The sleeping cat, cut out. */
   cat: { src: string; size: [number, number] };
   reducedMotion: boolean;
-  onState: (s: StandsUpState) => void;
   /** No WebGL 2, or the context was lost: the foot does without the model. */
   onFail: () => void;
 }
@@ -151,7 +144,6 @@ export class StandsUp {
   private night = 0;
   private lamp = { x: 4, y: -2 };
   private hill = { x: 0, y: 0, h: 0, v: 0 };
-  private said = '';
 
   constructor(o: StandsUpOptions) {
     this.o = o;
@@ -398,15 +390,6 @@ export class StandsUp {
       this.data.set([b.x, b.y, b.w, b.d, b.h], i * 5);
     });
     if (this.up && !this.took && standing === this.walls.length) this.took = Math.max(this.clock, 0.01);
-    this.say();
-  }
-
-  private say(): void {
-    const phase = !this.up ? 'plan' : this.took ? 'standing' : 'rising';
-    const seconds = Math.round(Math.max(0, this.took || this.clock) * 10) / 10, key = `${phase}${seconds}`;
-    if (key === this.said) return;
-    this.said = key;
-    this.o.onState({ phase, seconds });
   }
 
   private draw(): void {

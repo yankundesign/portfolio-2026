@@ -1,4 +1,4 @@
-import { DOORS, NOTES, NOTE_LEVEL, PlanHouse, ROOM_BOX, type HouseState, type RoomId } from './planHouse';
+import { DOORS, PlanHouse, ROOM_BOX, type HouseState, type RoomId } from './planHouse';
 import { PlanPen } from './planPen';
 
 /**
@@ -20,8 +20,8 @@ export interface SitePlanOptions {
   board: HTMLElement;
   view: { x: number; y: number; w: number; h: number };
   turned: boolean;
-  /** The layer the small notes are on, if they are shown: it rides with the floor. */
-  notes: HTMLElement | null;
+  /** Words that lie on the ground and move with it, if they are shown. */
+  ground: HTMLElement | null;
   reducedMotion: boolean;
 }
 
@@ -196,10 +196,9 @@ export class SitePlanModel {
     p.ctx.setTransform(p.density, 0, 0, p.density, 0, 0);
     p.ctx.clearRect(0, 0, canvas.width, canvas.height);
     this.house.draw(this.state, p.k < 68);
-    if (this.o.notes) {
-      const ride = 1 - p.s(NOTE_LEVEL), dx = (p.ex - REST.x) * ride, dy = (p.ey - REST.y) * ride;
-      this.o.notes.style.transform = `translate3d(${(dx * p.k).toFixed(2)}px, ${(dy * p.k).toFixed(2)}px, 0)`;
-      this.house.leaders(NOTES, dx, dy);
+    if (this.o.ground) {
+      const ride = (1 - p.s(0)) * p.k;
+      this.o.ground.style.transform = `translate3d(${((p.ex - REST.x) * ride).toFixed(2)}px, ${((p.ey - REST.y) * ride).toFixed(2)}px, 0)`;
     }
   }
 }

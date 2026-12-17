@@ -16,7 +16,9 @@ Track design and build decisions as they're made.
 
 **Later the same day:** the room tags are names only, small, on a hairline. The sentence about waiting eight years and the studio credit in the caption came off, and "I came to product design from architecture." is set as the chapter's reading text (Geist lead), not as a claim. The foot's readout lost ", not eight years", which answered the sentence that went.
 
-**Open:** the caption and the small notes are stand-ins, marked `STAND-IN` in `data/about.ts`.
+**And after it shipped:** the small notes on the plan ("your shoes", "radio, on" and the rest) and the foot's two lines ("Hello, as a plan", "Standing in 0.9 s") came off. The drawings say it.
+
+**Open:** the caption is a stand-in, marked `STAND-IN` in `data/about.ts`.
 
 ---
 
@@ -33,8 +35,6 @@ Track design and build decisions as they're made.
 - Windows in the walls of Stands up: removed at Yankun's request. The light does the work instead.
 
 **Text taken off the page (Yankun's markup):** the subtitle, the facts line under the title, "It is the work I'd point at first" with its link, and the note beside the plan. The claim "I came to product design from architecture." is a step smaller (`--type-m`). "Now" in the four answers is only the job, because the sentence above it already names the assistant. The email, LinkedIn and the résumé are in the foot; its colophon line ("Typeset in…") came off the same day.
-
-**Open:** the foot's small lines ("Hello, as a plan", "Standing in 0.9 s, not eight years") are stand-ins, marked `STAND-IN` in `data/about.ts`. The seconds are measured.
 
 **Source:** `03-prototype-explore/about-footer/` (`index.html` the four, `round-2.html` the second round)
 

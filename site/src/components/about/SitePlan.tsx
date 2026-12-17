@@ -2,8 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FocusEvent } from
 import { Link } from 'react-router';
 import RevealOnScroll from '../project/RevealOnScroll';
 import { pdfHref } from '../../data/cv';
-import { planNotes } from '../../data/about';
-import { NOTES, ROOM_BOX, type RoomId } from '../../interactions/planHouse';
+import { ROOM_BOX, type RoomId } from '../../interactions/planHouse';
 import { SitePlanModel } from '../../interactions/sitePlan';
 import { useMediaQuery } from '../../interactions/useMediaQuery';
 import { useReducedMotion } from '../../interactions/useReducedMotion';
@@ -24,9 +23,8 @@ import styles from './SitePlan.module.css';
  * and opens its door; a click goes there. The room the reader is in, About, is
  * lit, with its door open, and so is the front door they came in by.
  *
- * The rooms' names are HTML over the drawing, on the cut, so they never move;
- * the small notes ride with the floor, beside what they name. On a phone the
- * plan is turned a quarter, to run down the page.
+ * The rooms' names are HTML over the drawing, on the cut, so they never move.
+ * On a phone the plan is turned a quarter, to run down the page.
  */
 
 interface Room {
@@ -54,24 +52,24 @@ const TALL = { x: -0.12, y: -0.55, w: 5.24, h: 13.1 };
 export default function SitePlan({ caption }: { caption: string }) {
   const [lit, setLit] = useState<RoomId | null>(null);
   const turned = useMediaQuery('(max-width: 719px)');
-  const notes = useMediaQuery('(min-width: 1080px)');
+  const wide = useMediaQuery('(min-width: 1080px)');
   const reducedMotion = useReducedMotion();
   const boardRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const notesRef = useRef<HTMLDivElement>(null);
+  const groundRef = useRef<HTMLParagraphElement>(null);
   const modelRef = useRef<SitePlanModel | null>(null);
   const view = turned ? TALL : WIDE;
 
   useEffect(() => {
     const el = boardRef.current, sheet = sheetRef.current, canvas = canvasRef.current;
     if (!el || !sheet || !canvas) return;
-    const model = new SitePlanModel({ canvas, sheet, board: el, view: turned ? TALL : WIDE, turned, notes: notesRef.current, reducedMotion });
+    const model = new SitePlanModel({ canvas, sheet, board: el, view: turned ? TALL : WIDE, turned, ground: groundRef.current, reducedMotion });
     modelRef.current = model;
     return () => { model.destroy(); modelRef.current = null; };
-  }, [turned, notes, reducedMotion]);
+  }, [turned, wide, reducedMotion]);
 
-  useEffect(() => { modelRef.current?.setLit(lit); }, [lit, turned, notes, reducedMotion]);
+  useEffect(() => { modelRef.current?.setLit(lit); }, [lit, turned, wide, reducedMotion]);
 
   const on = (id: RoomId) => ({
     onPointerEnter: () => setLit(id),
@@ -120,12 +118,7 @@ export default function SitePlan({ caption }: { caption: string }) {
               if (r.href) return <a key={r.id} href={r.href} {...common} {...on(r.id)}>{label}</a>;
               return <p key={r.id} {...common} aria-current="page">{label}</p>;
             })}
-            {notes && (
-              <div ref={notesRef} className={styles.notes}>
-                {NOTES.map((n) => <p key={n.id} style={spot(...n.at)}>{planNotes[n.id]}</p>)}
-                <p className={styles.mark} style={spot(6.46, 5.3)}>Front door</p>
-              </div>
-            )}
+            {wide && <p ref={groundRef} className={styles.mark} style={spot(6.46, 5.3)}>Front door</p>}
           </div>
         </div>
       </div>
