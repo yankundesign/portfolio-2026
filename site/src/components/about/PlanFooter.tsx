@@ -10,7 +10,7 @@ import styles from './PlanFooter.module.css';
  * interactions/standsUp.ts). Nothing has to be clicked: one click, anywhere on
  * the model or on the button, turns the lights off.
  *
- * “Say hello”, the email and the résumé are links from the start. Without
+ * “Say hello”, the email, LinkedIn and the résumé are links from the start. Without
  * WebGL 2 the foot is those links on the same ground.
  */
 export default function PlanFooter() {
@@ -50,7 +50,7 @@ export default function PlanFooter() {
               ) : state.phase === 'rising' ? (
                 <>{foot.read.rising} <b>{state.seconds.toFixed(1)} s</b></>
               ) : (
-                <>{foot.read.standing[0]} <b>{state.seconds.toFixed(1)} s</b>{foot.read.standing[1]}</>
+                <>{foot.read.standing} <b>{state.seconds.toFixed(1)} s</b></>
               )}
             </p>
           </div>
@@ -72,10 +72,8 @@ export default function PlanFooter() {
         <div className={styles.row}>
           <p className={styles.links}>
             <a className={styles.link} href={`mailto:${foot.email}`}>{foot.email}</a>
+            <a className={styles.link} href={foot.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a className={styles.link} href={foot.resume}>Résumé, PDF <span aria-hidden="true">↗</span></a>
-          </p>
-          <p className={styles.colophon}>
-            Field notebook · About <span aria-hidden="true">·</span> Typeset in Fraunces, Geist &amp; JetBrains Mono
           </p>
         </div>
       </div>

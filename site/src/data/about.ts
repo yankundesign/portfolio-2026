@@ -6,8 +6,7 @@ import { contact, pdfHref } from './cv';
  *
  * Every fact here is in the résumé (data/cv.ts) or in a photograph. Lines
  * marked STAND-IN are placeholders for Yankun to rewrite: the site's prose is
- * Yankun's own. The two sentences on leaving architecture are from 01-content/about.md,
- * as they were on the page before.
+ * Yankun's own. The line on architecture is from 01-content/about.md.
  */
 
 export const opener = {
@@ -41,14 +40,26 @@ export const glance: Glance[] = [
 ];
 
 export const chapters: Chapter[] = [
-  { id: 'plan', n: '01', word: 'Floor plans', claim: 'I came to product design from architecture.' },
+  { id: 'plan', n: '01', word: 'Floor plans' },
   { id: 'off', n: '02', word: 'Off the clock' },
 ];
 
 export const plan = {
-  text: 'I kept the part about thinking in floor plans. I let go of the part where you wait eight years to see anything stand up.',
+  text: 'I came to product design from architecture.',
   /* STAND-IN */
-  caption: 'Plan of this site, on the page’s twelve columns. Point at a room and its door opens.',
+  caption: 'This site in plan. Point at a room and its door opens.',
+};
+
+/** The small notes on the plan, by what they name (NOTES in planHouse.ts). STAND-IN */
+export const planNotes: Record<string, string> = {
+  plates: 'plates',
+  notebook: 'navy cloth',
+  shoes: 'your shoes',
+  reels: 'two reels',
+  radio: 'radio, on',
+  sheet: 'one page',
+  cat: 'Yogurt',
+  camellia: 'camellia',
 };
 
 /**
@@ -92,12 +103,13 @@ export const offClock: Board[] = [
 ];
 
 /**
- * The foot: HELLO as a floor plan, which stands up (PlanFooter). Its readout
- * answers the line above about eight years; the seconds are measured.
+ * The foot: HELLO as a floor plan, which stands up (PlanFooter). The
+ * seconds in its readout are measured.
  */
 export const foot = {
   line: 'Say hello',
   email: contact.email,
+  linkedin: contact.linkedin,
   resume: pdfHref,
   /* STAND-IN */
   label: 'Hello, as a plan',
@@ -105,8 +117,8 @@ export const foot = {
   read: {
     plan: 'Plan',
     rising: 'Going up,',
-    /** Around the seconds: “Standing in 0.9 s, not eight years”. */
-    standing: ['Standing in', ', not eight years'],
+    /** Before the seconds: “Standing in 0.9 s”. */
+    standing: 'Standing in',
     /** Reduced motion: it is there already, so there is no time to give. */
     still: 'Standing',
   },

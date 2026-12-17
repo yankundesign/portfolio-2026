@@ -128,10 +128,11 @@ export default function AboutRoute() {
           </div>
 
           {/* ---- 01 Floor plans ------------------------------------- */}
-          <section id="plan" className={`${s.chapter} ${styles.plan}`} aria-labelledby="plan-word">
-            <ChapterMark total={TOTAL} chapter={chapters[0]}>
-              <p className={s.lead}>{plan.text}</p>
-            </ChapterMark>
+          <section id="plan" className={s.chapter} aria-labelledby="plan-word">
+            <ChapterMark total={TOTAL} chapter={chapters[0]} />
+            <div className={`${s.row} ${s.opening}`}>
+              <p className={`${s.a} ${s.lead}`}>{plan.text}</p>
+            </div>
             <SitePlan caption={plan.caption} />
           </section>
 

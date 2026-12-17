@@ -166,8 +166,13 @@
     min-height: 600px;
   }
 
-  .colophon {
-    display: none;
+  /* three links wrap here: room between the lines, so no two share a finger */
+  .links {
+    row-gap: 1.25rem;
+  }
+
+  .links .link::after {
+    inset: -10px -6px;
   }
 }
 

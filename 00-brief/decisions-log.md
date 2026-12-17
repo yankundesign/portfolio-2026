@@ -4,6 +4,22 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-17 · About: the floor plan is a house, after Atelier Bow-Wow
+
+**Decision:** The flat plan in chapter 01 is redrawn as a plan perspective, as in Atelier Bow-Wow's *Graphic Anatomy*: walls cut at 2.1 m with their insulation showing, and a view straight down into rooms in use. The rooms, doors and links are the same. One column is one metre, which makes a believable house: 12 × 5 m, with 80 cm doors.
+
+**The rule:** the cut is at true scale and never moves; everything under it converges on the eye. The eye is the cursor, so leaning over a room looks into it. On a phone the plan is turned to run down the page, and the eye follows the scroll. When the plan is first reached it is flat, and the floors drop away.
+
+**What is in it:** each room holds what its page holds (plates, the notebook in navy cloth, one sheet of paper, people at work in the playground), plus Yogurt, the camellia from the portrait, and the HELLO model from the foot of the page. Hair and glasses on the figure in About are Yankun's.
+
+**Why:** Yankun, with three Bow-Wow drawings: "let's make the Floor plan Atelier Bow Wow style."
+
+**Later the same day:** the room tags are names only, small, on a hairline. The sentence about waiting eight years and the studio credit in the caption came off, and "I came to product design from architecture." is set as the chapter's reading text (Geist lead), not as a claim. The foot's readout lost ", not eight years", which answered the sentence that went.
+
+**Open:** the caption and the small notes are stand-ins, marked `STAND-IN` in `data/about.ts`.
+
+---
+
 ## 2026-12-17 · About: the foot is a plan that stands up, and the page says less
 
 **Decision:** The kit footer is replaced by **Stands up** (`PlanFooter`, `StandsUp`). HELLO is a floor plan on a grid of modules; when the foot arrives the view tips and the walls rise in about a second. The cursor is the lamp: walls shade, shadows fall away from it, and the roofline under it swells. One click turns the lights off. Yogurt sleeps, as a paper cut-out, in the first L. The links work from the start.
@@ -16,7 +32,7 @@ Track design and build decisions as they're made.
 - *Full stop*: the period falls off "Say hello." and bounces on a string.
 - Windows in the walls of Stands up: removed at Yankun's request. The light does the work instead.
 
-**Text taken off the page (Yankun's markup):** the subtitle, the facts line under the title, "It is the work I'd point at first" with its link, and the note beside the plan. The claim "I came to product design from architecture." is a step smaller (`--type-m`). "Now" in the four answers is only the job, because the sentence above it already names the assistant. The email and the résumé are in the foot.
+**Text taken off the page (Yankun's markup):** the subtitle, the facts line under the title, "It is the work I'd point at first" with its link, and the note beside the plan. The claim "I came to product design from architecture." is a step smaller (`--type-m`). "Now" in the four answers is only the job, because the sentence above it already names the assistant. The email, LinkedIn and the résumé are in the foot; its colophon line ("Typeset in…") came off the same day.
 
 **Open:** the foot's small lines ("Hello, as a plan", "Standing in 0.9 s, not eight years") are stand-ins, marked `STAND-IN` in `data/about.ts`. The seconds are measured.
 

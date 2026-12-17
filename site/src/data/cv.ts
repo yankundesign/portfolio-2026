@@ -71,6 +71,7 @@ export const contact = {
   phone: '(734) 548-7871',
   email: 'yankunux@gmail.com',
   portfolio: 'yankun.design',
+  linkedin: 'https://www.linkedin.com/in/yankun-wang/',
 };
 
 export const pdfHref = '/Yankun-Wang-CV-2026.pdf';

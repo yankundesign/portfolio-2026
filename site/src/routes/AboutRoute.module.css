@@ -98,13 +98,6 @@
   text-wrap: pretty;
 }
 
-/* ---- 01 Floor plans: the drawing leads, so the claim over it is set a step
-   down, as a title inside a chapter ---------------------------------- */
-
-.plan {
-  --type-c: var(--type-m);
-}
-
 /* ---- Three boards in a row ---------------------------------------- */
 
 .trio {
