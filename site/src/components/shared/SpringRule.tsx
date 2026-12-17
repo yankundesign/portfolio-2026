@@ -22,17 +22,11 @@ const BASE = 36;
 export interface SpringRuleProps {
   spring?: number;
   amp?: number;
-  /**
-   * The line sits within a few lines of the page's end (a footer's): it draws
-   * as soon as it is on screen. By default it waits until it is 10% up the
-   * window, which a line that low never reaches.
-   */
-  atPageEnd?: boolean;
 }
 
-export default function SpringRule({ spring = 240, amp = 26, atPageEnd = false }: SpringRuleProps) {
+export default function SpringRule({ spring = 240, amp = 26 }: SpringRuleProps) {
   const { ref, width } = useElementSize<HTMLDivElement>();
-  const [seenRef, seen] = useInView<SVGSVGElement>({ threshold: 0.6, rootMargin: atPageEnd ? '0px' : '0px 0px -10% 0px' });
+  const [seenRef, seen] = useInView<SVGSVGElement>({ threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
 
   const d = useMemo(() => {
     if (!width) return '';

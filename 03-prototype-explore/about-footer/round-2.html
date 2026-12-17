@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About footer: second round</title>
+<link rel="stylesheet" href="shared/foot.css">
+<link rel="stylesheet" href="shared/variants.css">
+</head>
+<body>
+<main class="page" aria-label="The end of the About page">
+  <p class="mono">02 / 02</p><h2>Off the clock</h2>
+  <div class="trio">
+    <figure><div><img src="../../site/public/images/about/yogurt.webp" alt="Yogurt, a grey and white cat"></div><figcaption>Yogurt, my cat.</figcaption></figure>
+    <figure><div><img src="../../site/public/images/about/outdoor.webp" alt="Two people on a glacier"></div><figcaption>Outside, sometimes.</figcaption></figure>
+    <figure><div><img src="../../site/public/images/about/hobby.webp" alt="A finished model kit"></div><figcaption>Off-hours.</figcaption></figure>
+  </div>
+</main>
+<div id="stage"></div>
+<nav class="proto-picker" aria-label="Prototype variants" data-position="top">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button type="button" class="proto-picker-item">Stands up</button>
+  <button type="button" class="proto-picker-item">Yogurt</button>
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button type="button" class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+</nav>
+<script src="shared/foot.js"></script>
+<script src="shared/cat-cutout.js"></script>
+<script src="4b-stands-up.js"></script>
+<script src="1b-yogurt.js"></script>
+<script>
+const stage = document.getElementById('stage'), picker = document.querySelector('.proto-picker'), highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')], replay = picker.querySelector('.proto-picker-replay');
+let current = 0, off = null, first = true;
+function moveHighlight() { const el = items[current]; highlight.style.width = el.offsetWidth + 'px'; highlight.style.transform = `translateX(${el.offsetLeft}px)`; }
+/* Switching shows the footer itself; the first load starts above it, so you can scroll in. */
+function mount(i) { const h = stage.offsetHeight; stage.style.minHeight = h + 'px'; if (off) off(); stage.innerHTML = ''; off = FEET[i].mount(stage); stage.style.minHeight = ''; if (!first) scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); first = false; }
+function setActive(i) {
+  if (i < 0 || i >= FEET.length) return; current = i;
+  items.forEach((el, j) => { el.toggleAttribute('data-active', j === i); if (j === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+  moveHighlight(); try { const url = new URL(location); url.searchParams.set('v', i + 1); history.replaceState(null, '', url); } catch (e) { /* from disk, some browsers refuse */ } mount(i);
+}
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i))); replay.addEventListener('click', () => mount(current)); addEventListener('resize', moveHighlight);
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= FEET.length) setActive(num - 1); else if (e.key === 'ArrowRight') setActive((current + 1) % FEET.length); else if (e.key === 'ArrowLeft') setActive((current - 1 + FEET.length) % FEET.length); else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+setActive((parseInt(new URLSearchParams(location.search).get('v'), 10) || 1) - 1);
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+</script>
+</body>
+</html>

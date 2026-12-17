@@ -1,0 +1,178 @@
+/*
+ * PlanFooter — the About page's foot: a model on its plan. The canvas is the
+ * ground, edge to edge, and the words lie over it. By day the words are ink on
+ * Vellum; with the lights off, paper on navy.
+ */
+
+.foot {
+  --fg: var(--ink);
+  --label: var(--ink-soft);
+  --rule: rgba(22, 38, 94, 0.35);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: max(620px, min(100svh, 900px));
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.5rem, 5vw, var(--grid-margin)) clamp(1.4rem, 2.4vw, 2rem);
+  color: var(--fg);
+  background: var(--vellum);
+  transition: color 600ms var(--ease-out), background-color 600ms var(--ease-out);
+}
+
+.foot[data-night] {
+  --fg: var(--paper);
+  --label: var(--cloth-stamp);
+  --rule: rgba(244, 241, 234, 0.4);
+  background: var(--cloth);
+}
+
+.foot > canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.375rem 2rem;
+}
+
+/* mono labels as on the case studies: 12px, tracked 0.08em */
+.row p,
+.link {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.row p {
+  color: var(--label);
+}
+
+.read b {
+  font-weight: 400;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- The model's room, with the link and the switch at its foot ---- */
+
+.stage {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  margin: 0.875rem 0 1.125rem;
+  cursor: pointer;
+}
+
+.ends {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.say {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2.125rem, 4.3vw, 4.125rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.say span {
+  display: inline-block;
+  transition: transform 500ms var(--ease-settle);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 2em;
+}
+
+.link {
+  position: relative;
+  padding: 0;
+  color: var(--fg);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  transition: border-color var(--duration-hover) var(--ease-out);
+}
+
+/* a finger's room round a small label */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: -13px -6px;
+}
+
+@media (hover: hover) {
+  .say:hover span {
+    transform: translateX(0.18em);
+  }
+
+  .link:hover {
+    border-color: currentColor;
+  }
+}
+
+.say:focus-visible,
+.link:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Without WebGL: the links, on the same ground. */
+.foot[data-flat] {
+  min-height: 0;
+}
+
+.foot[data-flat] .stage {
+  min-height: 12rem;
+  cursor: default;
+}
+
+@media (max-width: 719px) {
+  .foot {
+    min-height: 600px;
+  }
+
+  .colophon {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .say span {
+    transition: none;
+  }
+}

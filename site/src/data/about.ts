@@ -1,4 +1,4 @@
-import type { Board, Chapter, Fact, Glance } from './notebookCase';
+import type { Board, Chapter, Glance } from './notebookCase';
 import { contact, pdfHref } from './cv';
 
 /**
@@ -13,14 +13,6 @@ import { contact, pdfHref } from './cv';
 export const opener = {
   /** The title, set like the homepage's name: roman over italic. */
   title: { roman: 'Hi, I’m', italic: 'Yankun.' },
-  /* STAND-IN */
-  subtitle: 'A product designer, trained as an architect. I build what I design.',
-  facts: [
-    { label: 'Where', value: 'San Francisco' },
-    { label: 'Now', value: 'Product designer, Cisco Webex' },
-    { label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
-    { label: 'Résumé', value: 'Résumé, PDF', href: pdfHref },
-  ] satisfies Fact[],
 };
 
 export const portrait: Board = {
@@ -38,15 +30,13 @@ export const portrait: Board = {
 export const words = {
   /* STAND-IN */
   lead: 'I design AI products for people with real work to do. Since 2024 that has been the AI assistant inside Webex Control Hub.',
-  /* From the page before: “CHAI is the work I’d point at first.” */
-  point: { text: 'It is the work I’d point at first.', link: { label: 'Read the case study', to: '/works/chai' } },
 };
 
 /** Four short answers, as under a case study's opening board. */
 export const glance: Glance[] = [
   { label: 'Trained as', text: 'An architect. B.S. in Architecture, University of Michigan, 2018.' },
   { label: 'Then', text: 'M.S. in Human–Computer Interaction, Michigan, 2020. Four years at SAP Fieldglass.' },
-  { label: 'Now', text: 'Product designer at Cisco Webex, on the AI assistant inside Control Hub.' },
+  { label: 'Now', text: 'Product designer at Cisco Webex.' },
   { label: 'On my own', text: 'Ebb, an iOS app on the App Store, and ZAO, a design system for coding agents.' },
 ];
 
@@ -57,8 +47,6 @@ export const chapters: Chapter[] = [
 
 export const plan = {
   text: 'I kept the part about thinking in floor plans. I let go of the part where you wait eight years to see anything stand up.',
-  /* STAND-IN */
-  note: { label: 'The drawing', text: 'This site, as a plan. Every room is a page, and the doors open.' },
   /* STAND-IN */
   caption: 'Plan of this site, on the page’s twelve columns. Point at a room and its door opens.',
 };
@@ -104,12 +92,24 @@ export const offClock: Board[] = [
 ];
 
 /**
- * The footer's kit: the letters of one line, racked on a runner the way a type
- * case racks them, in alphabetical order. Snipped off, each goes to its place
- * in the line; built, the line is the link to write to me.
+ * The foot: HELLO as a floor plan, which stands up (PlanFooter). Its readout
+ * answers the line above about eight years; the seconds are measured.
  */
-export const kit = {
+export const foot = {
   line: 'Say hello',
   email: contact.email,
   resume: pdfHref,
+  /* STAND-IN */
+  label: 'Hello, as a plan',
+  /* STAND-IN */
+  read: {
+    plan: 'Plan',
+    rising: 'Going up,',
+    /** Around the seconds: “Standing in 0.9 s, not eight years”. */
+    standing: ['Standing in', ', not eight years'],
+    /** Reduced motion: it is there already, so there is no time to give. */
+    still: 'Standing',
+  },
+  /** Yogurt asleep, cut out of card: red is how light the drawing is, alpha the outline. */
+  cat: { src: '/cats/sleep-cutout.webp', size: [368, 208] as [number, number] },
 };

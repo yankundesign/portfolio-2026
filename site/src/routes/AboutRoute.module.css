@@ -53,7 +53,7 @@
 .spread {
   align-items: stretch;
   row-gap: 2.5rem;
-  margin-top: clamp(1rem, 1.6vw, 1.35rem);
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
 }
 
 .words {
@@ -63,10 +63,6 @@
   gap: 2.5rem;
   /* the board's caption hangs under it: the ledger ends on the board's foot */
   padding-bottom: 2.4rem;
-}
-
-.point {
-  margin-top: 1.2em;
 }
 
 /* Four short answers, two by two: each hangs from a rule, as under a case
@@ -100,6 +96,13 @@
   font-weight: var(--weight-aside);
   line-height: var(--leading-aside);
   text-wrap: pretty;
+}
+
+/* ---- 01 Floor plans: the drawing leads, so the claim over it is set a step
+   down, as a title inside a chapter ---------------------------------- */
+
+.plan {
+  --type-c: var(--type-m);
 }
 
 /* ---- Three boards in a row ---------------------------------------- */

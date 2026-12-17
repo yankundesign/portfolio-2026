@@ -27,7 +27,7 @@ Four subdirectories in `src/components/`, one per layer, plus `shared/`. The hom
   - `MobileContents.tsx`: the works list on phones.
 - **`project/`**: project detail (vertical scroll, plate and reading layouts).
 - **`playground/`**: the playground's tiles (`ThinkingStates`, `CanvasFilm`, `HoldToApprove`, `TeamMessages`, `Rewind`, `Radio`, `ZaoCharts`, `WriteLikeWebex`), the opened view (`Opened`), the six cards (`PlaygroundCards`), and one stylesheet scoped under `.root`. The route is `routes/PlaygroundRoute.tsx`.
-- **`about/`**: the About page's own pieces: `SitePlan` (the site as a floor plan) and `KitFooter` (the footer's kit). The rest of the page is `project/`'s notebook pieces, composed in `routes/AboutRoute.tsx`.
+- **`about/`**: the About page's own pieces: `SitePlan` (the site as a floor plan) and `PlanFooter` (the foot: a plan that stands up). The rest of the page is `project/`'s notebook pieces, composed in `routes/AboutRoute.tsx`.
 - **`shared/`**: reusable across layers: `Grain.tsx`, `FigCaption.tsx`, ink filters, the wash tuner.
 
 ## CSS
@@ -42,7 +42,7 @@ Four subdirectories in `src/components/`, one per layer, plus `shared/`. The hom
 - Interaction code lives in `src/interactions/`:
   - `notebookEngine.ts`: a plain class that drives the book.
   - `useNotebook`: the thin hook around the engine.
-  - Plain classes: `monographPointer.ts`, `monographIndex.ts`, `pluckedLine.ts`, `cursorLabel.ts`, `plateFlight.ts`, `plateCarry.ts` (the plate carried between the works page and a case study), `contentsStamp.ts`, `ruleStrings.ts` (the case studies' ringing rules), `screenView.ts` (a board's screen enlarged), `letterField.ts` (the About title's letters) and `kitRunner.ts` (the About footer's kit).
+  - Plain classes: `monographPointer.ts`, `monographIndex.ts`, `pluckedLine.ts`, `cursorLabel.ts`, `plateFlight.ts`, `plateCarry.ts` (the plate carried between the works page and a case study), `contentsStamp.ts`, `ruleStrings.ts` (the case studies' ringing rules), `screenView.ts` (a board's screen enlarged), `letterField.ts` (the About title's letters) and `standsUp.ts` (the About foot's model, with its shaders in `standsUpShaders.ts`).
   - `playground/`: the playground's pieces as plain functions, `mountX(): () => void`, each addressing its tile's parts by class name (`kit.ts` has their shared `Scope` and `stage`); `page.ts` is the page as a window. `playgroundHand.ts` (the cards' fan and hand) and `playgroundWindow.ts` (what the page opens from) sit beside them, with `usePlaygroundHand` and `usePlaygroundPlate`.
   - Hooks: `useMonographPointer`, `useTrailingPeek`, `useContentsSelection`, `useContentsStamp`, `useFollowLabel`, `usePlateFlight`, `usePlateLoop`, `usePlateLanding`, `useInputModality`, `useMediaQuery`, `useReducedMotion`, `useRunningHead`, `useBoardVideo`, `useInspect`.
   - `motion.ts`: easing and tween.

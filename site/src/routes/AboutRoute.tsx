@@ -3,9 +3,9 @@ import { Link } from 'react-router';
 import Grain from '../components/shared/Grain';
 import ClothBoard from '../components/project/ClothBoard';
 import ScreenInspector from '../components/project/ScreenInspector';
-import { ChapterMark, Entry } from '../components/project/NotebookCase';
+import { ChapterMark } from '../components/project/NotebookCase';
 import SitePlan from '../components/about/SitePlan';
-import KitFooter from '../components/about/KitFooter';
+import PlanFooter from '../components/about/PlanFooter';
 import { chapters, glance, offClock, opener, plan, portrait, words } from '../data/about';
 import { LetterField } from '../interactions/letterField';
 import { useRunningHead } from '../interactions/useRunningHead';
@@ -54,7 +54,7 @@ function Letters({ text, from }: { text: string; from: number }) {
  * the portrait on the left page and the words on the right; then two chapters.
  * The first is a drawing, this site as a floor plan, whose rooms are its
  * pages (SitePlan). The second is three photographs on boards, which enlarge
- * as a case study's screens do. The foot is a kit to build (KitFooter).
+ * as a case study's screens do. The foot is a plan that stands up (PlanFooter).
  */
 export default function AboutRoute() {
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -106,25 +106,7 @@ export default function AboutRoute() {
                   <Letters text={opener.title.italic} from={opener.title.roman.length} />
                 </span>
               </h1>
-              <p className={s.subtitle}>{opener.subtitle}</p>
             </div>
-
-            <dl className={s.facts}>
-              {opener.facts.map((f) => (
-                <div key={f.label} className={s.fact}>
-                  <dt>{f.label}</dt>
-                  <dd>
-                    {f.href ? (
-                      <a href={f.href} className={s.factLink}>
-                        {f.value} <span aria-hidden="true">↗</span>
-                      </a>
-                    ) : (
-                      f.value
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </header>
 
           {/* The portrait on the left page; what I do, and four short answers, on the right. */}
@@ -133,15 +115,7 @@ export default function AboutRoute() {
               <ClothBoard board={portrait} eager />
             </div>
             <div className={`${s.b} ${styles.words}`}>
-              <div>
-                <p className={s.lead}>{words.lead}</p>
-                <p className={`${s.body} ${styles.point}`}>
-                  {words.point.text}{' '}
-                  <Link to={words.point.link.to} className={s.inlineLink}>
-                    {words.point.link.label} <span aria-hidden="true">→</span>
-                  </Link>
-                </p>
-              </div>
+              <p className={s.lead}>{words.lead}</p>
               <dl className={styles.ledger}>
                 {glance.map((g) => (
                   <div key={g.label} className={styles.ledgerItem}>
@@ -154,10 +128,9 @@ export default function AboutRoute() {
           </div>
 
           {/* ---- 01 Floor plans ------------------------------------- */}
-          <section id="plan" className={s.chapter} aria-labelledby="plan-word">
+          <section id="plan" className={`${s.chapter} ${styles.plan}`} aria-labelledby="plan-word">
             <ChapterMark total={TOTAL} chapter={chapters[0]}>
               <p className={s.lead}>{plan.text}</p>
-              <Entry label={plan.note.label} text={plan.note.text} />
             </ChapterMark>
             <SitePlan caption={plan.caption} />
           </section>
@@ -173,7 +146,7 @@ export default function AboutRoute() {
           </section>
         </article>
       </div>
-      <KitFooter />
+      <PlanFooter />
     </ScreenInspector>
   );
 }

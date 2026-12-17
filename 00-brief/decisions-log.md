@@ -4,6 +4,26 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-17 · About: the foot is a plan that stands up, and the page says less
+
+**Decision:** The kit footer is replaced by **Stands up** (`PlanFooter`, `StandsUp`). HELLO is a floor plan on a grid of modules; when the foot arrives the view tips and the walls rise in about a second. The cursor is the lamp: walls shade, shadows fall away from it, and the roofline under it swells. One click turns the lights off. Yogurt sleeps, as a paper cut-out, in the first L. The links work from the start.
+
+**Why:** Yankun, on the kit: "no one will click 8 times for nothing." Play on this site starts by itself or with the cursor, and costs one click at most. This one also answers the page's own line about waiting eight years to see anything stand up.
+
+**Rejected (four prototypes, then a second round on two):**
+- *Yogurt*, a cat who watches the cursor: first flat ("not crafted enough"), then modelled in 3D from the photograph. Good, not chosen.
+- *Get up*: the page's letters stand up and form pictures.
+- *Full stop*: the period falls off "Say hello." and bounces on a string.
+- Windows in the walls of Stands up: removed at Yankun's request. The light does the work instead.
+
+**Text taken off the page (Yankun's markup):** the subtitle, the facts line under the title, "It is the work I'd point at first" with its link, and the note beside the plan. The claim "I came to product design from architecture." is a step smaller (`--type-m`). "Now" in the four answers is only the job, because the sentence above it already names the assistant. The email and the résumé are in the foot.
+
+**Open:** the foot's small lines ("Hello, as a plan", "Standing in 0.9 s, not eight years") are stand-ins, marked `STAND-IN` in `data/about.ts`. The seconds are measured.
+
+**Source:** `03-prototype-explore/about-footer/` (`index.html` the four, `round-2.html` the second round)
+
+---
+
 ## 2026-12-14 · About: a notebook page, a plan of the site, a kit to build
 
 **Decision:** The About page is rebuilt in the system the homepage, the case studies and the playground now share. The polaroids, their flip, "Back to desk" and the "fig." labels are gone.
