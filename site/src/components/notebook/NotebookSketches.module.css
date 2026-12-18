@@ -79,13 +79,25 @@
 .small,
 .notes { opacity: 0; }
 
-/* Entrance. The right page is printed: its drawings are there whenever the
- * book is not shut, so the cover lifts off an inked page. The left page lies
- * under the cover's lining until the cover is down (the engine marks the
- * pages `data-flat`); its names come in from that moment, as the pen draws. */
+/* Entrance. The two pages are made together. The left page lies under the
+ * cover's lining until the cover is down (the engine marks the pages
+ * `data-flat`); from that moment the pen draws all six and the names come in,
+ * on both pages at once. Until then the right page is bare paper: the spread
+ * marks itself `data-waiting` while the book is shut and while it opens.
+ * Closing, the right page keeps its drawings and the cover comes down on them. */
+/* Leaving, the left page's ink lifts off slowly, starting gently: the engine
+ * holds the cover down for LEFT_PAGE_LEAVES (300 ms) while it does. Keep the
+ * two in step, or the cover's lining cuts the fade short. */
 .row[data-page='0'] {
   opacity: 0;
-  transition: opacity 160ms var(--ease-out);
+  transition: opacity 280ms var(--ease-page);
+}
+
+.row[data-page='1'] { transition: opacity 420ms var(--ease-out); }
+
+.sk[data-waiting] .row[data-page='1'] {
+  opacity: 0;
+  transition: none;
 }
 
 [data-flat] .row[data-page='0'],
@@ -269,5 +281,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cursor { transform: scale(1); }
-  .row[data-page='0'] { transition: none; }
+  .row[data-page='0'],
+  .row[data-page='1'] { transition: none; }
 }

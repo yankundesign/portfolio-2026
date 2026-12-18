@@ -187,7 +187,7 @@ export class SketchSpread {
   private size = '';
   private again = 0;
   private wanted = false;
-  /** The left page's drawings are waiting for the cover to come down. */
+  /** The drawings are waiting for the cover to come down: both pages are made at that moment, together. */
   private waiting = false;
   private covers = new Map<number, [HTMLImageElement, number][]>();
   private watch: ResizeObserver;
@@ -208,10 +208,10 @@ export class SketchSpread {
       this.again = window.setTimeout(() => this.build(), 160);
     });
     this.watch.observe(root);
-    // The cover is down (the engine marks the pages `data-flat`): the left page's drawings are made.
+    // The cover is down (the engine marks the pages `data-flat`): the six drawings are made.
     const pages = root.closest('[data-shown]')?.parentElement;
     this.flat = new MutationObserver(() => {
-      if (pages?.hasAttribute('data-flat') && this.state === 'opening') this.drawLeft();
+      if (pages?.hasAttribute('data-flat') && this.state === 'opening') this.drawAll();
     });
     if (pages) this.flat.observe(pages, { attributes: true, attributeFilter: ['data-flat'] });
   }
@@ -231,10 +231,10 @@ export class SketchSpread {
     const was = this.state;
     this.state = state;
     if (state === 'opening') this.makeAll();
-    if (state === 'open') { this.box = null; if (this.waiting) this.drawLeft(); }
+    if (state === 'open') { this.box = null; if (this.waiting) this.drawAll(); }
     if (state !== 'open') { this.say(-1); this.s.cancel(this.intent); this.set(-1); }
-    // Shut again: the left page's drawings wait to be made the next time the cover comes down.
-    if (state === 'closed' && was !== 'closed' && !this.still) { this.waiting = true; this.rows.forEach((r) => { if (!r.page) r.sheet?.hold(); }); }
+    // Shut again: the drawings wait to be made the next time the cover comes down.
+    if (state === 'closed' && was !== 'closed' && !this.still) { this.hold(true); this.rows.forEach((r) => r.sheet?.hold()); }
   }
 
   /** The covers may load now (the book has been asked for): the rub needs them, the drawings do not. */
@@ -297,7 +297,7 @@ export class SketchSpread {
     this.said = -1;
     this.box = null;
     this.size = this.measured();
-    this.waiting = this.state === 'closed' && !this.still;
+    this.hold(this.state === 'closed' && !this.still);
     const h = root.offsetHeight;
     if (!h) return;
     const k = h / BH, px = this.px;
@@ -357,7 +357,7 @@ export class SketchSpread {
     this.lay(0); this.lay(1); this.aim();
 
     // The drawings. An open or opening book needs them now; a shut one makes them one at a time while the
-    // page is idle, the right page's first (the cover's crack shows them), and never during the intro.
+    // page is idle, the right page's first, and never during the intro.
     if (this.state !== 'closed') this.makeAll();
     else s.later(() => this.makeIdle([3, 4, 5, 0, 1, 2]), 2600);
   }
@@ -381,8 +381,8 @@ export class SketchSpread {
   private make(i: number) {
     const row = this.rows[i], sketch = sketches[this.projects[i]?.slug];
     if (!row || row.sheet || !sketch || !this.pw) return;
-    // A shut book's left page is under the cover: its drawings are made when the cover comes down.
-    const waits = this.waiting && !row.page;
+    // A shut book's drawings are made when the cover comes down, the left page's and the right page's at once.
+    const waits = this.waiting;
     const sheet = makeSheet(this.s, sketch, this.pw, { settled: !waits, still: this.still });
     if (waits) sheet.hold();
     sheet.canvas.style.left = sheet.canvas.style.top = `${-sheet.margin}px`;
@@ -403,11 +403,18 @@ export class SketchSpread {
     else this.s.later(next, 80);
   }
 
-  private drawLeft() {
+  /** The right page's names wait with its drawings (`data-waiting`); the left page's are under the cover anyway. */
+  private hold(on: boolean) {
+    this.waiting = on;
+    this.root.toggleAttribute('data-waiting', on);
+  }
+
+  /** The pen makes all six, a row of the spread at a time: each page's first, then its second, then its third. */
+  private drawAll() {
     if (!this.waiting) return;
-    this.waiting = false;
+    this.hold(false);
     this.makeAll();
-    this.rows.forEach((r, i) => { if (!r.page) r.sheet?.draw(60 + i * 150); });
+    this.rows.forEach((r, i) => r.sheet?.draw(60 + (i % 3) * 150));
   }
 
   // ─── the rows ───

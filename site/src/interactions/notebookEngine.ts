@@ -21,6 +21,13 @@ import { clamp, ease, lerp, tween, type Tween } from './motion';
  */
 
 export type NotebookState = 'closed' | 'opening' | 'open' | 'closing';
+
+/**
+ * Closing: how long the cover stays down while the left page's drawings fade, in ms.
+ * The fade itself is CSS (`.row[data-page='0']` in NotebookSketches.module.css, 280 ms);
+ * this is that and a frame or two, so the lining never comes over ink that is still there.
+ */
+const LEFT_PAGE_LEAVES = 300;
 export type NotebookPart = 'layer' | 'book' | 'pages' | 'cover' | 'frontShade' | 'backShade' | 'cast' | 'edge' | 'ribbon' | 'shadowL' | 'shadowR';
 
 export interface NotebookExtras {
@@ -272,9 +279,9 @@ export class NotebookEngine {
     if (this.state !== 'open') return;
     this.measure();
     this.setState('closing');
-    // the left page's type leaves first, then the cover comes back over its lining
+    // the left page's drawings fade first, then the cover comes back over its lining
     this.el.pages?.removeAttribute('data-flat');
-    await new Promise((r) => setTimeout(r, this.reduced ? 0 : 200));
+    await new Promise((r) => setTimeout(r, this.reduced ? 0 : LEFT_PAGE_LEAVES));
     if (this.el.cover) this.el.cover.style.visibility = 'visible';
     if (this.el.pages) this.el.pages.style.clipPath = 'inset(0 0 0 50%)';
     if (this.reduced) {

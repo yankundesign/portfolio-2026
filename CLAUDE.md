@@ -22,7 +22,7 @@ Personal portfolio for Yankun, a senior product designer. The site is built arou
    - Six sketches, three to a page, after architects' sketchbooks: each is a pen drawing of its project's real cover with one patch of crayon, beside its title and one-line caption (`data/sketches.ts`; the pen is `#23326c`).
    - Pointing at one opens its row. The row takes height from the other two, a sheet of paper comes under it, the sketch is rubbed over with crayon until the cover itself is there, and the notes come in under the picture: the title, a summary and a facts line (`notes` in `data/projects.ts`). No figures.
    - The cursor is the label over a row (“Read →”, “Visit ↗”, “Open →”). Titles carry no arrows.
-   - The right page is printed. The left page's drawings are made by the pen as the cover comes down.
+   - The two pages are made together: when the cover comes down, the pen draws all six and their names come in. Until then both pages are bare paper.
    - The Playground's row holds the six cards on the cover's cloth; they are dealt when it opens, and the one under the cursor rises.
    - This replaced the contents list, navy band and contact sheet in December 2026. The prototype is in `03-prototype-explore/works-sketchbook/` (Sketches).
    - `/` and `/works` are one route, `HomeRoute`. The URL decides whether the book is open, and the book animates between the two.
