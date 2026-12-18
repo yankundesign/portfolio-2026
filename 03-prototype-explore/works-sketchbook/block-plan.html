@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Works page: three from Block plan</title>
+<link rel="stylesheet" href="shared/kit.css">
+<link rel="stylesheet" href="2-block-plan.css">
+<link rel="stylesheet" href="shared/book.css">
+<link rel="stylesheet" href="b1-sketches.css">
+<link rel="stylesheet" href="b2-city.css">
+<link rel="stylesheet" href="b3-trace.css">
+<style>
+/* The dials: harness chrome like the picker, not part of the design. Only for Sketches. */
+.proto-dials { position: fixed; left: 8px; right: 8px; bottom: 8px; width: fit-content; margin: 0 auto; z-index: 2147483646; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; padding: 5px 12px; border-radius: 16px; background: rgba(10, 10, 10, .82); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); color: rgba(255, 255, 255, .6); font: 12px/1 system-ui, -apple-system, sans-serif; white-space: nowrap; cursor: default; }
+.proto-dials[hidden] { display: none; }
+.proto-dials b { font-weight: 500; color: #fff; }
+.proto-dials label { display: flex; align-items: center; gap: 6px; }
+.proto-dials output { min-width: 2.6em; color: rgba(255, 255, 255, .9); font-variant-numeric: tabular-nums; }
+.proto-dials input[type="range"] { width: 92px; height: 20px; margin: 0; accent-color: #fff; }
+.proto-dials input[type="color"] { width: 26px; height: 22px; padding: 0; border: 1px solid rgba(255, 255, 255, .25); border-radius: 5px; background: none; cursor: pointer; }
+.proto-dials code { min-width: 4.6em; font: 12px/1 ui-monospace, Menlo, monospace; color: #fff; user-select: all; }
+.proto-dials button { height: 22px; padding: 0 9px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .85); font: inherit; cursor: pointer; }
+.proto-dials button:hover { background: rgba(255, 255, 255, .2); color: #fff; }
+.proto-dials button:focus-visible, .proto-dials input:focus-visible { outline: 2px solid rgba(255, 255, 255, .5); outline-offset: 2px; }
+.proto-dials .sw { width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); }
+.proto-dials .sw[data-on] { outline: 2px solid #fff; outline-offset: 1px; }
+.proto-dials span.set { display: flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<nav class="proto-picker" aria-label="Prototype variants" data-position="top">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button type="button" class="proto-picker-item">Sketches</button>
+  <button type="button" class="proto-picker-item">City</button>
+  <button type="button" class="proto-picker-item">Trace roll</button>
+  <button type="button" class="proto-picker-item">Before</button>
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button type="button" class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+</nav>
+<div class="proto-dials" role="group" aria-label="The sketches' line colour" hidden>
+  <b>Line</b>
+  <input type="color" id="ink-well" aria-label="Line colour">
+  <label>Hue <input type="range" id="ink-h" min="0" max="360" step="1"><output id="ink-ho"></output></label>
+  <label>Sat <input type="range" id="ink-s" min="0" max="100" step="1"><output id="ink-so"></output></label>
+  <label>Light <input type="range" id="ink-l" min="4" max="70" step="1"><output id="ink-lo"></output></label>
+  <code id="ink-hex"></code>
+  <span class="set" id="ink-set"></span>
+  <button type="button" id="ink-copy">Copy</button>
+</div>
+<script src="shared/kit.js"></script>
+<script src="1-crayon.js"></script>
+<script src="2-block-plan.js"></script>
+<script src="3-small-city.js"></script>
+<script src="shared/book.js"></script>
+<script src="b1-sketches.js"></script>
+<script src="b2-city.js"></script>
+<script src="b3-trace.js"></script>
+<script>
+/* Crayon and the small city are loaded for their drawings. Before is Block plan as it was. */
+const V = ['Sketches', 'City', 'Trace roll', 'Block plan'].map((n) => SK.VARIANTS.find((v) => v.name === n)), stage = document.getElementById('stage'), picker = document.querySelector('.proto-picker'), highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')], replay = picker.querySelector('.proto-picker-replay');
+let current = 0, off = null, width = innerWidth, height = innerHeight, again = 0;
+function moveHighlight() { const el = items[current]; highlight.style.width = el.offsetWidth + 'px'; highlight.style.transform = `translateX(${el.offsetLeft}px)`; }
+/* The line colour: one ink for every sketch, set here and kept in the address (?ink=) so a reload or a shared link has it. */
+const dials = document.querySelector('.proto-dials'), $ = (id) => document.getElementById(id), SETS = [['Chosen', '#23326c'], ['As it was', '#0d1638'], ['Ink, the site’s', '#16265e'], ['Ink soft', '#2a3a7a'], ['Ink lift', '#3049a6'], ['Graphite', '#4b4e58']];
+const toHsl = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; let h = 0; if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [Math.round(h * 60), Math.round(d ? d / (1 - Math.abs(2 * l - 1)) * 100 : 0), Math.round(l * 100)]; };
+const toHex = (h, s, l) => { s /= 100; l /= 100; const a = s * Math.min(l, 1 - l), f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+function setInk(hex, from) {
+  hex = hex.toLowerCase(); SK.setInk(hex); $('ink-hex').textContent = hex; $('ink-well').value = hex;
+  if (from !== 'hsl') { const [h, s, l] = toHsl(hex); $('ink-h').value = h; $('ink-s').value = s; $('ink-l').value = Math.max(4, Math.min(70, l)); }
+  $('ink-ho').textContent = $('ink-h').value + '°'; $('ink-so').textContent = $('ink-s').value + '%'; $('ink-lo').textContent = $('ink-l').value + '%';
+  [...$('ink-set').children].forEach((b) => b.toggleAttribute('data-on', b.dataset.c === hex));
+  try { const url = new URL(location); url.searchParams.set('ink', hex.slice(1)); history.replaceState(null, '', url); } catch (e) { /* from disk, some browsers refuse */ }
+}
+$('ink-set').innerHTML = SETS.map(([n, c]) => `<button type="button" class="sw" data-c="${c}" style="background:${c}" title="${n} ${c}" aria-label="${n}, ${c}"></button>`).join('');
+$('ink-set').addEventListener('click', (e) => e.target.dataset.c && setInk(e.target.dataset.c));
+$('ink-well').addEventListener('input', (e) => setInk(e.target.value));
+['ink-h', 'ink-s', 'ink-l'].forEach((id) => $(id).addEventListener('input', () => setInk(toHex(+$('ink-h').value, +$('ink-s').value, +$('ink-l').value), 'hsl')));
+$('ink-copy').addEventListener('click', () => { const t = `line: ${SK.ink} · hsl(${$('ink-h').value} ${$('ink-s').value}% ${$('ink-l').value}%)`, done = () => { $('ink-copy').textContent = 'Copied'; setTimeout(() => { $('ink-copy').textContent = 'Copy'; }, 1100); }; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(done, () => { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); done(); }); });
+{ const q = new URLSearchParams(location.search).get('ink'); setInk(/^[0-9a-f]{6}$/i.test(q || '') ? '#' + q : SK.ink); }
+function mount(i, settled) { if (off) off(); off = null; stage.innerHTML = ''; if (!settled) scrollTo({ top: 0, behavior: 'instant' }); off = V[i].mount(stage, { settled: !!settled || SK.still() }); }
+function setActive(i) {
+  if (i < 0 || i >= V.length) return; current = i;
+  items.forEach((el, j) => { el.toggleAttribute('data-active', j === i); if (j === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+  dials.hidden = V[i].name !== 'Sketches'; moveHighlight(); try { const url = new URL(location); url.searchParams.set('v', i + 1); history.replaceState(null, '', url); } catch (e) { /* from disk, some browsers refuse */ } mount(i);
+}
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i))); replay.addEventListener('click', () => mount(current));
+/* The drawings are made to measure, so a new window size means drawing again, without the entrance. */
+addEventListener('resize', () => { moveHighlight(); clearTimeout(again); again = setTimeout(() => { if (innerWidth !== width || innerHeight !== height) { width = innerWidth; height = innerHeight; mount(current, true); } }, 180); });
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= V.length) setActive(num - 1); else if (e.key === 'ArrowRight') setActive((current + 1) % V.length); else if (e.key === 'ArrowLeft') setActive((current - 1 + V.length) % V.length); else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+history.scrollRestoration = 'manual';
+/* The type is part of the drawing: wait for it, but not for long. */
+Promise.race([Promise.all(['350 20px Fraunces', 'italic 300 20px Fraunces', '350 15px Geist', '400 12px "JetBrains Mono"'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 1200))]).then(() => {
+  setActive((parseInt(new URLSearchParams(location.search).get('v'), 10) || 1) - 1);
+  requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+});
+</script>
+</body>
+</html>

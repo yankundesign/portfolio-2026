@@ -22,17 +22,17 @@ export interface Project {
   role: string;
   subtitle: string;
   /**
-   * One line under the title in the works page's contents (and the phone
+   * One line under the title on the works page (and in the phone
    * list): what the project is, in one line (about 50 characters at most).
    * Yankun's own lines, from the subtitle, impact or canvas context.
    */
   caption: string;
   /**
-   * false: a plate on the works page's contact sheet, but not a row in its
-   * contents (and unnumbered). Defaults to true.
+   * false: on the works page, but not a numbered row in the phone list's
+   * contents. Defaults to true.
    */
   inContents?: boolean;
-  /** What the raised plate says on the works page. Omitted: the plate shows its caption only. */
+  /** What an open row says on the works page: its summary and facts. Omitted: the row shows its caption. */
   notes?: PlateNotes;
   /** Where the project opens, when it is not a case study at /works/:slug. */
   path?: string;
@@ -71,7 +71,8 @@ export interface Project {
   /** Opens the live project directly instead of a portfolio case study. */
   externalUrl?: string;
   /**
-   * Optional hover preview loop for the canvas plate (WebM first, MP4
+   * Not shown since December 2026 (the works page's sketches show the still
+   * cover only). A preview loop for the cover (WebM first, MP4
    * fallback). Its first and last frames match `mockup`, so both the
    * cover-to-motion crossfade and the loop point are seamless.
    * Place files under `site/public/canvas/previews/`.
@@ -95,13 +96,13 @@ export interface Project {
 }
 
 /**
- * The raised plate's notes on the works page. Yankun's own words and real
+ * A project's notes on the works page. Yankun's own words and real
  * figures only, taken from the case study or the live project; never invented.
  */
 export interface PlateNotes {
   /** One or two sentences: what it is, or the call that shaped it. */
   summary: string;
-  /** The mono kicker over the figures: "Impact" where they are results; otherwise what they are. */
+  /** Not shown since December 2026: the works page's notes are title, summary and facts. The mono kicker over the figures: "Impact" where they are results; otherwise what they are. */
   figuresLabel: string;
   /** At most two. */
   figures: { value: string; label: string }[];
@@ -336,15 +337,15 @@ export const projects: Project[] = [
 ];
 
 /**
- * The contact sheet's light copy of a mockup: a 640px-wide WebP (q85) in
- * `public/canvas/thumbs/`, named after the PNG. The sheet shows plates about
- * 200–320 CSS px wide; the full PNG is for the raised plate and the phone list.
+ * A mockup's light copy: a 640px-wide WebP (q85) in `public/canvas/thumbs/`,
+ * named after the PNG. An open row on the works page shows it until the full
+ * PNG is in; the phone list uses the PNG.
  * A new mockup needs its copy made too.
  */
 export const mockupThumb = (mockup: string): string =>
   mockup.replace('/canvas/mockups/', '/canvas/thumbs/').replace(/\.png$/, '.webp');
 
-/** The works page's contents, in this order. The contact sheet shows every project. */
+/** The phone list's numbered rows, in this order. The works page's six sketches are SKETCH_ORDER (data/sketches.ts). */
 export const contents: Project[] = projects.filter((p) => p.inContents !== false);
 
 /**

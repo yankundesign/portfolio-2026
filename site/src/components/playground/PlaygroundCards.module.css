@@ -53,7 +53,7 @@
 
 /* ─── The plate: the cards as a fan on the cover's cloth ───
  * Laid out in the plate's own units (it is a size container), so the same fan
- * serves the contact sheet and the phone list. Card i is turned
+ * serves the phone list. Card i is turned
  * (i − 2.5) · 5.4° about one point below the plate; the numbers are PlateFan's. */
 .plate {
   position: absolute;

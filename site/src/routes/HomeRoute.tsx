@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import Notebook from '../components/notebook/Notebook';
-import NotebookContents from '../components/notebook/NotebookContents';
+import NotebookSketches from '../components/notebook/NotebookSketches';
 import MobileContents from '../components/notebook/MobileContents';
 import { Cards } from '../components/playground/PlaygroundCards';
 import Grain from '../components/shared/Grain';
@@ -87,7 +87,7 @@ export interface HomeRouteProps {
  * HomeRoute — the homepage (01 · Monograph) and the works page, as one place.
  *
  * "/" shows the name at poster scale with the Field Notebook standing in front
- * of it. "/works" is the same notebook, open: the contents spread. The URL is
+ * of it. "/works" is the same notebook, open: six sketches, three to a page. The URL is
  * the source of truth; the notebook animates between the two, so links, the
  * back button and direct visits to /works all work. Returning from a case
  * study lands on the open spread without replaying the opening.
@@ -96,7 +96,7 @@ export interface HomeRouteProps {
  * page as a single column instead of a 3D spread.
  *
  * The playground opens from here twice: from the index's fourth line, whose
- * cards are dealt under it, and from the works page's sixth plate. On a
+ * cards are dealt under it, and from the works page's sixth sketch. On a
  * pointer's screen it opens over this page, which stays as it was underneath.
  */
 export default function HomeRoute({ covered }: HomeRouteProps) {
@@ -131,7 +131,7 @@ export default function HomeRoute({ covered }: HomeRouteProps) {
   const [bookState, setBookState] = useState<NotebookState>(
     () => (wantOpen && !window.matchMedia(NARROW).matches ? 'open' : 'closed'),
   );
-  // The raised plates' full-size PNGs load from the first time the book is
+  // The works page's covers load from the first time the book is
   // asked to open (they arrive while the cover swings), never on the homepage.
   const [platesWanted, setPlatesWanted] = useState(wantOpen);
   if (wantOpen && !platesWanted) setPlatesWanted(true);
@@ -331,7 +331,7 @@ export default function HomeRoute({ covered }: HomeRouteProps) {
 
       <div className={styles.bookFade}>
         <Notebook engine={engine} state={bookState} onClose={closeWorks} keyboardOpen={modality === 'keyboard'}>
-          <NotebookContents projects={projects} contents={contents} onOpenProject={openProject} loadPlates={platesWanted} />
+          <NotebookSketches projects={projects} onOpenProject={openProject} loadPlates={platesWanted} state={bookState} active={!narrow} />
         </Notebook>
       </div>
 

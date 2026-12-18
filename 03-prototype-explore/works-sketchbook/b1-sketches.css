@@ -1,0 +1,43 @@
+/* A · Sketches */
+.sk-row { position: absolute; display: block; height: 0; z-index: 2; }
+.sk-row:focus-visible { outline: none; }
+.sk-row:focus-visible .sk-hit { outline: 1.5px solid currentColor; outline-offset: -3px; }
+.sk-hit { position: absolute; left: -16px; right: -16px; }
+/* placed once at the row's corner, then only moved, scaled and faded */
+.sk-sheet, .sk-pic, .sk-name, .sk-small, .sk-notes { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; }
+.sk-pic { transform-origin: 0 0; }
+.sk-pic canvas { position: absolute; }
+.sk-name .nb-name, .sk-small .nb-name { position: absolute; left: 0; top: 0; transform: translateY(-50%); }
+.sk-small, .sk-notes { opacity: 0; }
+.sk-small .nb-name h2 { font-size: 20px; }
+.sk-small .nb-name p { margin-top: 3px; }
+.sk-notes .notes h2 { font-size: 25px; }
+.sk-notes .notes .sum { margin-top: 6px; font-size: 14px; line-height: 1.5; max-width: 36em; }
+.sk-notes .notes dl { margin-top: 10px; padding-top: 10px; gap: 2px 20px; }
+.sk-notes .notes dt { font-size: 17px; }
+.sk-notes .notes dd { font-size: 13.5px; }
+.sk-notes .notes .facts { margin-top: 12px; font-size: 11.5px; }
+/* the drawings are on the notebook's own page; the open row alone gets a sheet of paper under it */
+.sk .nb-trace { display: none; }
+.sk-sheet { transform-origin: 0 0; opacity: 0; filter: drop-shadow(0 1px 1.5px rgba(22, 30, 70, .14)); }
+.sk-sheet i { position: absolute; inset: 0; background: #faf8f2; }
+/* the notes are a title, a line and the facts: the figures are in the case study */
+.sk-notes .notes dl { display: none; }
+/* the cursor is the label: a pill centred on the pointer, as “Open →” is on the homepage's notebook */
+.sk[data-cursor], .sk[data-cursor] * { cursor: none; }
+.sk .nb-go { padding: 7px 11px 6px; border-radius: 999px; font-size: 11px; letter-spacing: .12em; box-shadow: 0 6px 16px rgba(8, 14, 34, .3); transform: translate(-50%, -50%); scale: .35; will-change: translate, scale; transition: opacity 150ms cubic-bezier(.4, 0, 1, 1), scale 190ms cubic-bezier(.4, 0, 1, 1); }
+.sk .nb-go[data-on] { scale: 1; transition: opacity 120ms var(--ease-out), scale 320ms cubic-bezier(.22, 1, .36, 1); }
+.sk:active .nb-go[data-on] { scale: .9; transition-duration: 120ms; }
+/* the notes say “Read →” only to a keyboard, which has no cursor to say it */
+.sk-notes .notes .go { visibility: hidden; }
+.sk-row:focus-visible .sk-notes .notes .go { visibility: visible; }
+/* the playground's cards, as on the site: paper, blueprint and steel, one mark each */
+.sk-fan { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sk-fan .pc { position: absolute; aspect-ratio: 60 / 95; border-radius: 6.8% / 4.3%; overflow: hidden; color: var(--ink); background: #f8f6f0; opacity: 0; will-change: transform, opacity; box-shadow: 0 3px 8px rgba(3, 8, 26, .35), 0 14px 28px rgba(3, 8, 26, .38); }
+.sk-fan .pc svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* a 1px line, set in the card's own units: asking the browser to keep it 1px made it lay the marks out again on every frame the row moved */
+.sk-fan .s { fill: none; stroke: currentColor; stroke-width: var(--sw, 1); stroke-linecap: round; stroke-linejoin: round; }
+.sk-fan .f { fill: currentColor; }
+.sk-fan .soft { background: var(--paper-soft); }
+.sk-fan .blue { color: var(--paper); background: linear-gradient(rgba(244, 241, 234, .12) 1px, transparent 1px) 0 0 / 100% 12.5%, linear-gradient(90deg, rgba(244, 241, 234, .12) 1px, transparent 1px) 0 0 / 20% 100%, #24398a; }
+.sk-fan .steel { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .5) 0 1px, rgba(22, 38, 94, .06) 1px 2px), linear-gradient(180deg, #e6e9ef, #bcc3d2 60%, #d6dae3); }

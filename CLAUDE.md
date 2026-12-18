@@ -19,9 +19,12 @@ Personal portfolio for Yankun, a senior product designer. The site is built arou
    - One sentence in the top right corner states a conviction about the work, in the cover title's italic: "A good tool goes quiet in the hand. I work until the AI does too." It is a belief, not a bio, and it never describes a product as hard or messy (a hiring manager reads that as their product). The cover says what the object is; nothing else on the page repeats it.
    - The notebook *is* the navigation: there is no nav bar.
 2. **Works** (`/works`): the same notebook, open.
-   - The left page holds the contents, one ruled row per project, each with a one-line caption under its title.
-   - Pointing at a row turns it into a solid object: a navy band with the row stamped on it in paper, which slides from row to row.
-   - The right page shows the plates as a contact sheet until the reader points at a title. Then that one plate grows out of its thumbnail with its notes, in four levels: the title as the page's heading, a summary, at most two figures as a short ledger, and a facts line on the page's foot (`notes` in `data/projects.ts`).
+   - Six sketches, three to a page, after architects' sketchbooks: each is a pen drawing of its project's real cover with one patch of crayon, beside its title and one-line caption (`data/sketches.ts`; the pen is `#23326c`).
+   - Pointing at one opens its row. The row takes height from the other two, a sheet of paper comes under it, the sketch is rubbed over with crayon until the cover itself is there, and the notes come in under the picture: the title, a summary and a facts line (`notes` in `data/projects.ts`). No figures.
+   - The cursor is the label over a row (“Read →”, “Visit ↗”, “Open →”). Titles carry no arrows.
+   - The right page is printed. The left page's drawings are made by the pen as the cover comes down.
+   - The Playground's row holds the six cards on the cover's cloth; they are dealt when it opens, and the one under the cursor rises.
+   - This replaced the contents list, navy band and contact sheet in December 2026. The prototype is in `03-prototype-explore/works-sketchbook/` (Sketches).
    - `/` and `/works` are one route, `HomeRoute`. The URL decides whether the book is open, and the book animates between the two.
    - On phones (≤ 900px) the works page is a single-column list.
 3. **Project detail** (`/works/:slug`, the case study): a vertical-scroll editorial layout, long-form and well paced.
@@ -55,7 +58,7 @@ The Field Notebook prototype (in `03-prototype-explore/`) established the visual
 
 Key constraints from the guideline:
 - Two-color palette only: ink blue (`--ink: #16265e`) on warm off-white (`--paper: #f4f1ea`)
-- Typography: Fraunces (display + body), JetBrains Mono (metadata), Caveat (marginalia placeholder). In the case studies, running prose is Geist (`--font-reading`: weight 330, 16px on 28.5px, lines held to `--measure-reading`, 33rem); Fraunces keeps their titles, claims and quotes. On the works page, the raised plate's summary and figure labels are Geist too, scaled with the book (the summary is 14px at a 756px spread, with the aside's weight and leading); its title and figures stay Fraunces. Mono labels there are 12px, weight 400, tracked 0.08em (set on `.page` in `ProjectRoute.module.css`).
+- Typography: Fraunces (display + body), JetBrains Mono (metadata), Caveat (marginalia placeholder). In the case studies, running prose is Geist (`--font-reading`: weight 330, 16px on 28.5px, lines held to `--measure-reading`, 33rem); Fraunces keeps their titles, claims and quotes. On the works page, the captions and an open row's summary are Geist too, scaled with the book; titles stay Fraunces. Mono labels there are 12px, weight 400, tracked 0.08em (set on `.page` in `ProjectRoute.module.css`).
 - No CSS frameworks, no Tailwind, no component libraries — plain CSS with design tokens is part of the craft demonstration
 - Motion is weighted and paper-like. Respect `prefers-reduced-motion`: the notebook's open and close become a short cross-fade. No scroll-jacking.
 - 12-column grid (1280px max, 24px gutter, 60px margin) for the homepage and project detail pages.
@@ -129,7 +132,7 @@ Images in `site/public/` use two formats depending on usage:
 
 **PNG** for `canvas/mockups/*` (the project plates on the works page) and `images/*` (case study screenshots). These are kept lossless so text and fine UI stay crisp at zoom.
 
-Each mockup also has a light copy in `canvas/thumbs/` (640px-wide WebP at q=85, same name). The works page's contact sheet shows the copies; the full PNG loads for the raised plate once the book is first opened, and for the phone list. A new mockup needs its copy made too (`mockupThumb` in `data/projects.ts`).
+Each mockup also has a light copy in `canvas/thumbs/` (640px-wide WebP at q=85, same name). On the works page an open row shows the copy first and then the full PNG, both loaded once the book is first asked for; the phone list uses the PNG. A new mockup needs its copy made too (`mockupThumb` in `data/projects.ts`).
 
 Where an older WebP has its original PNG beside it in `site/public/`, that PNG is kept so you can revert: swapping `.webp` for `.png` in the source is a one-line change.
 
@@ -144,7 +147,7 @@ When adding a new image:
 - `components/notebook/`:
   - `Notebook.tsx`: the 3D book (pages, cover, shadows, ribbon, Close tab, click-outside-to-close).
   - `SettleCover.tsx`: the front board.
-  - `NotebookContents.tsx`: the works spread.
+  - `NotebookSketches.tsx`: the works spread (the markup; `SketchSpread` places and moves every part).
   - `MobileContents.tsx`: the works list on phones.
 - `components/project/`: project detail (vertical scroll, plate and reading layouts). Control Hub Workflows (slug `control-hub-agentic`, project 01), the Control Hub AI Assistant (`chai`, 02), Ebb (`ebb`, 03) and SAP Fieldglass (`sap-fieldglass`, 05) use the notebook layout: shared pieces in `NotebookCase.tsx` and `NotebookCase.module.css` (running head, opener, chapter marks, the fold, one type scale), and every screen on a board (`ClothBoard.tsx`). Each case study has one ground, set on its `ScreenInspector`: Haze for Workflows (ink's hue lifted toward the lamp, with rings and grain), Vellum for CHAI (ink mixed into paper at 15%, for dark and light screens alike). Paper is kept for light artwork with its own mat or labels. SAP Fieldglass is on Vellum too: its four role homepages sit two to a board, each a whole page under its role's stamp (`tall`), and its composed slides, which have mats of their own, are shown as themselves (`tone: 'bare'`). Ebb's ground is Wash, the watercolour its own slides are composed on (`images/ebb/wash.webp`): its slides are shown as themselves, and its two phone recordings sit on Wash, each on the left page with its text on the right (`.beside`; a screen marked `phone` gets the display's corner and is held to the window's height). The cover's navy cloth was the first ground and no page uses it now. The options are in `03-prototype-explore/case-study-backdrops/`. Pages: `ControlHubAgenticNotebook.tsx`, `ChaiNotebook.tsx`, `EbbNotebook.tsx`, `SapFieldglassNotebook.tsx`. Their older pages stay at `?v=3`; references in `00-brief/references/agentic-case-study-v4/`.
 - `components/playground/` and `routes/PlaygroundRoute.tsx`: the playground. One stylesheet, `Playground.module.css`, scoped under a local `.root`; inside it the pieces keep their own class names (`:global`), because they are built and driven by plain functions in `interactions/playground/` (`mountThinking`, `mountHold`, `mountRewind`, `mountRadio`, `mountMessages`, `mountRecordings`, `mountOpened`, and `PlaygroundPage`, the page as a window). Each tile's component is its markup and one effect. `PlaygroundCards.tsx` draws the six cards for the works plate, the phone list and the homepage's hand (`playgroundHand.ts`); `playgroundWindow.ts` is where the plate and the hand register as what the page opens from. The pieces are product UI in their own styles, so their colours are their own; the page around them is ink on paper. Recordings and stills are in `public/playground/` (MP4 with JPG posters). The recognitions' words are in `data/playground.ts`, never with a name.
@@ -156,7 +159,7 @@ When adding a new image:
   - The chapter rules are strings, as on the homepage (`StringRule`, `ruleStrings.ts`): they draw in from the left and ring where the cursor crosses them.
   - The cover's spring line closes the page (`SpringRule`).
   - Boards are set down on the page (`RevealOnScroll variant="set"`); quotes appear in place (`variant="ink"`). Nothing fades up.
-  - The opener's facts are one mono line, like the raised plate's foot on the works page.
+  - The opener's facts are one mono line, like the facts under an open row on the works page.
   - Opened from the works page, the opening board is that page's plate: the frame is picked up, flies across the change of page and lands as the board, its picture changing on the way (`plateCarry.ts`, `PlateCarrier.tsx`, mounted once in `App.tsx`). “← Works” from the top of the page carries the board home to its thumbnail. Reduced motion, phones and the older layouts change page plainly.
 - `interactions/`:
   - `notebookEngine.ts`: a plain class that drives the book. It works from two numbers, camera `t` and cover `p`, and writes transforms straight to the DOM.
@@ -166,11 +169,10 @@ When adding a new image:
     - `monographIndex.ts`: the homepage index (its strings, letters and ink), run from the pointer's frame loop.
     - `pluckedLine.ts`: a hairline that rings like a string when the cursor crosses it (the top rule and the index's rules).
     - `cursorLabel.ts`: labels that replace the cursor.
-    - `plateFlight.ts`: the works plate that grows from its thumbnail.
-    - `plateCarry.ts`: the same plate carried into its case study's opening board, and the board carried home to its thumbnail.
-    - `contentsStamp.ts`: the navy band on the works contents.
+    - `sketchPen.ts`, `sketchSheet.ts`, `sketchSpread.ts`: the works page's sketches (the pen and the paper's tooth; one drawing with its crayon and the rub to its cover; the six rows, their spring and the pointer), via `useSketchSpread`.
+    - `plateCarry.ts`: a row's picture carried into its case study's opening board, and the board carried home to it.
   - Hooks:
-    - Pointer and selection: `useMonographPointer`, `useTrailingPeek`, `useContentsSelection`, `useContentsStamp`, `useFollowLabel`, `usePlateFlight`, `usePlateLoop`, `usePlateLanding`.
+    - Pointer and selection: `useMonographPointer`, `useTrailingPeek`, `useSketchSpread`, `useFollowLabel`, `usePlateLanding`.
     - Helpers: `useInputModality`, `useMediaQuery`.
   - `useReducedMotion`.
   - `motion.ts`: easing and tween.
@@ -183,7 +185,7 @@ Engine-style animation code lives in plain classes, not in hook bodies. The stri
 
 **In:**
 - Monograph homepage with the Field Notebook.
-- Works page (the open notebook). The contents list `contents` from `data/projects.ts`: every project not marked `inContents: false`. The contact sheet shows every project. The Playground is a plate on the sheet (`plate: 'cards'`, `path: '/playground'`), unnumbered, with no contents row; on phones it comes last in the list, unnumbered.
+- Works page (the open notebook): six sketches in `SKETCH_ORDER` (`data/sketches.ts`), the Playground last (`plate: 'cards'`, `path: '/playground'`). On phones the list shows `contents` from `data/projects.ts` (every project not marked `inContents: false`), then the Playground, unnumbered.
 - Playground (`/playground`).
 - Case studies.
 - CV page.
@@ -206,10 +208,12 @@ Note: Smart Search was retired from the canvas in v0.7. It remains a *proof beat
 - The notebook opening is the signature moment — invest craft here.
 - Works page:
   - Nothing is pre-selected; a highlighted default reads as a mistake.
-  - Pointing at a row never moves its left edges. The row becomes the navy band, and its title grows a little from its left edge.
+  - The rows follow one rule: one open height for all six, the other two rows share what is left, and every part is placed once and then only moved, scaled and faded.
+  - Titles carry no arrows; over a row the cursor is the label.
+  - A sketch's construction lines are straight, follow the drawing's own directions, and stay finer and fainter than the drawing.
   - Each row has a one-line caption (`caption` in `data/projects.ts`, about 50 characters at most), in Yankun's words.
-  - The raised plate's notes use only real figures and Yankun's words, from the case study or the live project. Never invent a metric.
-  - The raised plate's notes keep four levels: title, summary, figures, facts. No level takes the size or the face of the one above it, and the figures never outgrow the title.
+  - An open row's notes use only Yankun's words, from the case study or the live project. Never invent a metric.
+  - The notes keep three levels: title, summary, facts. No level takes the size or the face of the one above it. No figures (they read as too much text).
   - No "FIG." labels.
   - Mono labels are at least 11px.
 - Close controls attach to the thing they close (the tab on the book's fore-edge, the paper around it, Esc), never a distant button.

@@ -6,9 +6,9 @@ import { ease, lerp, tween, type Tween } from './motion';
  * PlateCarry — the works page's plate, carried into its case study and back.
  *
  * One rule, the works page's own: the frame moves, the picture changes inside
- * it. On the works page the frame grows out of a thumbnail (PlateFlight); a
+ * it. On the works page the frame is an open row's picture (SketchSpread); a
  * click carries the same frame on, across the change of page, to the case
- * study's opening board. "← Works" carries it home to its thumbnail.
+ * study's opening board. "← Works" carries it home to its row.
  *
  * Out, from the works page:
  *   take   the plate is picked up: a copy of its frame (the carrier, which
@@ -27,9 +27,9 @@ import { ease, lerp, tween, type Tween } from './motion';
  *   bring  the board is picked up: the carrier takes its place holding a copy
  *          of the board, and the page fades. Then the page changes.
  *   home   the open notebook is back, nothing selected. The carrier flies to
- *          the project's thumbnail on the contact sheet while the plate's
- *          picture comes back over the board's; the thumbnail takes over in
- *          the frame it lands.
+ *          the project's row on the works page while the plate's picture
+ *          comes back over the board's; the row's own picture takes over in
+ *          the frame it lands, and is rubbed back to its drawing.
  *
  * Interruptions: a resize, a scroll or the wheel sets everything down at once.
  * If nothing comes for the carrier, it fades. Reduced motion, phones and case

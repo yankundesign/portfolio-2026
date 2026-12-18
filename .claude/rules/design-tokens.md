@@ -29,9 +29,11 @@ Only two colors (ink + paper). No grays, no accent colors. If a third color feel
 | Case-study reading text | Geist (`--font-reading`) | 330 | 16px / 28.5px, max 33rem (`--measure-reading`) |
 | Case-study lead | Geist | 330 | 18px / 30px |
 | Case-study asides (margin notes, credits) | Geist | 350 | 15px / 24px |
-| Works page, raised plate: title | Fraunces | 350 | 3.4cqh (26px at a 756px spread), lh 1.1 |
-| Works page, raised plate: summary | Geist | 350 | 1.85cqh (14px at a 756px spread), lh 1.6 |
-| Works page, raised plate: figures | Fraunces | 350 | 2.4cqh (18px), with labels in Geist 350 at 1.65cqh |
+| Works page, a row's title | Fraunces | 370 | 22px × the book's scale (`--sk-type`), lh 1.14 |
+| Works page, a row's caption | Geist | 350 | 13.5px × `--sk-type`, lh 1.42 |
+| Works page, open row: title | Fraunces | 350 | 25px × `--sk-nz`, lh 1.1 |
+| Works page, open row: summary | Geist | 350 | 14px × `--sk-nz`, lh 1.5 |
+| Works page, open row: facts | JetBrains Mono | 400 | 11.5px × `--sk-nz`, never under 11px, tracked 0.08em |
 | Caption / metadata | JetBrains Mono | 300, 400 | 11–12px, tracked 0.1em |
 | Caption / metadata on case studies | JetBrains Mono | 400 | 12px, tracked 0.08em |
 | Marginalia (v1) | Caveat | 400, 500 | 2–6 words max |

@@ -1,0 +1,8 @@
+/* B · City */
+.ct-land { position: absolute; }
+.ct-hill { position: absolute; display: block; z-index: 2; }
+.ct-hill:focus-visible { outline-offset: 4px; }
+.ct-hill .nb-name { position: absolute; text-align: center; }
+/* the names are cleared from the drawing, as a draughtsman leaves room for lettering */
+.ct-hill .nb-name h2, .ct-hill .nb-name p { text-shadow: 0 0 3px #faf8f2, 0 0 3px #faf8f2, 0 0 6px #faf8f2, 0 0 6px #faf8f2; }
+.ct-hill .nb-name p { margin-inline: auto; max-width: 15em; text-wrap: balance; }

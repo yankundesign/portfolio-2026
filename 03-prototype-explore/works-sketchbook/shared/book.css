@@ -1,0 +1,26 @@
+/* Round two: the notebook shell, the facing sheet, the pointer's label. */
+.nb { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; display: grid; place-items: center; background: radial-gradient(90% 90% at 30% 10%, #f8f6f0, #efebe1 70%, #e6e1d4); }
+.nb > .home { position: absolute; left: 48px; top: 30px; z-index: 5; }
+.nb-book { position: relative; margin-top: 34px; isolation: isolate; }
+/* the shadow is on the still picture alone: around the whole book it was worked out again on every frame */
+.nb-book > img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 22px 30px rgba(22, 30, 70, .2)) drop-shadow(0 4px 6px rgba(22, 30, 70, .12)); will-change: transform; }
+.nb-trace { position: absolute; background: #faf8f2; box-shadow: 0 0 0 .5px rgba(22, 38, 94, .12); }
+.nb-fold { position: absolute; width: 90px; z-index: 6; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(70, 66, 80, .12) 36%, rgba(50, 48, 70, .28) 50%, rgba(70, 66, 80, .1) 62%, transparent); }
+.nb h1 { position: absolute; z-index: 1; font: italic 300 34px/1 var(--display); letter-spacing: -.02em; }
+/* a work's name: the arrow at rest says it is a way in */
+.nb-name h2 { font: 370 22px/1.14 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+.nb-name h2 i { font-style: normal; display: inline-block; font-weight: 330; transition: transform 200ms var(--ease-out); }
+[data-on] > .nb-name h2 i, a:focus-visible .nb-name h2 i { transform: translateX(4px); }
+.nb-name p { margin-top: 5px; font: 350 13.5px/1.42 var(--reading); color: var(--ink-soft); text-wrap: pretty; }
+.nb-go { position: fixed; left: 0; top: 0; z-index: 20; padding: 5px 10px 5px; color: var(--paper); background: var(--ink); white-space: nowrap; pointer-events: none; opacity: 0; scale: .7; transform-origin: 0 0; transition: opacity 110ms ease, scale 160ms var(--ease-out); }
+.nb-go[data-on] { opacity: 1; scale: 1; }
+/* the facing sheet comes off the fold and is laid down */
+.nb-facing { position: absolute; z-index: 4; background: #fcfaf5; box-shadow: 0 0 0 .5px rgba(22, 38, 94, .16); pointer-events: none; visibility: hidden; clip-path: inset(0 100% 0 0); transition: clip-path 240ms var(--ease-page), visibility 0s 240ms; }
+.nb-facing[data-page="0"] { clip-path: inset(0 0 0 100%); }
+.nb-facing[data-on] { visibility: visible; clip-path: inset(0); transition: clip-path 420ms var(--ease-expo), visibility 0s; }
+.nb-item { position: absolute; opacity: 0; transition: opacity 120ms ease; }
+.nb-item[data-on] { opacity: 1; transition: opacity 200ms ease 60ms; }
+.nb-item > img { position: relative !important; object-fit: cover; box-shadow: 0 0 0 1px rgba(22, 38, 94, .22); }
+@media (prefers-reduced-motion: reduce) { .nb * { transition-duration: 1ms !important; transition-delay: 0ms !important; } .nb-facing, .nb-item { transition: opacity 160ms ease !important; } }
+/* the page keeps its heading for a screen reader where the drawing does without the word */
+.nb h1.nb-unseen { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

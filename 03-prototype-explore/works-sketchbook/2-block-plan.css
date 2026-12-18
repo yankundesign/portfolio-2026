@@ -1,0 +1,32 @@
+/* 2 · Block plan (after Peter Zumthor, Therme Vals): one charcoal plan across the open spread. */
+.bp { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; display: grid; place-items: center; background: radial-gradient(90% 90% at 30% 10%, #f8f6f0, #efebe1 70%, #e6e1d4); }
+.bp > .home { position: absolute; left: 48px; top: 30px; z-index: 5; }
+.bp-book { position: relative; margin-top: 34px; filter: drop-shadow(0 22px 30px rgba(22, 30, 70, .2)) drop-shadow(0 4px 6px rgba(22, 30, 70, .12)); }
+.bp-book > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Tracing paper, laid over both pages. Its edge is torn against a ruler. */
+.bp-trace { position: absolute; background: rgba(252, 251, 247, .62); box-shadow: 0 0 0 .5px rgba(22, 38, 94, .12), 0 2px 7px rgba(40, 40, 60, .12); }
+.bp-fold { position: absolute; width: 90px; pointer-events: none; mix-blend-mode: multiply; background: linear-gradient(90deg, transparent, rgba(70, 66, 80, .12) 36%, rgba(50, 48, 70, .3) 50%, rgba(70, 66, 80, .1) 62%, transparent); }
+.bp-lines { position: absolute; inset: 0; pointer-events: none; transition: opacity 320ms ease; }
+.bp h1 { position: absolute; font: italic 300 40px/1 var(--display); letter-spacing: -.02em; transition: opacity 260ms ease; }
+.bp-work { position: absolute; inset: 0; pointer-events: none; transition: opacity 320ms ease; }
+.bp-block, .bp-pool { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.bp-block canvas { mix-blend-mode: multiply; }
+.bp-pool { overflow: hidden; }
+.bp-pool canvas, .bp-pool img { position: absolute; left: 0; top: 0; }
+.bp-pool canvas { mix-blend-mode: multiply; }
+.bp-pool img { width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 100% 0 0); }
+.bp-tag { position: absolute; pointer-events: auto; transition: opacity 220ms ease; }
+.bp-tag h2 { font: 360 21px/1.16 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+.bp-tag p { margin-top: 5px; font: italic 350 15px/1.3 var(--display); color: var(--ink-soft); }
+.bp-tag:focus-visible { outline-offset: 8px; }
+.bp-hot { position: absolute; display: block; }
+.bp-note { position: absolute; opacity: 0; transform: translateY(8px); transition: opacity 140ms ease, transform 140ms ease; pointer-events: none; }
+.bp-note[data-on] { opacity: 1; transform: none; transition: opacity 320ms ease 200ms, transform 420ms var(--ease-expo) 200ms; }
+.bp[data-open] .bp-work:not([data-on]) { opacity: .22; }
+/* The page that is open is clean paper: the picture, its blocks, its notes. */
+.bp[data-open="0"] .bp-work[data-page="0"]:not([data-on]), .bp[data-open="1"] .bp-work[data-page="1"]:not([data-on]) { opacity: 0; transition-duration: 200ms; }
+.bp[data-open] .bp-lines { opacity: .12; }
+.bp[data-open="0"] h1 { opacity: 0; }
+.bp-work[data-on] .bp-tag { opacity: 0; }
+.bp-foot { position: absolute; transition: opacity 260ms ease; }
+@media (prefers-reduced-motion: reduce) { .bp * { transition-duration: 1ms !important; transition-delay: 0ms !important; } }

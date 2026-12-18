@@ -1,0 +1,32 @@
+/* 1 · Crayon (after Tadao Ando): sheets tipped onto the navy board. */
+.cr { position: relative; min-height: 100vh; min-height: 100svh; padding: 26px 48px 40px; display: flex; flex-direction: column; gap: 26px; color: var(--stamp); background: var(--cloth); isolation: isolate; }
+.cr::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(110% 120% at 18% 0%, rgba(255, 255, 255, .09), transparent 58%), linear-gradient(rgba(13, 21, 50, .5), rgba(13, 21, 50, .5)), url('../../site/public/notebook/cloth-navy.webp') 0 0 / 640px; }
+.cr header { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
+.cr h1 { font: italic 300 26px/1 var(--display); letter-spacing: -.01em; }
+.cr-wall { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, minmax(300px, 1fr)); gap: 28px; }
+.cr-sheet { position: relative; display: flex; flex-direction: column; padding: 22px 26px 18px; color: var(--ink); background: #f8f3e6; transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+  box-shadow: 0 1px 1px rgba(5, 10, 32, .5), 0 3px 8px rgba(5, 10, 32, .28); }
+.cr-sheet[data-on] { transform: translateY(-4px); box-shadow: 0 1px 1px rgba(5, 10, 32, .5), 0 22px 34px -8px rgba(5, 10, 32, .55); }
+.cr-sheet::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .34; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .24  0 0 0 .34 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.cr-sheet:focus-visible { outline: 2px solid var(--stamp); outline-offset: 4px; }
+.cr-head { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.cr-head h2 { position: relative; font: 380 23px/1.15 var(--display); letter-spacing: -.012em; white-space: nowrap; }
+.cr-head h2 canvas { position: absolute; left: -8px; top: 23px; z-index: 0; }
+.cr-head h2 span { position: relative; z-index: 1; }
+.cr-pic { position: relative; flex: 1; min-height: 0; }
+.cr-pic canvas { position: absolute; }
+.cr-foot { position: relative; height: 42px; }
+.cr-foot > * { position: absolute; inset: 0; transition: opacity 180ms ease; }
+.cr-foot p { display: flex; align-items: flex-end; font: 350 14px/1.4 var(--reading); text-wrap: pretty; }
+.cr-foot dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 16px; align-content: end; align-items: baseline; opacity: 0; }
+.cr-foot dt { font: 380 16px/21px var(--display); }
+.cr-foot dd { font: 350 13.5px/21px var(--reading); white-space: nowrap; }
+.cr-sheet[data-on][data-figs] .cr-foot dl { opacity: 1; }
+.cr-sheet[data-on][data-figs] .cr-foot p { opacity: 0; }
+.cr-turn { position: relative; display: inline-grid; justify-items: end; }
+.cr-turn > * { grid-area: 1 / 1; transition: opacity 160ms ease; white-space: nowrap; }
+.cr-turn > :last-child { opacity: 0; }
+.cr-sheet[data-on] .cr-turn > :first-child { opacity: 0; }
+.cr-sheet[data-on] .cr-turn > :last-child { opacity: 1; }
+@media (max-width: 1080px) { .cr-wall { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 380px; } }
+@media (max-width: 700px) { .cr { padding: 84px 20px 32px; } .cr-wall { grid-template-columns: 1fr; grid-auto-rows: 340px; gap: 20px; } .cr-sheet { padding: 18px 18px 14px; } }

@@ -1,0 +1,78 @@
+# Works page, after the architects' sketchbooks
+
+Four directions for `/works`. Open `index.html` from disk. Keys 1–4 or ←/→ switch, R replays.
+
+1. **Crayon** (Tadao Ando): one pen sketch per work, traced from its cover. Point and the crayon rubs the real screen through.
+2. **Block plan** (Peter Zumthor, Vals): one charcoal block is one thing made. Point at a blue room and it becomes the work.
+3. **Small city** (the mountain-city spread): each work is a building on a contour model. Point and the hill rises.
+4. **Scaffold** (Junya Ishigami): one floor per work in a white tower. It scrolls.
+
+Desktop only. Nothing here is imported by `site/`. Sketches was built into the real works page on 2026-12-17 (`site/src/components/notebook/NotebookSketches.tsx`, `site/src/interactions/sketch*.ts`, `site/src/data/sketches.ts`); this folder stays as the reference.
+
+## Round two: three from Block plan
+
+Block plan was picked to take further (2026-12-17). What was wrong with it: you could not tell
+what you were looking at or where to point, it read as a lot of rocks, and once a page was open
+the other works on it could not be reached. Open `block-plan.html`. Keys 1–4; 4 is Block plan as it was.
+
+1. **Sketches**: Crayon's drawings, three rows to a page. The row you point at takes height from the other two.
+2. **City**: the small city on the spread. Every hill is a work. The plate is laid over the facing page.
+3. **Trace roll**: the real screens under tracing paper, with the part that is the work drawn in blue. Point and the paper winds up.
+
+In all three: every work has its name, a line and an arrow at rest, the pointer says “Read →” over
+anything that opens, and no name on the page you are pointing at is ever hidden.
+
+## Round three: Sketches, further
+
+Sketches was picked (2026-12-17). City and Trace roll were set aside; no reason was given, so none is recorded.
+They stay in the picker, with the “Works” word they had. Asked for: no “Works” label, a faster reveal, and
+hover and switching that cost less to draw.
+
+What changed, in `b1-sketches.js`, `b1-sketches.css` and `SK.sheet` in `1-crayon.js`:
+
+- **No “Works”.** The page is three rows from top to foot. The heading is still there for a screen reader.
+- **An open row is one size**, the size the longest notes need, and the facts line is back under the figures.
+  The other two rows become a thumbnail and one line each.
+- **The reveal**: the crayon rubs the screen in over 340 ms (was 860) and out over 200 (was 420);
+  the row's spring settles in about 160 ms; the notes come in as their room does.
+- **No wait before a row opens.** A row opens when the pointer will still be on it in 90 ms at the speed it has,
+  stops on it (40 ms), or has been on it 180 ms. A pointer passing over a row opens nothing, so the page
+  does not rearrange under a hand that is on its way somewhere else.
+- **A frame costs the compositor, not the page.** Every part of a row is placed once and then only moved,
+  scaled and faded. The rub is worked out only on the rows of crayon the front is on; the crayon at rest,
+  the pen and the cover at this size are made once.
+
+Measured in Chromium with the GPU on, pointing at fourteen works in a row over six seconds (1440 × 900 at 2×):
+script 3,623 ms → about 220 ms, layouts 652 → 6, pointer to notes fully in 497 ms → about 105 ms. Every frame on time
+but one of about 30 ms on the first hover. At 1795 × 1327: script 5,401 ms → 389 ms, worst frame 167 ms → 34 ms.
+
+Fixed on the way: a cover copied before it had finished loading stayed blank (seen in WebKit).
+
+Then, the same day, three more asked for:
+
+- **No arrows on the titles.** A title is its name.
+- **The cursor is the label.** Over a work the arrow is put away and a pill centred on the pointer says
+  “Read →”, “Visit ↗” or “Open →”, as “Open →” does on the homepage's notebook. It goes by the row a click
+  would take, open yet or not. The notes say it too, but only to a keyboard.
+- **No sheet of paper at rest.** The drawings are on the notebook's own page.
+- **A sheet under the open row.** Point at a work and a sheet of the lighter paper is laid under its picture and
+  notes, so they read as one thing. (A T key that put the whole sheet back was tried for a look, then removed.)
+- **No figures in the notes.** Title, one line, the facts. It read as too much text; the figures are in the case study.
+- **The Workflows sketch fills its frame**, as the AI Assistant and Ebb ones do. The stack on its cover is only the
+  middle 56% of the picture, so the sketch was too. Now: the blue crayon across the whole stack; a little of what is on
+  the sheets (the side list of the top two, the cards, the prompt, the button); and construction lines, as on an
+  architect's drawing: the edges of the top and bottom sheets run on past the stack's corners, along the drawing's own
+  two directions, to the edge of the picture. They are drawn with a finer pen held lightly (about half the width
+  and half the ink of the thinnest object line): at the object lines' weight they competed with the stack.
+  Rejected on the way: ten contours of the light behind the stack, a closed ring among them (too many lines, too
+  random); then four of them (still random curves, not a drawing's lines).
+- **ZAO and Ebb change places.** Left page: Workflows, AI Assistant, ZAO. Right page: Ebb, Fieldglass, Playground.
+- **The Playground's cards play, as on the site today.** Its picture is the cover's cloth with the six cards on it,
+  by `playgroundHand.ts`'s rule: one arc, 5.4° apart, and the card under the cursor rises. Here they are also dealt
+  when the row opens. Under reduced motion they are simply there.
+- **The line colour is `#23326c`**, hsl(228 51% 28%), chosen by Yankun on the control (2026-12-17). The lines were
+  `#0d1638` and read as black. It sits between the site's ink `#16265e` and ink soft `#2a3a7a`.
+  The control stays: a bar under the book, on Sketches only, sets one ink for every sketch, live (a colour well, hue,
+  saturation and lightness, starting points, Copy). A colour in the address (`?ink=0d1638`) overrides the default.
+
+Not done here: phones (≤ 900px), and touch. On the site, phones keep the works list.
