@@ -27,6 +27,23 @@ export interface BoardScreen {
    * width, not a desktop screen's.
    */
   phone?: boolean;
+  /**
+   * The capture's pixel density (2 for the Workflows spec exports): on the
+   * page the screen stops at its own size, size ÷ density. Enlarged, it still
+   * goes to its pixels.
+   */
+  density?: number;
+  /**
+   * A paper tag over the screen, for what the reader must not miss about the
+   * picture ("Early concept · not the final design").
+   */
+  flag?: string;
+  /**
+   * Numbered marks in the board's margin, each level with what it names: `y`
+   * is its height on the screen, in percent. A legend under the board says
+   * what each one is (Legend).
+   */
+  pins?: readonly { y: number; side?: 'right' }[];
 }
 
 /**
@@ -46,7 +63,8 @@ export type BoardTone = BoardGround | 'paper' | 'bare';
 
 export interface Board {
   screens: readonly BoardScreen[];
-  caption: string;
+  /** Under the board, on paper. Left out where the title over the board already says what it is. */
+  caption?: string;
   /**
    * Unset (most boards): the case study's ground.
    * 'paper': the notebook's page, for light artwork with dark labels and no

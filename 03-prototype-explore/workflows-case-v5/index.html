@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Hub Workflows — case study v5 (prototype)</title>
+<!--
+  Prototype for the Workflows case study, after the December 2026 deck
+  (Figma Slides, "Control Hub Agentic Workflows") and the two spec pages in
+  the [CHAI] Workflows file (Workflow specs, Flow Designer spec).
+
+  Opens from disk, and stands alone: fonts/ and the three recordings are copies from site/public;
+  everything else is in assets/ (exports of the spec frames, cropped, never
+  redrawn).
+
+  Words: the deck's titles and speaker notes, and the live page's lines
+  (site/src/data/controlHubAgenticNotebook.ts). Anything else is marked
+  class="draft" for Yankun to rewrite; the chip in the corner shows them.
+-->
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<div class="page">
+<article class="article">
+  <header class="head">
+    <div class="headRow">
+      <a class="back" href="#top">← Works</a>
+      <p class="headChapter" id="headChapter" aria-live="polite"></p>
+      <p class="headRight">Control Hub Workflows</p>
+    </div>
+  </header>
+
+  <!-- ============================ Opener ============================ -->
+  <section class="opener" id="top">
+    <div class="titleBlock">
+      <h1 class="title"><span class="titleRoman">Control Hub</span><span class="titleItalic">Workflows</span></h1>
+      <p class="subtitle">A north star for agentic AI, found by prototyping.</p>
+    </div>
+    <ul class="facts">
+      <li>Product designer</li>
+      <li>Cisco Webex</li>
+      <li>2026</li>
+      <li>In development</li>
+    </ul>
+
+    <figure class="board hero">
+      <div class="cloth haze">
+        <div class="screens">
+          <div class="screen">
+            <video class="shot" muted loop playsinline preload="metadata" data-video
+              poster="assets/run-full-poster.png"
+              aria-label="Silent recording of the full run: the admin opens the Assistant, picks the Clone device settings workflow, chooses ATA-1 and ATA-2, reviews the four-step plan, runs it, watches each step complete, and reads the summary.">
+              <source src="assets/run-full.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption"><span>Where it ended up · my design, in development</span><button class="play" type="button" data-play>Pause</button></figcaption>
+    </figure>
+
+    <dl class="row glance">
+      <div class="glanceItem"><dt>The task</dt><dd>Clone one phone adapter’s setup to another. By hand, that’s twelve screens.</dd></div>
+      <div class="glanceItem"><dt>My call</dt><dd>Not an agent. Steps the admin can check.</dd></div>
+      <div class="glanceItem"><dt>Where it landed</dt><dd>Demoed at Cisco Live and WebexOne. It’s in development now.</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============================ 01 The task ======================= -->
+  <section class="chapter" id="task" data-chapter="01 · The task">
+    <div class="row mark"><h2 class="markWord">The task</h2><p class="markN">01 <span class="markOf">/ 06</span></p></div>
+    <div class="row opening">
+      <p class="claim">Admins think in tasks. Control Hub is built around settings.</p>
+      <div class="b"><p class="lead">There was no spec. My part was to make the idea concrete enough for the team to decide what to build.</p></div>
+    </div>
+
+    <div class="row finding">
+      <p class="kicker">The ticket · Francis, a Firefighter in our research</p>
+      <blockquote class="findingPhrase"><p>“Clone device ATA-1 to ATA-2, make sure all the ATA-1’s configuration is copied over to ATA-2.”</p></blockquote>
+      <div class="b"><p class="body">It sounds like one click. It isn’t: twelve screens, four stops, done between interruptions.</p></div>
+    </div>
+
+    <!-- The task by hand, as a journey. Twelve screens on one line, from
+         ATA-1 to ATA-2; the four stops are the 1st, 4th, 7th and 12th, as in
+         the deck's drawing (site: TaskPathDiagram). --i is the screen's place. -->
+    <figure class="journey" data-strip aria-label="The task by hand: twelve screens from ATA-1 to ATA-2, with four stops.">
+      <ol class="journeyStops">
+        <li style="--i:0"><h3 class="stopWord">Where does each setting live?</h3></li>
+        <li style="--i:3"><h3 class="stopWord">Copy it field by field</h3></li>
+        <li style="--i:6"><h3 class="stopWord">What else depends on it?</h3></li>
+        <li style="--i:11"><h3 class="stopWord">Did I get everything?</h3></li>
+      </ol>
+      <div class="journeyPages" aria-hidden="true">
+        <span class="pg stop" style="--i:0"></span>
+        <span class="pg" style="--i:1"></span>
+        <span class="pg" style="--i:2"></span>
+        <span class="pg stop" style="--i:3"></span>
+        <span class="pg" style="--i:4"></span>
+        <span class="pg" style="--i:5"></span>
+        <span class="pg stop" style="--i:6"></span>
+        <span class="pg" style="--i:7"></span>
+        <span class="pg" style="--i:8"></span>
+        <span class="pg" style="--i:9"></span>
+        <span class="pg" style="--i:10"></span>
+        <span class="pg stop" style="--i:11"></span>
+      </div>
+      <p class="mono journeyEnds" aria-hidden="true"><span>ATA-1</span><span>ATA-2</span></p>
+    </figure>
+  </section>
+
+  <!-- ============================ 02 How we got there =============== -->
+  <section class="chapter" id="path" data-chapter="02 · How we got there">
+    <div class="row mark"><h2 class="markWord">How we got there</h2><p class="markN">02 <span class="markOf">/ 06</span></p></div>
+    <div class="row opening">
+      <p class="claim">Explore, turn, build.</p>
+      <div class="b"><p class="lead">Each one answered a question the team could decide on.</p></div>
+    </div>
+
+    <!-- 01 studio -->
+    <div class="module">
+      <div class="row pair">
+        <p class="kicker">01 · Explore</p>
+        <h3 class="pairTitle">Easy to start, easy to watch</h3>
+        <div class="b">
+          <p class="body">“Agentic AI in Control Hub” meant something different to everyone. So I built an agent studio in code, learning to prototype with Cursor as I went, for the team to click through and point at. We took this version into research.</p>
+        </div>
+      </div>
+      <figure class="board">
+        <div class="cloth haze"><div class="screens"><div class="screen">
+          <span class="stamp flag">Early concept · not the final design</span>
+          <video class="shot" muted loop playsinline preload="none" data-video
+            poster="assets/p02-agent-studio-poster.png"
+            aria-label="Silent recording of the agent studio: the agents list, a simplified agent overview, then a split view with the agent’s chat on the left and its progress on the right, ending on Approve and apply.">
+            <source src="assets/p02-agent-studio.mp4" type="video/mp4">
+          </video>
+        </div></div></div>
+        <figcaption class="caption"><span>The agent studio · tested with admins</span><button class="play" type="button" data-play>Pause</button></figcaption>
+      </figure>
+    </div>
+
+    <!-- 02 research -->
+    <div class="row finding">
+      <p class="kicker">02 · Research</p>
+      <blockquote class="findingPhrase"><p>“Admins treat AI like an intern. It has to prove it can do the work.”</p></blockquote>
+      <div class="b"><p class="body">This finding turned the work.</p></div>
+    </div>
+    <ol class="rise" data-strip>
+      <li style="--i:0"><h3 class="stopWord">See the plan</h3></li>
+      <li style="--i:1"><h3 class="stopWord">See the work</h3></li>
+      <li style="--i:2"><h3 class="stopWord">Trust over time</h3></li>
+    </ol>
+
+    <div class="module">
+      <div class="row pair">
+        <h3 class="pairTitle">The first tasks: low risk, high impact</h3>
+        <div class="b">
+          <p class="body">Clone users and devices · Create a user · Onboard a device · Copy location settings · Map out dependencies</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 plan first -->
+    <div class="module">
+      <div class="row pair">
+        <p class="kicker">03 · Explore</p>
+        <h3 class="pairTitle">The agent shows its plan first, inside the Assistant</h3>
+        <div class="b">
+          <p class="body">One Assistant, so admins never wonder which to ask. I built it on Control Hub’s real front-end code. This interaction lasted to the end.</p>
+        </div>
+      </div>
+      <figure class="board">
+        <div class="cloth haze"><div class="screens"><div class="screen">
+          <span class="stamp flag">Early concept · not the final design</span>
+          <video class="shot" muted loop playsinline preload="none" data-video
+            poster="assets/p03-plan-in-assistant-poster.png"
+            aria-label="Silent recording: in the Assistant, the agent prepares a six-step clone plan for a new user and asks “Do you want me to implement this plan?” before cloning, then summarizes what changed.">
+            <source src="assets/p03-plan-in-assistant.mp4" type="video/mp4">
+          </video>
+        </div></div></div>
+        <figcaption class="caption"><span>The admin approves before action · my design</span><button class="play" type="button" data-play>Pause</button></figcaption>
+      </figure>
+    </div>
+
+    <!-- 04 the pause -->
+    <blockquote class="poster">
+      <p>“Should we pause?”</p>
+    </blockquote>
+    <div class="row pair">
+      <p class="kicker">04 · The PM asked</p>
+      <h3 class="pairTitle">I didn’t argue in the abstract. I answered with a model.</h3>
+      <div class="b">
+        <p class="body">Cloud Control, the platform above Control Hub, was building its own Agent Builder. Our agent work looked redundant. How an admin asks, checks and approves was still ours.</p>
+      </div>
+    </div>
+
+    <figure class="model">
+      <div class="modelRow dropped">
+        <p class="modelName">An agent</p>
+        <ol class="modelFlow"><li><s>Goal</s></li><li><s>Agent decides</s></li><li><s>Outcome</s></li></ol>
+      </div>
+      <div class="modelRow">
+        <p class="modelName">A workflow</p>
+        <ol class="modelFlow"><li>Instruction</li><li>Inputs</li><li>Steps</li><li>Review</li></ol>
+      </div>
+    </figure>
+
+    <div class="row pair module" style="margin-top: clamp(2.5rem, 5vw, 3.75rem)">
+      <p class="kicker">My call</p>
+      <h3 class="pairTitle">Not an agent. Steps the admin can check.</h3>
+      <div class="b">
+        <p class="body">A skill is instructions the AI interprets. Run it twice and it can take two different paths. That’s fine for an answer. It isn’t fine for a change to someone’s phone line.</p>
+        <dl class="entry"><dt>Trade-off</dt><dd>Admins give up full autonomy. That’s fine for now; they’re still learning what AI can do.</dd></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 03 Running a workflow ============= -->
+  <section class="chapter" id="run" data-chapter="03 · Running a workflow">
+    <div class="row mark"><h2 class="markWord">Running a workflow</h2><p class="markN">03 <span class="markOf">/ 06</span></p></div>
+    <div class="row opening">
+      <p class="claim">One ticket, start to finish.</p>
+      <div class="b"><p class="lead">Francis picks the workflow and names the two phones. He approves, it runs, he gets the result.</p></div>
+    </div>
+
+    <!-- The run, as a board that changes over a strip of its steps -->
+    <div class="seq" data-seq data-dwell="3600">
+      <figure class="board">
+        <div class="cloth haze">
+          <div class="seqStage" style="--ar: 2444 / 1652; --nat: 1222">
+            <img class="shot" data-on data-step="0" data-zoom data-nat="1222" src="assets/seq-1-pick.png" alt="The Assistant window. The plus menu is open on Workflow, with a search box and five workflows: Compare configuration, Clone user settings, Clone device settings, Map out dependency, List inactive devices.">
+            <img class="shot" data-step="1" data-zoom data-nat="1222" src="assets/seq-2-name.png" loading="lazy" alt="The Assistant asks for the source and destination devices: a card titled Select the devices, with Copy from and Copy to, and Next.">
+            <img class="shot" data-step="2" data-zoom data-nat="1222" src="assets/seq-3-plan.png" loading="lazy" alt="The plan: “I’ll copy supported settings from ATA-1 to ATA-2”, four numbered steps, the workflow details, and Run workflow.">
+            <img class="shot" data-step="3" data-zoom data-nat="1222" src="assets/seq-4-run.png" loading="lazy" alt="The run: “I’m copying settings from ATA-1 to ATA-2. You can follow each step below.” Step one is in progress; Stop workflow is under the steps.">
+            <img class="shot" data-step="3" data-zoom data-nat="1222" src="assets/seq-5-result.png" loading="lazy" alt="The result: “Done. ATA-2 now matches ATA-1 for all 6 supported settings.” A summary card lists each change with its previous and applied value.">
+          </div>
+        </div>
+      </figure>
+      <ol class="row seqSteps">
+        <li><button class="seqStep" type="button"><span class="stripN">01</span><span class="stripWord">Pick</span></button></li>
+        <li><button class="seqStep" type="button"><span class="stripN">02</span><span class="stripWord">Name the phones</span></button></li>
+        <li><button class="seqStep" type="button"><span class="stripN">03</span><span class="stripWord">Approve</span></button></li>
+        <li><button class="seqStep" type="button"><span class="stripN">04</span><span class="stripWord">Done</span></button></li>
+      </ol>
+      <p class="caption"><span>Point at a step to hold it · my design, in development · sample data</span></p>
+    </div>
+
+    <div class="module">
+      <div class="row pair">
+        <p class="kicker">The brief I set myself</p>
+        <h3 class="pairTitle">If admins treat AI like an intern, design it like a good one.</h3>
+      </div>
+      <ol class="track kept" data-strip>
+        <li style="--i:0"><h4 class="stopWord"><a href="#find">Easy to find</a></h4></li>
+        <li style="--i:1"><h4 class="stopWord"><a href="#plan">Shows the plan first</a></h4></li>
+        <li style="--i:2"><h4 class="stopWord"><a href="#same">Behaves the same every time</a></h4></li>
+        <li style="--i:3"><h4 class="stopWord"><a href="#work">Shows its work</a></h4></li>
+      </ol>
+    </div>
+
+    <!-- ---- 1 of 4: Easy to find ---- -->
+    <div class="row beat" id="find">
+      <p class="kicker">01 / 04</p>
+      <h3 class="beatLine">Easy to find.</h3>
+      <div class="b"><p class="body">He picks from the plus menu, or asks in plain words.</p></div>
+    </div>
+
+    <div class="seq" data-seq data-dwell="3200">
+      <figure class="board">
+        <div class="cloth haze">
+          <div class="seqStage" style="--ar: 960 / 470; --nat: 960">
+            <img class="shot" data-on data-step="0" data-zoom data-nat="960" src="assets/way-menu.png" loading="lazy" alt="The overview’s Ask box with the plus menu open on Workflow: a search field and the five workflows.">
+            <img class="shot" data-step="1" data-zoom data-nat="960" src="assets/way-typed.png" loading="lazy" alt="The Ask box with “Run clone user settings workflow” typed in.">
+            <img class="shot" data-step="2" data-zoom data-nat="960" src="assets/way-suggest.png" loading="lazy" alt="Automate with Workflows, open under the Ask box: Copy settings to a new user, Set up a similar device, Create a workflow for a recurring task, Schedule a configuration check.">
+          </div>
+        </div>
+      </figure>
+      <ol class="row seqSteps thirds">
+        <li><button class="seqStep" type="button"><span class="stripWord"><span class="draft">The plus menu</span></span></button></li>
+        <li><button class="seqStep" type="button"><span class="stripWord"><span class="draft">In plain words</span></span></button></li>
+        <li><button class="seqStep" type="button"><span class="stripWord"><span class="draft">A suggestion</span></span></button></li>
+      </ol>
+    </div>
+
+    <!-- ---- 2 of 4: Shows the plan first ---- -->
+    <div class="row beat" id="plan">
+      <p class="kicker">02 / 04</p>
+      <h3 class="beatLine">Shows the plan first.</h3>
+      <div class="b">
+        <p class="body">It says what will change. And what won’t. Nothing changes until he approves.</p>
+        <dl class="entry"><dt>Trade-off</dt><dd>Approval adds a step. That’s on purpose: the pause keeps the admin in control.</dd></dl>
+      </div>
+    </div>
+
+    <figure class="board">
+      <div class="cloth haze">
+        <div class="screens center">
+          <div class="screen fixed" style="--w: min(100%, 1145px)">
+            <span class="pin" style="--y: 10%">1</span>
+            <span class="pin" style="--y: 45%">2</span>
+            <span class="pin" style="--y: 80.5%">3</span>
+            <img class="shot" data-zoom data-nat="1145" src="assets/plan-closeup.png" loading="lazy" alt="The plan, up close. “I’ll copy supported settings from ATA-1 to ATA-2, replacing the matching settings on ATA-2. Its name, MAC address, phone numbers, and line assignments will stay the same. Review the workflow, then run it when you’re ready.” A card, Clone device settings, 4 steps: Read settings from ATA-1, Check ATA-2 compatibility, Copy settings to ATA-2, Verify settings on ATA-2. Workflow details: copy from ATA-1, copy to ATA-2. “The destination keeps its device name, MAC address, phone numbers, and line assignments.” One button: Run workflow.">
+          </div>
+        </div>
+      </div>
+    </figure>
+    <ol class="row strip thirds notes">
+      <li class="stripItem"><span class="stripN">1</span><h4 class="stripWord">What will change</h4></li>
+      <li class="stripItem"><span class="stripN">2</span><h4 class="stripWord"><span class="draft">Four steps</span></h4></li>
+      <li class="stripItem"><span class="stripN">3</span><h4 class="stripWord">And what won’t</h4></li>
+    </ol>
+
+    <div class="seq module" data-seq data-dwell="3000">
+      <figure class="board">
+        <div class="cloth haze">
+          <div class="seqStage" style="--ar: 840 / 372; --nat: 840">
+            <img class="shot" data-on data-step="0" data-zoom data-nat="840" src="assets/intake-find.png" loading="lazy" alt="Select the users: “Angela” typed into Copy from; Copy to is empty.">
+            <img class="shot" data-step="1" data-zoom data-nat="840" src="assets/intake-exclude.png" loading="lazy" alt="Copy from is Angela Diaz; “Angela” is typed into Copy to.">
+            <img class="shot" data-step="2" data-zoom data-nat="840" src="assets/intake-required.png" loading="lazy" alt="Copy from is outlined in red: “Select the user to copy settings from.”">
+          </div>
+        </div>
+      </figure>
+      <ol class="row seqSteps thirds">
+        <li><button class="seqStep" type="button"><span class="stripWord"><span class="draft">Type to find</span></span></button></li>
+        <li><button class="seqStep" type="button"><span class="stripWord"><span class="draft">The source can’t be the destination</span></span></button></li>
+        <li><button class="seqStep" type="button"><span class="stripWord"><span class="draft">Required, in its own words</span></span></button></li>
+      </ol>
+      <p class="caption"><span><span class="draft">Before the plan, the two names</span> · shown on Clone user settings</span></p>
+    </div>
+
+    <!-- ---- 3 of 4: Behaves the same every time ---- -->
+    <div class="row beat" id="same">
+      <p class="kicker">03 / 04</p>
+      <h3 class="beatLine">Behaves the same every time.</h3>
+      <div class="b"><p class="body">Every step shown as it happens. He can stop it at any point.</p></div>
+    </div>
+
+    <div class="seq" data-seq data-dwell="2200">
+      <figure class="board">
+        <div class="cloth haze">
+          <div class="seqStage" style="--ar: 816 / 424; --nat: 816">
+            <img class="shot" data-on data-step="0" data-zoom data-nat="816" src="assets/run-1.png" loading="lazy" alt="Clone user settings: step 1, Read both calling profiles, in progress; steps 2 to 4 not started. Stop workflow.">
+            <img class="shot" data-step="1" data-zoom data-nat="816" src="assets/run-2.png" loading="lazy" alt="Step 1 complete; step 2, Check destination compatibility, in progress.">
+            <img class="shot" data-step="2" data-zoom data-nat="816" src="assets/run-3.png" loading="lazy" alt="Steps 1 and 2 complete; step 3, Copy supported settings, in progress.">
+            <img class="shot" data-step="3" data-zoom data-nat="816" src="assets/run-4.png" loading="lazy" alt="Steps 1 to 3 complete; step 4, Verify destination settings, in progress.">
+            <img class="shot" data-step="3" data-zoom data-nat="816" src="assets/run-c.png" loading="lazy" alt="All four steps complete. The button reads Workflow complete.">
+          </div>
+        </div>
+      </figure>
+      <ol class="row seqSteps">
+        <li><button class="seqStep" type="button"><span class="stripWord">Read</span></button></li>
+        <li><button class="seqStep" type="button"><span class="stripWord">Check</span></button></li>
+        <li><button class="seqStep" type="button"><span class="stripWord">Copy</span></button></li>
+        <li><button class="seqStep" type="button"><span class="stripWord">Verify</span></button></li>
+      </ol>
+      <p class="caption"><span>Three steps read and one writes</span></p>
+    </div>
+
+    <!-- ---- 4 of 4: Shows its work ---- -->
+    <div class="row beat" id="work">
+      <p class="kicker">04 / 04</p>
+      <h3 class="beatLine">Shows its work.</h3>
+      <div class="b"><p class="body">It ends with proof. He doesn’t open the phone’s page to check.</p></div>
+    </div>
+
+    <figure class="board">
+      <div class="cloth haze">
+        <div class="screens center">
+          <div class="screen fixed" style="--w: min(100%, 800px)">
+            <span class="pin" style="--y: 18.8%">1</span>
+            <span class="pin" style="--y: 36.5%">2</span>
+            <img class="cut" data-zoom data-nat="800" src="assets/result-widget.png" loading="lazy" alt="The whole summary card. ATA-2, Cisco ATA 192, “6 settings applied and verified”, copied from ATA-1. Changes applied, previous value to applied value. Fax and signaling, 2 changes: Fax mode, Pass-through to T.38; DTMF method, In-band to RFC 2833. Audio, 4 changes: Echo cancellation, Disabled to Enabled; Jitter buffer, Fixed to Adaptive; Input gain, -3 dB to 0 dB; Output gain, -3 dB to 0 dB. At the foot: “Device identity and line assignments kept unchanged.” and a button, View ATA-2.">
+          </div>
+        </div>
+      </div>
+    </figure>
+    <ol class="row strip notes">
+      <li class="stripItem" style="grid-column: span 6"><span class="stripN">1</span><h4 class="stripWord">Applied and verified</h4></li>
+      <li class="stripItem" style="grid-column: span 6"><span class="stripN">2</span><h4 class="stripWord">The old value, and the new one</h4></li>
+    </ol>
+
+    <div class="module">
+      <div class="row pair">
+        <h3 class="pairTitle">And it leaves a record, where admins already look.</h3>
+        <div class="b">
+          <p class="body">I dropped a separate Agent Activity view: AI changes go into the audit log admins already use, each marked as made with AI.</p>
+        </div>
+      </div>
+      <figure class="board">
+        <div class="cloth haze"><div class="screens"><div class="screen">
+          <img class="shot" data-zoom src="assets/a02.png" loading="lazy" alt="Control Hub’s AI agents page, Audit log tab: a list of runs (Clone user settings: Copy supported settings; Cloned Bobby Jones to create Justin Thomas; Onboarded 12 devices at Richardson Huddle; and more), each typed Simulation, Action or Read-only. The first is open in a drawer on the right.">
+        </div></div></div>
+        <figcaption class="caption"><span>The audit log · prototype · sample data</span></figcaption>
+      </figure>
+      <div class="row beside">
+        <figure class="board a">
+          <div class="cloth haze"><div class="screens"><div class="screen">
+            <span class="pin" style="--y: 34%">1</span>
+            <span class="pin" style="--y: 47%">2</span>
+            <span class="pin" style="--y: 91%">3</span>
+            <img class="shot" data-zoom data-nat="800" src="assets/audit-drawer.png" loading="lazy" alt="The entry, open: Clone user settings: Copy supported settings, Passed, with View thread and Roll back. Requester, started, completed. Plan and execution: the plan snapshot, a decision log, the four execution steps each with its result, and the impact. Resources and validation: the affected resource, before and after, validation. Rollback and audit: Rollback, not available, with the reason.">
+          </div></div></div>
+        </figure>
+        <div class="b">
+          <ol class="ledger">
+            <li><span class="n">1</span><span>The plan he approved</span></li>
+            <li><span class="n">2</span><span>Each step’s result</span></li>
+            <li><span class="n">3</span><span><span class="draft">Whether it can be rolled back</span></span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 04 The builder ==================== -->
+  <section class="chapter" id="builder" data-chapter="04 · The builder">
+    <div class="row mark"><h2 class="markWord">The builder</h2><p class="markN">04 <span class="markOf">/ 06</span></p></div>
+    <div class="row opening">
+      <p class="claim">Built once. Run the same way every time.</p>
+      <div class="b"><p class="lead">This is where workflows are made. The Assistant is where they run.</p></div>
+    </div>
+
+    <figure class="board">
+      <div class="cloth haze"><div class="screens"><div class="screen">
+        <img class="shot" data-zoom src="assets/fd-list.png" loading="lazy" alt="The Workflows page in Control Hub, under AI management: five draft workflows (Clone device settings, Clone user settings, Compare configuration, List inactive devices, Map out dependency), each with its scope, and an owner that is either Cisco-owned or an admin. Import workflow, Create workflow.">
+      </div></div></div>
+      <figcaption class="caption"><span>The Workflows page · my design, in development</span></figcaption>
+    </figure>
+
+    <div class="module">
+      <div class="row pair">
+        <h3 class="pairTitle">Each template is a drawing of its flow.</h3>
+      </div>
+      <figure class="board">
+        <div class="cloth paperBoard"><div class="screens"><div class="screen">
+          <img class="cut" data-zoom data-light src="assets/template-covers.png" loading="lazy" alt="Four template covers, each a small drawing of its flow. Clone user settings: Read, Check, then Copy and Verify, with a blocked path. Compare user calling settings: Source user and Destination into Compare. Review user calling settings: a user profile into Review. Check user compatibility: Read, a condition, then Ready or Blocked.">
+        </div></div></div>
+      </figure>
+      <figure class="board boardNext">
+        <div class="cloth haze">
+          <div class="screens">
+            <div class="screen" style="--r: 1"><span class="stamp">Choose a template</span><img class="shot" data-zoom src="assets/fd-gallery.png" loading="lazy" alt="Workflow Designer, Choose a template: search, filters for user management and calling, and the four template cards, each with its inputs, Preview and Use template."></div>
+            <div class="screen" style="--r: 1"><span class="stamp">Preview it</span><img class="shot" data-zoom src="assets/fd-preview.png" loading="lazy" alt="Template preview for Clone user settings: its drawing, six steps listed, its run-time inputs, and what stays with each user. Close, Use template."></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="module">
+      <div class="row pair">
+        <h3 class="pairTitle">A builder Webex already had, redesigned for Control Hub.</h3>
+        <div class="b"><p class="body">Blocks, one per step, in words admins use.</p></div>
+      </div>
+      <div class="seq" data-seq data-dwell="3600">
+        <figure class="board">
+          <div class="cloth haze">
+            <div class="seqStage" style="--ar: 1920 / 1080; --nat: 1920">
+              <img class="shot" data-on data-step="0" data-zoom src="assets/fd-select.png" loading="lazy" alt="The builder, editing Clone user settings: the activity library on the left (AI prompt; user management: Create user, Get user, Update user, Get user settings, Check compatibility, Copy user settings, Verify settings; search; devices), the canvas, and Copy supported settings open in the inspector on the right.">
+              <img class="shot" data-step="1" data-zoom src="assets/fd-connect.png" loading="lazy" alt="A link being drawn from the condition’s True port to Copy supported settings.">
+              <img class="shot" data-step="2" data-zoom src="assets/fd-find.png" loading="lazy" alt="Search flow, with “copy” typed: four matching steps listed under the field, and the canvas centred on Copy supported settings.">
+              <img class="shot" data-step="3" data-zoom src="assets/fd-validate.png" loading="lazy" alt="Errors and recommendations: 1 error. “Copy supported settings: Destination user is required.” The block is outlined in red on the canvas, and the field is marked in the inspector.">
+            </div>
+          </div>
+        </figure>
+        <ol class="row seqSteps">
+          <li><button class="seqStep" type="button"><span class="stripWord"><span class="draft">Pick an activity</span></span></button></li>
+          <li><button class="seqStep" type="button"><span class="stripWord"><span class="draft">Connect it</span></span></button></li>
+          <li><button class="seqStep" type="button"><span class="stripWord"><span class="draft">Find a step</span></span></button></li>
+          <li><button class="seqStep" type="button"><span class="stripWord">Errors point to the block that caused them</span></button></li>
+        </ol>
+        <p class="caption"><span>Building Clone user settings · on the Webex Flow Designer foundation</span></p>
+      </div>
+      <figure class="board boardNext">
+        <div class="cloth haze"><div class="screens"><div class="screen">
+          <img class="cut" data-zoom src="assets/fd-inspector.png" loading="lazy" alt="Five inspector panels side by side: the workflow’s own properties (description, diagram settings, inputs and variables); Copy supported settings; the same with a missing destination user marked in red; an AI prompt with instructions, a response format and Try with sample data; and the panel scrolled to its settings.">
+        </div></div></div>
+        <figcaption class="caption"><span>The inspector, five ways</span></figcaption>
+      </figure>
+      <figure class="board boardNext">
+        <div class="cloth haze"><div class="screens"><div class="screen">
+          <img class="shot" data-zoom src="assets/fd-published.png" loading="lazy" alt="The workflow, published: Edit is off and marked Read-only, the whole graph fits the canvas, and Errors and recommendations reads “Validation passed. This workflow is ready to publish”, with two recommendations to connect an error path.">
+        </div></div></div>
+        <figcaption class="caption"><span>Published · read-only</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="module">
+      <div class="row pair">
+        <h3 class="pairTitle">The original names the engine’s function. Mine names the admin’s action.</h3>
+        <div class="b"><p class="body">It matters because these are the words he reads in the plan, before he approves.</p></div>
+      </div>
+      <figure class="board">
+        <div class="cloth haze">
+          <div class="screens center" style="gap: 9cqw">
+            <div class="screen fixed" style="--w: 21.1cqw"><span class="stamp">Webex Flow Designer · stock</span><img class="cut" src="assets/block-stock.png" loading="lazy" alt="Flow Designer’s stock activity: CPADetection, CPA Detection, “No description defined”, and three error ports: No-Input Timeout, Unmatched Entry, Undefined Error."></div>
+            <div class="screen fixed" style="--w: 40cqw">
+              <span class="stamp">Control Hub · mine</span>
+              <span class="pin" style="--y: 15%">1</span>
+              <span class="pin" style="--y: 34%">2</span>
+              <span class="pin right" style="--y: 17%">3</span>
+              <img class="cut" src="assets/block-mine.png" loading="lazy" alt="My Control Hub block: Copy supported settings, Copy user settings, tagged WRITE. “Copy 8 supported calling settings while preserving identity and personal voicemail details.” Settings: 8 selected. Ready to run. A Success port, and under Error handling, an Error port.">
+            </div>
+          </div>
+        </div>
+      </figure>
+      <ol class="row strip thirds notes">
+        <li class="stripItem"><span class="stripN">1</span><h4 class="stripWord">Names the admin’s action</h4></li>
+        <li class="stripItem"><span class="stripN">2</span><h4 class="stripWord">Says what the step will do</h4></li>
+        <li class="stripItem"><span class="stripN">3</span><h4 class="stripWord">Marks whether it reads or writes</h4></li>
+      </ol>
+    </div>
+
+    <div class="module">
+      <div class="row pair">
+        <h3 class="pairTitle">Eleven block types, one grammar.</h3>
+      </div>
+      <figure class="board">
+        <div class="cloth paperBoard" style="padding: 0"><div class="screens"><div class="screen">
+          <img class="cut" data-zoom data-light src="assets/fd-types.png" loading="lazy" alt="Eleven block types in two rows: Start Flow (trigger), Read both calling profiles, Check destination compatibility, Check compatibility result (condition), Copy supported settings, Verify destination settings; Summarize copied settings, Explain compatibility issue, AI prompt, End Flow, OnWorkflowError (event handler). Each has its title, its kind, one line on what it does, its inputs or outputs, and its ports.">
+        </div></div></div>
+      </figure>
+    </div>
+
+    <div class="module">
+      <div class="row pair">
+        <h3 class="pairTitle">The boundary between reading and changing.</h3>
+      </div>
+      <figure class="board">
+        <div class="cloth paperBoard"><div class="screens"><div class="screen">
+          <img class="cut" data-zoom data-light src="assets/fd-states.png" loading="lazy" alt="Copy supported settings, tagged WRITE, in seven states. Default, ready to run. Selected, outlined in blue, ready to configure. Missing a setting, outlined in red: “Choose at least one setting.” Running: “Copying selected settings…”. Done: “5 copied · 3 already matched”, the success port lit. Failed, outlined in red: “Permission denied · review access”, the error port lit. Blocked: “Compatibility check must pass.” A key: READ, inspect only; WRITE, changes configuration; input from the previous step, success output to the next step, error output to the recovery path.">
+        </div></div></div>
+        <figcaption class="caption"><span>One block, seven states</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="module">
+      <div class="row pair">
+        <h3 class="pairTitle">One step, three surfaces.</h3>
+        <div class="b"><p class="body">Use the same activity label in the plan, timeline, and audit.</p></div>
+      </div>
+      <figure class="board">
+        <div class="cloth paperBoard"><div class="screens"><div class="screen">
+          <img class="cut" data-zoom data-light src="assets/fd-surfaces.png" loading="lazy" alt="Copy supported settings on three surfaces. Workflow Designer: the block on the canvas. Assistant plan: step 3 of 4 in the plan card. Audit log: line 3 of the execution steps, “5 settings copied; 3 already matched”.">
+        </div></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================ 05 Outcome ======================== -->
+  <section class="chapter" id="outcome" data-chapter="05 · Outcome">
+    <div class="row mark"><h2 class="markWord">Outcome</h2><p class="markN">05 <span class="markOf">/ 06</span></p></div>
+    <div class="row opening">
+      <p class="claim">The output wasn’t my screens. It was a direction the team adopted.</p>
+      <div class="b"><p class="lead">How an admin asks, sees the plan, approves, watches it run and gets the result: that’s the layer I designed, and the part that survived every pivot.</p></div>
+    </div>
+
+    <dl class="row results">
+      <div class="result"><dt><small>Demoed</small>Cisco Live</dt><dd>PMs demoed with the prototype.</dd></div>
+      <div class="result"><dt><small>Demoed</small>WebexOne</dt><dd>We tested the run in the Assistant there, and got good feedback.</dd></div>
+      <div class="result"><dt><small>Beta planned</small>Q1 2027</dt><dd>Engineering and product adopted the builder. It hasn’t shipped, so I can’t show usage.</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============================ 06 Lessons ======================== -->
+  <section class="chapter" id="lessons" data-chapter="06 · Lessons">
+    <div class="row mark"><h2 class="markWord">Lessons</h2><p class="markN">06 <span class="markOf">/ 06</span></p></div>
+    <div class="row lesson">
+      <p class="lessonLine">Prototype to decide.</p>
+      <div class="b"><p class="body">An idea that meant something different to everyone became something the team could point at, and decide on.</p></div>
+    </div>
+    <div class="row lesson">
+      <p class="lessonLine">Know what not to build.</p>
+      <div class="b"><p class="body">Build on the engine that already exists. I built the part only Control Hub needed.</p></div>
+    </div>
+    <div class="row lesson">
+      <p class="lessonLine">Design the behavior, not just the screens.</p>
+      <div class="b"><p class="body">When it asks, when it stops, what it records.</p></div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <svg class="spring" id="spring" viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+    <p class="mono endNote">Prototype · case study v5 · December 2026</p>
+  </footer>
+
+</article>
+</div>
+
+<div class="view" id="view" hidden><img alt=""><span class="mono viewHint">Close ×</span></div>
+
+<aside class="proto" aria-label="Prototype controls">
+  <span>Prototype v5</span>
+  <button type="button" id="draftToggle" aria-pressed="false">Show draft lines</button>
+</aside>
+
+<script>
+/*
+ * Control Hub Workflows — case study v5, prototype.
+ * Plain script, inline, no modules: the page opens from disk, and in a
+ * preview that will not fetch a second script file.
+ *
+ *   Seq       a board whose picture changes over a strip of its steps
+ *   videos    a recording plays, silent, while 40% of it is on screen
+ *   view      a still, enlarged; a click, Esc or a scroll sends it back
+ *   head      the chapter named in the running head
+ *   figures   the stops and the stair draw in when they come on screen
+ *   spring    the cover's line, as the closing rule
+ */
+(function () {
+  'use strict';
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Seq ---------------------------------------------------------------
+     Frames are the stage's pictures; each belongs to a step (data-step), and
+     a step may hold more than one. On screen, the frames follow one another,
+     and the current step's rule inks for as long as its frames are up.
+     Pointing at a step (or focusing it) holds that step on its last frame;
+     leaving the strip lets it go on. A click holds it too, for touch. */
+  function Seq(root) {
+    this.root = root;
+    this.frames = Array.prototype.slice.call(root.querySelectorAll('.seqStage .shot'));
+    this.steps = Array.prototype.slice.call(root.querySelectorAll('.seqStep'));
+    this.dwell = Number(root.getAttribute('data-dwell')) || 3200;
+    this.at = 0;
+    this.timer = 0;
+    this.visible = false;
+    this.held = false;
+    var self = this;
+
+    this.counts = this.steps.map(function (_, s) {
+      return self.frames.filter(function (f) { return Number(f.getAttribute('data-step')) === s; }).length || 1;
+    });
+    this.steps.forEach(function (btn, s) {
+      btn.style.setProperty('--dwell', self.dwell * self.counts[s] + 'ms');
+      btn.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') self.hold(s); });
+      btn.addEventListener('focus', function () { self.hold(s); });
+      btn.addEventListener('click', function () { self.hold(s); });
+    });
+    var strip = root.querySelector('.seqSteps');
+    strip.addEventListener('pointerleave', function () { self.release(); });
+    strip.addEventListener('focusout', function (e) { if (!strip.contains(e.relatedTarget)) self.release(); });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        self.visible = entries[0].isIntersecting;
+        if (self.visible) self.play(); else self.pause();
+      }, { threshold: 0.4 }).observe(root.querySelector('.seqStage'));
+    }
+  }
+  Seq.prototype.show = function (i) {
+    var step = Number(this.frames[i].getAttribute('data-step'));
+    var prevStep = Number(this.frames[this.at].getAttribute('data-step'));
+    this.frames.forEach(function (f, n) { f.toggleAttribute('data-on', n === i); });
+    if (step !== prevStep || !this.steps[step].hasAttribute('data-on')) {
+      this.steps.forEach(function (b, n) { b.toggleAttribute('data-on', n === step); });
+    }
+    this.at = i;
+  };
+  Seq.prototype.play = function () {
+    if (reduced || this.held || !this.visible) return;
+    var self = this;
+    clearTimeout(this.timer);
+    /* Start the rule for the step that is up. */
+    this.show(this.at);
+    this.timer = setTimeout(function tick() {
+      self.show((self.at + 1) % self.frames.length);
+      self.timer = setTimeout(tick, self.dwell);
+    }, this.dwell);
+  };
+  Seq.prototype.pause = function () {
+    clearTimeout(this.timer);
+    this.steps.forEach(function (b) { b.removeAttribute('data-on'); });
+  };
+  Seq.prototype.hold = function (step) {
+    clearTimeout(this.timer);
+    this.held = true;
+    this.root.setAttribute('data-held', '');
+    var last = -1;
+    this.frames.forEach(function (f, n) { if (Number(f.getAttribute('data-step')) === step) last = n; });
+    if (last >= 0) this.show(last);
+  };
+  Seq.prototype.release = function () {
+    if (!this.held) return;
+    this.held = false;
+    this.root.removeAttribute('data-held');
+    if (reduced) return;
+    /* Go on from the step that was held, from its first frame. */
+    var step = Number(this.frames[this.at].getAttribute('data-step'));
+    for (var n = 0; n < this.frames.length; n++) {
+      if (Number(this.frames[n].getAttribute('data-step')) === step) { this.at = n; break; }
+    }
+    this.steps.forEach(function (b) { b.removeAttribute('data-on'); });
+    void this.root.offsetWidth; /* restart the rule */
+    this.play();
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-seq]'), function (el) { new Seq(el); });
+
+  /* ---- Recordings ---------------------------------------------------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('video[data-video]'), function (video) {
+    var figure = video.closest('figure');
+    var btn = figure && figure.querySelector('[data-play]');
+    var chose = false; /* a pause the reader chose holds */
+    function label() { if (btn) btn.textContent = video.paused ? 'Play' : 'Pause'; }
+    video.addEventListener('play', label);
+    video.addEventListener('pause', label);
+    if (btn) {
+      btn.addEventListener('click', function () {
+        chose = true;
+        if (video.paused) { chose = false; video.play().catch(function () {}); } else video.pause();
+      });
+    }
+    label();
+    if (reduced || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { if (!chose) video.play().catch(function () {}); }
+      else video.pause();
+    }, { threshold: 0.4 }).observe(video);
+  });
+
+  /* ---- A still, enlarged ----------------------------------------------------
+     Twice its size on the page, never past its own pixels (data-nat is the
+     capture's width in CSS px, for the 2× exports), never wider than the
+     window allows. Taller than the window, it scrolls. */
+  var view = document.getElementById('view');
+  var viewImg = view.querySelector('img');
+  var openedAt = 0;
+  function closeView() {
+    if (view.hidden) return;
+    view.removeAttribute('data-in');
+    setTimeout(function () { view.hidden = true; viewImg.removeAttribute('src'); }, 260);
+    document.removeEventListener('keydown', onKey);
+    window.removeEventListener('scroll', onScroll);
+  }
+  function onKey(e) { if (e.key === 'Escape') closeView(); }
+  function onScroll() { if (Math.abs(window.scrollY - openedAt) > 40) closeView(); }
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest && e.target.closest('img[data-zoom]');
+    if (!img) return;
+    var seqStage = img.closest('.seqStage');
+    if (seqStage) img = seqStage.querySelector('.shot[data-on]') || img;
+    var shown = img.getBoundingClientRect().width;
+    var nat = Number(img.getAttribute('data-nat')) || img.naturalWidth;
+    var w = Math.min(nat, Math.max(shown * 2, Math.min(nat, window.innerWidth * 0.92)), window.innerWidth * 0.92);
+    viewImg.src = img.currentSrc || img.src;
+    viewImg.alt = img.alt;
+    viewImg.style.width = Math.round(w) + 'px';
+    view.classList.toggle('light', img.hasAttribute('data-light'));
+    view.hidden = false;
+    view.scrollTop = 0;
+    openedAt = window.scrollY;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { view.setAttribute('data-in', ''); }); });
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', onScroll, { passive: true });
+  });
+  view.addEventListener('click', closeView);
+
+  /* ---- Running head ---------------------------------------------------------
+     The current chapter is the last one whose top has passed 40% down the
+     window. */
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('[data-chapter]'));
+  var headChapter = document.getElementById('headChapter');
+  var named = null;
+  function nameChapter() {
+    var line = window.innerHeight * 0.4;
+    var now = '';
+    for (var i = 0; i < chapters.length; i++) {
+      if (chapters[i].getBoundingClientRect().top <= line) now = chapters[i].getAttribute('data-chapter');
+    }
+    if (now === named) return;
+    named = now;
+    headChapter.textContent = '';
+    if (now) {
+      var span = document.createElement('span');
+      span.className = 'headSwap';
+      span.textContent = now;
+      headChapter.appendChild(span);
+    }
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; nameChapter(); });
+  }, { passive: true });
+  nameChapter();
+
+  /* ---- The stops and the stair draw in on view ------------------------------------------------ */
+  var strips = document.querySelectorAll('[data-strip]');
+  if (reduced || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(strips, function (s) { s.setAttribute('data-in', ''); });
+  } else {
+    var stripSeen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.setAttribute('data-in', '');
+        stripSeen.unobserve(en.target);
+      });
+    }, { threshold: 0.25 });
+    Array.prototype.forEach.call(strips, function (s) { stripSeen.observe(s); });
+  }
+
+  /* ---- The cover's line: y = e^(−4.4u)·cos(2π·3.2u), then flat --------------- */
+  var spring = document.querySelector('#spring path');
+  if (spring) {
+    var d = '';
+    for (var x = 0; x <= 1000; x += 2) {
+      var u = x / 260; /* the spring takes the first quarter of the measure */
+      var y = 36 - 30 * Math.exp(-4.4 * u) * Math.cos(2 * Math.PI * 3.2 * u);
+      d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(2);
+    }
+    spring.setAttribute('d', d);
+  }
+
+  /* ---- Draft lines ------------------------------------------------------------ */
+  var toggle = document.getElementById('draftToggle');
+  var count = document.querySelectorAll('.draft').length;
+  function drafts(on) {
+    document.documentElement.toggleAttribute('data-drafts', on);
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.textContent = (on ? 'Hide' : 'Show') + ' draft lines (' + count + ')';
+  }
+  toggle.addEventListener('click', function () { drafts(!document.documentElement.hasAttribute('data-drafts')); });
+  drafts(false);
+})();
+</script>
+</body>
+</html>

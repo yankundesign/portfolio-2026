@@ -48,7 +48,7 @@ const position = casePosition('ebb', contents);
 export default function EbbNotebook({ backTo }: EbbNotebookProps) {
   return (
     <ScreenInspector ground="wash">
-    <article className={s.article} data-layout="notebook">
+    <article className={`${s.article} ${s.even}`} data-layout="notebook">
       <RunningHead
         slug="ebb"
         backTo={backTo}

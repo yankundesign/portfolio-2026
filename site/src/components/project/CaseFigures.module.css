@@ -1,0 +1,622 @@
+/*
+ * CaseFigures — lists set as the drawings they describe (CaseFigures.tsx).
+ * They sit in a notebook case study's article, and read its type scale
+ * (--type-m, --type-s) and its gutter (--gap).
+ */
+
+/* The words in every figure: the small serif. */
+.word {
+  display: block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 370;
+  font-size: var(--type-s);
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+  color: var(--ink);
+  text-wrap: balance;
+  font-variation-settings: 'opsz' 36;
+}
+
+.word a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.word a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.word a:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.n {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  letter-spacing: var(--chrome-tracking);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---- A journey: every screen on one line, the stops called out --------
+   Equal screens in order, from the first device to the second. A stop is a
+   screen in ink, with what the admin is asking there set over it on a short
+   leader. Under 720px the line runs down the page and the words sit beside
+   their screens. */
+
+.journey {
+  --pw: clamp(34px, 4.4vw, 60px);
+  --u: calc((100% - var(--pw)) / 11);
+  /* A figure of its own: as far from the ticket over it as any other piece. */
+  margin: clamp(4rem, 7vw, 5.5rem) 0 0;
+}
+
+.journeyStops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journeyStops li {
+  position: relative;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out) calc(var(--i, 0) * 70ms + 260ms);
+}
+
+.journeyStops li::after {
+  content: '';
+  position: absolute;
+  background: var(--ink);
+}
+
+.journeyPages {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.journeyPages::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--pw) / 2);
+  right: calc(var(--pw) / 2);
+  top: 50%;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1100ms var(--ease-page);
+}
+
+/* A screen: a sheet with its header bar and two lines of text. */
+.pg {
+  --edge: color-mix(in srgb, var(--ink) 36%, transparent);
+  --bar: color-mix(in srgb, var(--ink) 15%, transparent);
+  --txt: color-mix(in srgb, var(--ink) 26%, transparent);
+  position: relative;
+  flex: none;
+  width: var(--pw);
+  aspect-ratio: 8 / 5;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--bar) 0 0) 0 0 / 100% 20% no-repeat,
+    linear-gradient(var(--txt) 0 0) 44% 52% / 64% 1px no-repeat,
+    linear-gradient(var(--txt) 0 0) 27% 74% / 40% 1px no-repeat,
+    var(--paper);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out) calc(var(--i, 0) * 70ms + 120ms);
+}
+
+.pgStop {
+  --edge: var(--ink);
+  --bar: var(--ink);
+  --txt: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.journeyEnds {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.65rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  letter-spacing: var(--chrome-tracking);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.journey[data-in] .journeyPages::before {
+  transform: none;
+}
+
+.journey[data-in] .pg,
+.journey[data-in] .journeyStops li {
+  opacity: 1;
+}
+
+@media (min-width: 720px) {
+  /* The stops' words start at their screen's left edge; the last ends at its
+     screen's right edge. Stops sit on the 1st, 4th, 7th and last screens. */
+  .journeyStops {
+    display: grid;
+    grid-template-columns: calc(var(--u) * 3) calc(var(--u) * 3) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .journeyStops li {
+    padding: 0 1.25rem 1.15rem 0;
+  }
+
+  .journeyStops li::after {
+    left: calc(var(--pw) / 2);
+    bottom: 0;
+    width: 1px;
+    height: 0.8rem;
+  }
+
+  .journeyStops li:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    max-width: 55%;
+  }
+
+  .journeyStops li:nth-child(4) {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    max-width: 45%;
+    padding: 0 0 1.15rem 1.25rem;
+    text-align: right;
+  }
+
+  .journeyStops li:nth-child(4)::after {
+    left: auto;
+    right: calc(var(--pw) / 2);
+  }
+}
+
+@media (max-width: 719px) {
+  .journey {
+    --pw: 26px;
+    --ph: 16.25px;
+    display: grid;
+    grid-template-columns: var(--pw) minmax(0, 1fr);
+    grid-template-rows: 21rem;
+    column-gap: 1.1rem;
+  }
+
+  .journeyPages {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+  }
+
+  .journeyPages::before {
+    left: 50%;
+    right: auto;
+    top: calc(var(--ph) / 2);
+    bottom: calc(var(--ph) / 2);
+    width: 1px;
+    height: auto;
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+
+  .journeyStops {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .journeyStops li {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc((100% - var(--ph)) * var(--i) / 11);
+    margin-top: -3px;
+  }
+
+  .journeyStops li::after {
+    right: 100%;
+    top: calc(var(--ph) / 2 + 3px);
+    width: 0.8rem;
+    height: 1px;
+    margin-right: 0.15rem;
+  }
+
+  .journeyEnds {
+    display: none;
+  }
+}
+
+/* ---- Earned in order: three treads, each one rise above the last -----
+   Equal treads (a third of the measure), equal rises. The words stand on
+   their tread. The treads are placed from the bottom, so a label that wraps
+   never moves the stair. */
+
+.rise {
+  --rise: clamp(2rem, 3.6vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: end;
+  margin: clamp(2.25rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rise li {
+  position: relative;
+  margin-bottom: calc(var(--rise) * var(--i, 0));
+  padding-bottom: 0.75rem;
+}
+
+.rise li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% + var(--gap));
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 360ms var(--ease-page) calc(var(--i, 0) * 560ms);
+}
+
+.rise li:last-child::before {
+  width: 100%;
+}
+
+.rise li + li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 1px;
+  height: var(--rise);
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 200ms linear calc(var(--i, 0) * 560ms - 200ms);
+}
+
+.rise .word {
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out) calc(var(--i, 0) * 560ms + 160ms);
+}
+
+.rise[data-in] li::before,
+.rise[data-in] li + li::after {
+  transform: none;
+}
+
+.rise[data-in] .word {
+  opacity: 1;
+}
+
+/* ---- A sequence: stops on one line -----------------------------------
+   One line, a filled stop for each step, the step's words under its stop.
+   Under 720px the line runs down the page. */
+
+.track {
+  --n: 4;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin: clamp(2.25rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc((100% + var(--gap)) * (var(--n) - 1) / var(--n));
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 900ms var(--ease-page);
+}
+
+.track li {
+  position: relative;
+  padding-top: 1.5rem;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out) calc(var(--i, 0) * 200ms + 120ms);
+}
+
+.track li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.track .word {
+  max-width: 12em;
+}
+
+.track[data-in]::before {
+  transform: none;
+}
+
+.track[data-in] li {
+  opacity: 1;
+}
+
+@media (max-width: 719px) {
+  .track {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+
+  .track::before {
+    display: none;
+  }
+
+  .track li {
+    padding: 0 0 0 1.5rem;
+  }
+
+  .track li::before {
+    top: 0.4rem;
+  }
+
+  .track li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: calc(0.4rem + 9px);
+    width: 1px;
+    height: calc(100% + 1rem - 9px);
+    background: var(--ink);
+  }
+}
+
+/* ---- The model: one row dropped, one kept ----------------------------
+   Each model is a row of equal boxes on the page's grid, joined by one
+   hairline across the gutter with a head at its end. */
+
+.model {
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+}
+
+.modelRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: center;
+  padding: 0.6rem 0;
+}
+
+.modelName {
+  grid-column: span 2;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  letter-spacing: var(--chrome-tracking);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.modelFlow {
+  grid-column: span 10;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modelFlow li {
+  position: relative;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--type-s);
+  font-weight: 380;
+  line-height: 1.2;
+  font-variation-settings: 'opsz' 36;
+}
+
+.modelFlow li + li::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: var(--gap);
+  height: 1px;
+  background: var(--ink);
+}
+
+.modelFlow li + li::after {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3.5px 1px 0 0;
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.modelDropped .modelFlow li {
+  border-style: dashed;
+  border-color: var(--ink-soft);
+  color: var(--ink-soft);
+  opacity: 0.62;
+}
+
+.modelDropped .modelFlow li + li::before {
+  background: var(--ink-soft);
+  opacity: 0.8;
+}
+
+.modelDropped s {
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 899px) {
+  .modelName,
+  .modelFlow {
+    grid-column: 1 / -1;
+  }
+
+  .modelName {
+    margin-bottom: 0.75rem;
+  }
+
+  .modelFlow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.75rem;
+  }
+
+  .modelFlow li + li::before,
+  .modelFlow li + li::after {
+    display: none;
+  }
+}
+
+/* ---- Legend: what a board's marks are --------------------------------
+   It belongs to the picture over it: close under that one, and a piece's
+   distance from whatever comes next. */
+
+.legend {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  row-gap: 0.9rem;
+}
+
+/* What follows a legend is another part: it stands a module's distance off,
+   so the legend reads as its own board's. */
+ol.legend + * {
+  margin-top: clamp(4rem, 7vw, 5.5rem);
+}
+
+.legendItem {
+  grid-column: span 4;
+  display: flex;
+  align-items: first baseline;
+  gap: 0.85rem;
+}
+
+.halves .legendItem {
+  grid-column: span 6;
+}
+
+@media (max-width: 719px) {
+  .legendItem,
+  .halves .legendItem {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The same, as a short list on the right page. */
+.ledger {
+  list-style: none;
+  max-width: var(--measure-reading);
+  margin: 0;
+  padding: 0;
+}
+
+.ledger li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: first baseline;
+  padding: 0.4rem 0;
+  font-family: var(--font-reading);
+  font-size: var(--text-reading);
+  font-weight: var(--weight-reading);
+  line-height: 1.5;
+}
+
+.ledger li:last-child {
+  padding-bottom: 0;
+}
+
+/* ---- Results: three across -------------------------------------------- */
+
+.results {
+  margin-top: clamp(3rem, 5.5vw, 4.25rem);
+  row-gap: 2rem;
+}
+
+.result {
+  grid-column: span 4;
+  margin: 0;
+}
+
+.result dt {
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: var(--type-m);
+  line-height: 1.16;
+  letter-spacing: -0.016em;
+  font-variation-settings: 'opsz' 72;
+}
+
+.result dt small {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  letter-spacing: var(--chrome-tracking);
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.result dd {
+  max-width: 22rem;
+  margin: 0.6rem 0 0;
+  font-family: var(--font-reading);
+  font-size: var(--text-reading);
+  font-weight: var(--weight-reading);
+  line-height: var(--leading-reading);
+  text-wrap: pretty;
+}
+
+@media (max-width: 899px) {
+  .result {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journeyPages::before,
+  .pg,
+  .journeyStops li,
+  .track::before,
+  .track li,
+  .rise li::before,
+  .rise li + li::after,
+  .rise .word {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}

@@ -74,7 +74,9 @@ function Still({ screen, tone, eager }: { screen: BoardScreen; tone: BoardTone; 
  * the window even where the board takes one page of the spread.
  *
  * The caption sits under the board on paper, with the one Play / Pause
- * control a recording carries. A board holds at most one recording.
+ * control a recording carries. A board holds at most one recording. A screen
+ * can carry a paper tag over it (`flag`) and numbered marks in the board's
+ * margin, level with what they name (`pins`).
  *
  * Inside a ScreenInspector, every still is a button: a click (or Enter) brings
  * the screen up to the glass at twice its size (ScreenView). Recordings keep
@@ -93,8 +95,8 @@ export default function ClothBoard({ board, eager = false, className, landing }:
   // The row's height over its width (set by its tallest screen), and the
   // widest the row may be before a screen would pass its capture's pixels.
   const k = Math.max(...screens.map((s, i) => (shares[i] * s.size[1]) / s.size[0]));
-  const rowMax = Math.min(...screens.map((s, i) => s.size[0] / shares[i]));
-  const labelled = screens.some((s) => s.label);
+  const rowMax = Math.min(...screens.map((s, i) => s.size[0] / (s.density ?? 1) / shares[i]));
+  const labelled = screens.some((s) => s.label || s.flag);
   const hasVideo = screens.some((s) => s.kind === 'video');
   const phone = screens.every((s) => s.phone);
   const ground = useBoardGround();
@@ -135,6 +137,18 @@ export default function ClothBoard({ board, eager = false, className, landing }:
                 style={{ '--share': `${(shares[i] * 100).toFixed(3)}%` } as CSSProperties}
               >
                 {s.label && <p className={styles.stamp}>{s.label}</p>}
+                {s.flag && <p className={`${styles.stamp} ${styles.flag}`}>{s.flag}</p>}
+                <div className={styles.pinned}>
+                {s.pins?.map((pin, n) => (
+                  <span
+                    key={pin.y}
+                    className={`${styles.pin} ${pin.side === 'right' ? styles.pinRight : ''}`}
+                    style={{ '--y': `${pin.y}%` } as CSSProperties}
+                    aria-hidden="true"
+                  >
+                    {n + 1}
+                  </span>
+                ))}
                 {s.kind === 'video' && !video.failed ? (
                   <video
                     ref={videoRef}
@@ -155,11 +169,13 @@ export default function ClothBoard({ board, eager = false, className, landing }:
                 ) : (
                   <Still screen={s} tone={tone} eager={eager} />
                 )}
+                </div>
               </div>
             ))}
           </div>
         </div>
       </div>
+      {(caption || hasVideo) && (
       <figcaption className={styles.caption}>
         <span className={styles.captionText}>{caption}</span>
         {hasVideo && !video.failed && (
@@ -176,6 +192,7 @@ export default function ClothBoard({ board, eager = false, className, landing }:
           </button>
         )}
       </figcaption>
+      )}
     </RevealOnScroll>
   );
 }

@@ -43,6 +43,9 @@ const workflows = casePosition(roadmapNext.slug, contents);
  * the left page; why (the reading text, in Geist) is on the right. Boards
  * and the roadmap take the whole spread.
  *
+ * It takes the even setting (`.even`), as Workflows does: one size for every
+ * line on the left page, one for the right, no rules over blocks.
+ *
  * The chapters follow CHAI's own roadmap (find, understand, fix), drawn in
  * ink in the first chapter; each job in the drawing links to its chapter.
  * The page's one poster-scale line is the outcome, 3% → 18%. The v3 page
@@ -51,7 +54,7 @@ const workflows = casePosition(roadmapNext.slug, contents);
 export default function ChaiNotebook({ backTo }: ChaiNotebookProps) {
   return (
     <ScreenInspector ground="vellum">
-    <article className={s.article} data-layout="notebook">
+    <article className={`${s.article} ${s.even}`} data-layout="notebook">
       <RunningHead
         slug="chai"
         backTo={backTo}

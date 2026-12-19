@@ -164,20 +164,22 @@ export interface PairProps {
   title: string;
   /** Gives the title an id, for the section's aria-labelledby. */
   titleId?: string;
-  /** The right page: the reading text, and any note under it. */
-  children: ReactNode;
+  /** The right page: the reading text, and any note under it. Left out, the title stands alone. */
+  children?: ReactNode;
+  /** Makes the pair a place a link can go to. */
+  id?: string;
   className?: string;
 }
 
 /** A title on the left page, its text on the right, first lines on one baseline. */
-export function Pair({ kicker, title, titleId, children, className }: PairProps) {
+export function Pair({ kicker, title, titleId, children, id, className }: PairProps) {
   return (
-    <div className={`${s.row} ${s.pair} ${className ?? ''}`}>
+    <div id={id} className={`${s.row} ${s.pair} ${className ?? ''}`}>
       {kicker && <p className={s.kicker}>{kicker}</p>}
       <h3 id={titleId} className={s.pairTitle}>
         {title}
       </h3>
-      <div className={s.b}>{children}</div>
+      {children && <div className={s.b}>{children}</div>}
     </div>
   );
 }
@@ -243,14 +245,14 @@ export function Entry({ label, text }: { label: string; text: string }) {
   );
 }
 
-/** The page's one line at poster scale, with its source. Children are the line itself. */
-export function PosterLine({ children, from }: { children: ReactNode; from: string }) {
+/** The page's one line at poster scale, with its source (left out where the text under it names it). Children are the line itself. */
+export function PosterLine({ children, from }: { children: ReactNode; from?: string }) {
   return (
     <RevealOnScroll as="figure" variant="ink" className={s.poster}>
       <blockquote className={s.posterPhrase}>
         <p>{children}</p>
       </blockquote>
-      <figcaption className={s.posterFrom}>{from}</figcaption>
+      {from && <figcaption className={s.posterFrom}>{from}</figcaption>}
     </RevealOnScroll>
   );
 }

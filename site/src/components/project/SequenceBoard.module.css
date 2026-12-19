@@ -1,0 +1,177 @@
+/*
+ * SequenceBoard — a board whose picture changes, over a strip of its steps.
+ * The board itself is ClothBoard's (its ground, margins and screen edge);
+ * this is the stage the pictures share and the strip under it.
+ */
+
+.seq {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* The stage: one frame for every picture, no wider than the captures' own
+   size, and never taller than 68% of the window. */
+.stage {
+  position: relative;
+  width: min(100%, var(--nat), calc(68svh * var(--ar)));
+  margin-inline: auto;
+  aspect-ratio: var(--ar);
+}
+
+.stage .enlarge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The picture that leaves stays whole under the one that comes in, and goes
+   when that one has arrived: the board never shows through. */
+.stage .frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0s linear 420ms;
+}
+
+.stage .frame[data-on] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 420ms var(--ease-page);
+}
+
+/* ---- The strip: a column per step, on the page's grid ---------------- */
+
+.steps {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  row-gap: 1.25rem;
+}
+
+.steps li {
+  grid-column: span 3;
+}
+
+.thirds li {
+  grid-column: span 4;
+}
+
+.step {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1rem 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.step:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The step's rule: a hairline that inks from the left for as long as its
+   pictures are up. Held, it is ink the whole way. */
+.step::before,
+.step::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.step::before {
+  background: var(--ink-muted);
+}
+
+.step::after {
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.step[data-on]::after {
+  animation: inkRule var(--dwell, 3200ms) linear both;
+}
+
+.step[data-full]::after {
+  animation: none;
+  transform: none;
+}
+
+@keyframes inkRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.n {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  letter-spacing: var(--chrome-tracking);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.word {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 370;
+  font-size: var(--type-s);
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+  text-wrap: balance;
+  font-variation-settings: 'opsz' 36;
+  transition: opacity 240ms var(--ease-out);
+}
+
+.step:not([data-on]) .word {
+  opacity: 0.55;
+}
+
+.step:hover .word {
+  opacity: 1;
+}
+
+@media (max-width: 899px) {
+  .steps li {
+    grid-column: span 6;
+  }
+
+  .thirds li {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 719px) {
+  .steps li,
+  .thirds li {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage .frame {
+    transition: opacity 0s linear 160ms;
+  }
+
+  .stage .frame[data-on] {
+    transition: opacity 160ms linear;
+  }
+
+  .step[data-on]::after {
+    animation: none;
+    transform: none;
+  }
+}

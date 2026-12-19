@@ -333,6 +333,73 @@
   text-shadow: 0 -1px 0 rgba(3, 8, 26, 0.55);
 }
 
+/* A tag on the board, in the marks' material: paper with ink on it. For what
+   the reader must not miss about the picture (an early concept). */
+.stamp.flag,
+.haze .stamp.flag,
+.vellum .stamp.flag {
+  width: fit-content;
+  padding: 0.3rem 0.55rem;
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  text-shadow: none;
+  box-shadow: 0 2px 8px rgba(8, 13, 38, 0.35);
+}
+
+/* The screen and its marks: a mark's height is read on the screen itself. */
+.pinned {
+  position: relative;
+}
+
+/* A numbered mark in the board's margin, level with what it names, with a
+   hairline from the mark to the screen's edge. */
+.pin {
+  position: absolute;
+  top: var(--y);
+  left: -3cqw;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(18px, 2.3cqw, 26px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 1.05cqw, 12px);
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(8, 13, 38, 0.35);
+}
+
+.pinRight {
+  left: auto;
+  right: -3cqw;
+  transform: translate(50%, -50%);
+}
+
+.pin::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: calc(3cqw - 50%);
+  height: 1px;
+  background: rgba(244, 241, 234, 0.6);
+}
+
+.pinRight::after {
+  left: auto;
+  right: 100%;
+}
+
+/* Artwork with no ground of its own (a widget, a block), set straight on
+   haze: it keeps its own shape, and its shadow falls from that shape. */
+.haze .cutout .screen {
+  filter: drop-shadow(8px 20px 24px rgba(8, 13, 38, 0.45));
+}
+
 /* Caption on paper, under the board; the recording's one control at its end. */
 .caption {
   display: flex;
