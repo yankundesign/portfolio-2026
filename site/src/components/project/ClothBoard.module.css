@@ -478,3 +478,39 @@
     align-items: flex-start;
   }
 }
+
+/* A card's stamp stays on one line, even where it is wider than the card. */
+.cutout .stamp {
+  white-space: nowrap;
+}
+
+/* A board in its artwork's own colour: one sheet, so the artwork has no edge
+   of its own. */
+.board.filled {
+  background: var(--fill);
+}
+
+.board.filled .screen {
+  background: none;
+  box-shadow: none;
+}
+
+/* A board whose screens take a share of its height (--fit). --full-h is the
+   height the board would have had with its own margins; the screens take
+   their share of it and the rest is ground, half above and half below.
+   Where the pages stack the board is narrow already, and keeps its margins. */
+@media (min-width: 900px) {
+  .fitted .inner {
+    --base-w: min(
+      100cqw - 2 * var(--pad-side),
+      var(--row-max),
+      max(var(--row-min, 26rem), calc((100svh - 8rem - var(--pad-top) - var(--pad-foot) - var(--label-h)) / var(--k)))
+    );
+    --full-h: calc(var(--base-w) * var(--k) + var(--pad-top) + var(--pad-foot));
+    padding-block: calc(var(--full-h) * (1 - var(--fit)) / 2);
+  }
+
+  .fitted .row {
+    width: calc(var(--full-h) * var(--fit) / var(--k));
+  }
+}

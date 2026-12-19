@@ -62,6 +62,24 @@ export type BoardGround = 'cloth' | 'haze' | 'vellum' | 'wash';
 export type BoardTone = BoardGround | 'paper' | 'bare';
 
 export interface Board {
+  /**
+   * The board's side margins, in percent of its width, where a narrow screen
+   * wants more of the ground beside it than the ground's own margin (6).
+   */
+  side?: number;
+  /**
+   * The share of the board's height its screens take (0.6), where a tall
+   * screen on a wide board wants more of the ground around it. The board
+   * keeps the height it would have had.
+   */
+  fit?: number;
+  /**
+   * The artwork's own background colour, where it has one: the board takes
+   * it, so the artwork and the board are one sheet and not a card on a card.
+   */
+  fill?: string;
+  /** The gap between two screens, as a share of the row (0.045 unless given): wider where marks sit between them. */
+  gap?: number;
   screens: readonly BoardScreen[];
   /** Under the board, on paper. Left out where the title over the board already says what it is. */
   caption?: string;

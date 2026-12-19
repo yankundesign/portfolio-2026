@@ -91,7 +91,8 @@ export default function ClothBoard({ board, eager = false, className, landing }:
   const { screens, caption } = board;
   const n = screens.length;
   const total = screens.reduce((sum, s) => sum + (s.weight ?? 1), 0);
-  const shares = screens.map((s) => ((s.weight ?? 1) / total) * (1 - GAP * (n - 1)));
+  const gap = board.gap ?? GAP;
+  const shares = screens.map((s) => ((s.weight ?? 1) / total) * (1 - gap * (n - 1)));
   // The row's height over its width (set by its tallest screen), and the
   // widest the row may be before a screen would pass its capture's pixels.
   const k = Math.max(...screens.map((s, i) => (shares[i] * s.size[1]) / s.size[0]));
@@ -105,17 +106,20 @@ export default function ClothBoard({ board, eager = false, className, landing }:
   const vars = {
     '--k': k.toFixed(4),
     '--row-max': `${Math.floor(rowMax)}px`,
-    '--gap': `${GAP * 100}%`,
+    '--gap': `${gap * 100}%`,
     '--label-h': labelled ? '2.25rem' : '0rem',
     // the narrowest the window's height may make the row
     ...(phone ? { '--row-min': '15rem' } : null),
+    ...(board.side ? { '--pad-side': `${board.side}cqw` } : null),
+    ...(board.fill ? { '--fill': board.fill } : null),
+    ...(board.fit ? { '--fit': String(board.fit) } : null),
   } as CSSProperties;
 
   return (
     <RevealOnScroll as="figure" variant="set" threshold={0.12} shown={landing?.arriving} className={[styles.figure, className ?? ''].join(' ').trim()}>
       <div
         ref={frameRef}
-        className={[styles.board, tone !== 'cloth' ? styles[tone] : '', board.tall ? styles.tall : '']
+        className={[styles.board, tone !== 'cloth' ? styles[tone] : '', board.tall ? styles.tall : '', board.fill ? styles.filled : '', board.fit ? styles.fitted : '']
           .filter(Boolean)
           .join(' ')}
         style={vars}

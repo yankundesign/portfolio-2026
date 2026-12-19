@@ -1393,6 +1393,22 @@
   }
 }
 
+/* A wide board with a short list beside it: the board takes seven tenths of
+   the row, so the page is not left empty beside it. */
+@media (min-width: 900px) {
+  .besideWide {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  }
+
+  .besideWide > .a {
+    grid-column: 1;
+  }
+
+  .besideWide > .b {
+    grid-column: 2;
+  }
+}
+
 /* Text that follows a drawing starts a new beat. */
 .afterModel {
   margin-top: clamp(2.5rem, 5vw, 3.75rem);

@@ -38,8 +38,9 @@ const position = casePosition('ebb', contents);
  * Pictures: Ebb's composed slides have mats of their own, so they are shown
  * as themselves (`tone: 'bare'`) across the spread, and enlarge on click. Its
  * two phone recordings sit on the page's ground, wash, the watercolour those
- * slides are composed on. A phone's display is a page tall, so each
- * recording's board takes the left page and its text the right (`.beside`).
+ * slides are composed on. The loop's recording takes the whole spread with
+ * its text under it; the setup's, a page tall, takes the left page with its
+ * text on the right (`.beside`).
  *
  * The page has no line at poster scale: its last line, how I design with AI,
  * is set at the claims' size beside the App Store link. The older page stays
@@ -82,18 +83,13 @@ export default function EbbNotebook({ backTo }: EbbNotebookProps) {
           </dl>
         </ChapterMark>
         <ClothBoard board={works.frames} className={s.board} />
-        {/* The real loop on the left page, the gate behind it on the right. */}
-        <div className={`${s.row} ${s.beside}`}>
-          <div className={s.a}>
-            <ClothBoard board={works.loop} />
-          </div>
-          <div className={s.b}>
-            <h3 className={s.pairTitle}>{works.gateTitle}</h3>
-            {works.gate.map((p) => (
-              <p key={p} className={s.body}>{p}</p>
-            ))}
-          </div>
-        </div>
+        {/* The real loop across the spread, the gate behind it under the board. */}
+        <ClothBoard board={works.loop} className={s.boardNext} />
+        <Pair title={works.gateTitle} className={s.afterPoster}>
+          {works.gate.map((p) => (
+            <p key={p} className={s.body}>{p}</p>
+          ))}
+        </Pair>
       </section>
 
       {/* ---- 03 Visual system ------------------------------------ */}

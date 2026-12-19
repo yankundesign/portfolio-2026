@@ -314,6 +314,7 @@ export const run = {
       caption: 'The audit log · prototype · sample data',
     } satisfies Board,
     entry: {
+      side: 15,
       screens: [
         {
           kind: 'image',
@@ -426,11 +427,13 @@ export const builder = {
     title: 'The original names the engine’s function. Mine names the admin’s action.',
     text: 'It matters because these are the words he reads in the plan, before he approves.',
     compare: {
+      gap: 0.2,
       screens: [
         {
           kind: 'image',
           src: `${IMG}/block-stock.png`,
           size: [364, 452],
+          density: 2,
           cutout: true,
           label: 'Webex Flow Designer · stock',
           weight: 21,
@@ -440,6 +443,7 @@ export const builder = {
           kind: 'image',
           src: `${IMG}/block-mine.png`,
           size: [690, 680],
+          density: 2,
           cutout: true,
           label: 'Control Hub · mine',
           weight: 40,
@@ -464,6 +468,8 @@ export const builder = {
         },
       ],
       tone: 'paper',
+      /* the export's own ground */
+      fill: '#f2f0e9',
     } satisfies Board,
   },
   states: {
@@ -481,6 +487,8 @@ export const builder = {
       ],
       caption: 'One block, seven states',
       tone: 'paper',
+      /* the export's own ground */
+      fill: '#f2f0e9',
     } satisfies Board,
   },
   surfaces: {

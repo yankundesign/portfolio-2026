@@ -95,6 +95,7 @@ export const works = {
   /* The recording, a phone's display on Ebb's watercolour. Its poster is the
      recording's own frame at 10 s. */
   loop: {
+    fit: 0.6,
     screens: [
       {
         kind: 'video',

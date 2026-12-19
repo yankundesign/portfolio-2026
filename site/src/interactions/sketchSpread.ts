@@ -33,6 +33,7 @@ import { clamp, lerp } from './motion';
 import type { NotebookState } from './notebookEngine';
 import { hash } from './sketchPen';
 import { makeSheet, type FrameLoop, type Sheet } from './sketchSheet';
+import { eraseSpread } from './sketchEraser';
 
 /** The spread, in its own units. */
 const BW = 1435;
@@ -170,6 +171,7 @@ export class SketchSpread {
   private projects: Project[];
   private still: boolean;
   private state: NotebookState;
+  private stopErase: (() => void) | null = null;
   private s = new Frames();
   private rows: Row[] = [];
   private hand: Hand | null = null;
@@ -211,7 +213,10 @@ export class SketchSpread {
     // The cover is down (the engine marks the pages `data-flat`): the six drawings are made.
     const pages = root.closest('[data-shown]')?.parentElement;
     this.flat = new MutationObserver(() => {
-      if (pages?.hasAttribute('data-flat') && this.state === 'opening') this.drawAll();
+      if (pages?.hasAttribute('data-flat')) { if (this.state === 'opening') this.drawAll(); return; }
+      // The book is closing (the engine takes `data-flat` away): the drawings are rubbed out.
+      const paper = pages?.querySelector('img');
+      if (paper && !this.still && (this.state === 'open' || this.state === 'closing')) this.erase(paper);
     });
     if (pages) this.flat.observe(pages, { attributes: true, attributeFilter: ['data-flat'] });
   }
@@ -220,6 +225,7 @@ export class SketchSpread {
     window.clearTimeout(this.again);
     this.watch.disconnect();
     this.flat.disconnect();
+    this.unerase();
     this.s.off();
     this.label.destroy();
     this.rows.forEach((r) => r.sheet?.canvas.remove());
@@ -230,6 +236,7 @@ export class SketchSpread {
     if (state === this.state) return;
     const was = this.state;
     this.state = state;
+    if (state !== 'closing') this.unerase();
     if (state === 'opening') this.makeAll();
     if (state === 'open') { this.box = null; if (this.waiting) this.drawAll(); }
     if (state !== 'open') { this.say(-1); this.s.cancel(this.intent); this.set(-1); }
@@ -401,6 +408,26 @@ export class SketchSpread {
     const next = () => this.makeIdle(rest);
     if ('requestIdleCallback' in window) window.requestIdleCallback(() => { if (this.s.alive) next(); }, { timeout: 600 });
     else this.s.later(next, 80);
+  }
+
+  /**
+   * Closing: the eraser goes over all six (sketchEraser). The rows stay as they
+   * are under it (`data-erasing`) and are hidden on its last frame (`data-erased`).
+   */
+  private erase(paper: HTMLImageElement) {
+    this.unerase();
+    this.root.setAttribute('data-erasing', '');
+    this.stopErase = eraseSpread(this.root, paper, () => {
+      this.root.setAttribute('data-erased', '');
+      this.root.removeAttribute('data-erasing');
+    });
+  }
+
+  private unerase() {
+    this.stopErase?.();
+    this.stopErase = null;
+    this.root.removeAttribute('data-erasing');
+    this.root.removeAttribute('data-erased');
   }
 
   /** The right page's names wait with its drawings (`data-waiting`); the left page's are under the cover anyway. */

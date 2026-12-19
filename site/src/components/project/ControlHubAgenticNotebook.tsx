@@ -171,8 +171,8 @@ export default function ControlHubAgenticNotebook({ backTo }: ControlHubAgenticN
             <p className={s.body}>{record.text}</p>
           </Pair>
           <ClothBoard board={record.log} className={s.board} />
-          {/* The entry, a page tall: its board on the left page, what its marks are on the right. */}
-          <div className={`${s.row} ${s.beside} ${s.besideEnd}`}>
+          {/* The entry: its board takes seven tenths of the row, what its marks are beside it. */}
+          <div className={`${s.row} ${s.beside} ${s.besideWide} ${s.besideEnd}`}>
             <ClothBoard board={record.entry} className={s.a} />
             <div className={s.b}>
               <Ledger notes={record.notes} />

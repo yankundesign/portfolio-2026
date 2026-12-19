@@ -23,6 +23,7 @@ Personal portfolio for Yankun, a senior product designer. The site is built arou
    - Pointing at one opens its row. The row takes height from the other two, a sheet of paper comes under it, the sketch is rubbed over with crayon until the cover itself is there, and the notes come in under the picture: the title, a summary and a facts line (`notes` in `data/projects.ts`). No figures.
    - The cursor is the label over a row (“Read →”, “Visit ↗”, “Open →”). Titles carry no arrows.
    - The two pages are made together: when the cover comes down, the pen draws all six and their names come in. Until then both pages are bare paper.
+   - They are unmade together too: closing, an eraser goes over all six at once in three goes (360 ms), leaving bands and a grainy trace on the way, and the cover closes on bare paper.
    - The Playground's row holds the six cards on the cover's cloth; they are dealt when it opens, and the one under the cursor rises.
    - This replaced the contents list, navy band and contact sheet in December 2026. The prototype is in `03-prototype-explore/works-sketchbook/` (Sketches).
    - `/` and `/works` are one route, `HomeRoute`. The URL decides whether the book is open, and the book animates between the two.
@@ -170,7 +171,7 @@ When adding a new image:
     - `monographIndex.ts`: the homepage index (its strings, letters and ink), run from the pointer's frame loop.
     - `pluckedLine.ts`: a hairline that rings like a string when the cursor crosses it (the top rule and the index's rules).
     - `cursorLabel.ts`: labels that replace the cursor.
-    - `sketchPen.ts`, `sketchSheet.ts`, `sketchSpread.ts`: the works page's sketches (the pen and the paper's tooth; one drawing with its crayon and the rub to its cover; the six rows, their spring and the pointer), via `useSketchSpread`.
+    - `sketchPen.ts`, `sketchSheet.ts`, `sketchSpread.ts`, `sketchEraser.ts`: the works page's sketches (the pen and the paper's tooth; one drawing with its crayon and the rub to its cover; the six rows, their spring and the pointer; the eraser that unmakes them on close), via `useSketchSpread`.
     - `plateCarry.ts`: a row's picture carried into its case study's opening board, and the board carried home to it.
   - Hooks:
     - Pointer and selection: `useMonographPointer`, `useTrailingPeek`, `useSketchSpread`, `useFollowLabel`, `usePlateLanding`.

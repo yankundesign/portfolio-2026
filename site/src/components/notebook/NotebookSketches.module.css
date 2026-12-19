@@ -84,24 +84,38 @@
  * `data-flat`); from that moment the pen draws all six and the names come in,
  * on both pages at once. Until then the right page is bare paper: the spread
  * marks itself `data-waiting` while the book is shut and while it opens.
- * Closing, the right page keeps its drawings and the cover comes down on them. */
-/* Leaving, the left page's ink lifts off slowly, starting gently: the engine
- * holds the cover down for LEFT_PAGE_LEAVES (300 ms) while it does. Keep the
- * two in step, or the cover's lining cuts the fade short. */
-.row[data-page='0'] {
+ * Closing, both pages are unmade together too. */
+/* Leaving, an eraser goes over all six at once (sketchEraser.ts, 360 ms): the
+ * rows stay as they are under its canvas (`data-erasing`) and are gone on its
+ * last frame (`data-erased`). The engine holds the cover down for
+ * LEFT_PAGE_LEAVES (400 ms) while it works, and then closes on bare paper.
+ * Keep the two in step, or the cover's lining cuts the left page short.
+ * With reduced motion there is no eraser: the ink fades, as below. */
+.row {
   opacity: 0;
   transition: opacity 280ms var(--ease-page);
 }
 
-.row[data-page='1'] { transition: opacity 420ms var(--ease-out); }
+.sk[data-erasing] .row { opacity: 1; transition: none; }
+.sk[data-erased] .row { opacity: 0; transition: none; }
+
+/* The eraser's paper: clean page wherever the eraser has been. */
+.sk > canvas[data-eraser] {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 
 .sk[data-waiting] .row[data-page='1'] {
   opacity: 0;
   transition: none;
 }
 
-[data-flat] .row[data-page='0'],
-[data-shown='true'] .row[data-page='0'] {
+[data-flat] .row,
+[data-shown='true'] .row {
   opacity: 1;
   transition: opacity 420ms var(--ease-out);
 }
