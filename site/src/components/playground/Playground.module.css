@@ -647,6 +647,20 @@
   .root :global .tile .slot:hover { transform: none !important; }
 }
 
+/* ─── The radio's own page (/radio) ───
+ * The page is the Vellum the receiver stands on, and the receiver is all there
+ * is on it. It is the wall's, with more room: --more is how much taller the
+ * window lets it stand, and the speaker and the screen share it. */
+.root[data-alone] :global .pg { display: grid; grid-template-rows: auto 1fr; background: #d7d7d8; background: color-mix(in srgb, var(--ink) 13%, var(--paper)); }
+.root[data-alone] :global .head { background: inherit; }
+.root[data-alone] :global .radio-stage { position: relative; inset: auto; align-content: center; padding: 28px var(--m) 44px; border: 0; background: none; overflow: visible; }
+@media (min-width: 901px) {
+  .root[data-alone] :global .radio-stage { --more: clamp(0px, 46vh - 264px, 140px); row-gap: 34px; }
+  .root[data-alone] :global .radio, .root[data-alone] :global .swatches { width: min(100%, 1160px); }
+  .root[data-alone] :global .r-speaker { min-height: calc(264px + var(--more)); }
+  .root[data-alone] :global #scope { height: calc(104px + var(--more)); }
+}
+
 /* ─── Narrow screens: the wall is one column ─── */
 @media (max-width: 900px) {
   .root :global .head-in { grid-template-columns: 1fr auto; } .root :global .head-in > :last-child { display: none; }

@@ -104,7 +104,7 @@ React Router v7 with client-side routing:
 | `/works/:slug` | `ProjectRoute` (case study). Its back link returns to `/works`, which shows the open spread without replaying the opening. |
 | `/cv` | `CvRoute` |
 | `/about` | `AboutRoute` |
-| `/radio` | `RadioRoute` |
+| `/radio` | `RadioRoute`: the playground's receiver (`RadioReceiver`) with a page to itself, on Vellum. Change the radio once and both change. `mountRadio` takes the element it stands on and the `Stage` that says when it may run; keep it scoped, because going back to the playground both radios are in the document for a moment. |
 | `/playground` | `PlaygroundRoute`. Opened from the homepage's fourth line or the works page's sixth sketch on a pointer's screen, it is rendered in `App.tsx` beside `HomeRoute` (`over`), which stays mounted and inert under it (`covered`); `location.state` is `{ from, over }` (`PlaygroundState`), and `over` must match this load of the app (`playgroundWindow.session`). Otherwise it is an ordinary route. `/works/build-with-ai` redirects here. |
 | `/journal/:slug` | `JournalRoute` |
 | `/colophon` | `ColophonRoute` |

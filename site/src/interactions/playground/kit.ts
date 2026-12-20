@@ -31,10 +31,12 @@ export const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNod
  * is up (the window has finished opening); the radio goes quiet while one thing
  * is opened over the wall.
  */
-class Stage {
-  live = false;
+export class Stage {
+  live: boolean;
   opened = false;
   private fns = new Set<() => void>();
+
+  constructor(live = false) { this.live = live; }
 
   /** Hear of every change: the page up or gone, a thing opened or closed. */
   watch(fn: () => void): () => void {

@@ -1,4 +1,4 @@
-import { $, $$, arrow, clamp, lerp, reduced, Scope, stage } from './kit';
+import { $, $$, arrow, clamp, lerp, reduced, Scope, stage, type Stage } from './kit';
 
 type Mat = 'paper' | 'cloth' | 'steel' | 'blueprint' | 'lacquer';
 interface Locks { all: number[]; i: number; best: number }
@@ -14,7 +14,7 @@ interface Rig {
  *
  * One number, the frequency, 88 to 108. Three stations sit on the band, and
  * each is a different kind of sound: Keys is music (sixteen notes, one every
- * half second, on a loop), Indigo a voice (the real radio's intro), Tide the
+ * half second, on a loop), Indigo a voice (the station's intro), Tide the
  * sea. How much of one you receive is a Gaussian of your distance from it,
  * 0.45 MHz wide, and the rest is static.
  * The screen is an oscilloscope, as on a music player: it draws the sound
@@ -29,15 +29,21 @@ interface Rig {
  * Both show what is on air at the volume set; the Sound switch is only whether
  * the browser plays it. Keys is heard from the same formula the screen draws.
  * The voice's loudness was measured from the recording, 25 times a second,
- * and its wave is modelled: a pulse train through three formants. */
-export function mountRadio(): () => void {
+ * and its wave is modelled: a pulse train through three formants.
+ *
+ * `plinth` is what the receiver stands on, with the receiver and its swatches
+ * in it. Everything is found inside it: going back from /radio, the two pages'
+ * radios are both in the document for a moment. `page` says when it may run:
+ * the playground by default, or the radio's own page. */
+export function mountRadio(plinth: HTMLElement, page: Stage = stage): () => void {
   const life = new Scope();
-  const radio = $('#radio'), plinth = $('#radioStage'), speaker = $('#rSpeaker');
-  const gr = $<HTMLCanvasElement>('#grille'), gx = gr.getContext('2d')!, sc = $<HTMLCanvasElement>('#scope'), sx = sc.getContext('2d')!;
-  const knob = $('#rKnob'), volEl = $('#rVol'), sndBtn = $('#rSound');
+  const part = <T extends Element = HTMLElement>(sel: string) => $<T>(sel, plinth);
+  const radio = part('#radio'), speaker = part('#rSpeaker');
+  const gr = part<HTMLCanvasElement>('#grille'), gx = gr.getContext('2d')!, sc = part<HTMLCanvasElement>('#scope'), sx = sc.getContext('2d')!;
+  const knob = part('#rKnob'), volEl = part('#rVol'), sndBtn = part('#rSound');
   const STATIONS = [
     { f: 91.5, name: 'Keys', say: 'Music · sixteen notes, on a loop' },
-    { f: 98.6, name: 'Indigo', say: "A voice · the real radio's intro" },
+    { f: 98.6, name: 'Indigo', say: "A voice · the station's intro" },
     { f: 104.3, name: 'Tide', say: 'The sea · a wave every six seconds' },
   ];
   const MATS: Mat[] = ['paper', 'cloth', 'steel', 'blueprint', 'lacquer'];
@@ -54,7 +60,7 @@ export function mountRadio(): () => void {
     const a = ((-135 + i * 13.5 - 90) * Math.PI) / 180, r0 = i % 4 === 0 ? 72 : 77, r1 = 83;
     ticks += `M${(88 + r0 * Math.cos(a)).toFixed(2)} ${(88 + r0 * Math.sin(a)).toFixed(2)}L${(88 + r1 * Math.cos(a)).toFixed(2)} ${(88 + r1 * Math.sin(a)).toFixed(2)}`;
   }
-  $('#rTicks').setAttribute('d', ticks);
+  part('#rTicks').setAttribute('d', ticks);
 
   const locks = () => {
     const all = STATIONS.map((s) => Math.exp(-(((f - s.f) / 0.45) ** 2)));
@@ -181,7 +187,7 @@ export function mountRadio(): () => void {
   }
   function loop() {
     raf = 0;
-    if (!seen || !stage.live || reduced()) return;
+    if (!seen || !page.live || reduced()) return;
     draw(false);
     raf = life.frame(loop);
   }
@@ -252,10 +258,10 @@ export function mountRadio(): () => void {
     const L = locks(), u = (f - 88) / 20, on = L.best > 0.5, name = on ? STATIONS[L.i].name : 'Static', say = on ? STATIONS[L.i].say : 'Between stations';
     radio.style.setProperty('--tune', u.toFixed(4));
     radio.style.setProperty('--turn', `${((u - 0.5) * 270).toFixed(2)}deg`);
-    $('#rFreq').textContent = f.toFixed(1);
-    if ($('#rName').textContent !== name) { $('#rName').textContent = name; $('#rSay').textContent = say; }
-    $('#rLamp').toggleAttribute('data-on', on);
-    $$('#rMeter i').forEach((b, i) => b.toggleAttribute('data-on', L.best * 5 > i + 0.5));
+    part('#rFreq').textContent = f.toFixed(1);
+    if (part('#rName').textContent !== name) { part('#rName').textContent = name; part('#rSay').textContent = say; }
+    part('#rLamp').toggleAttribute('data-on', on);
+    $$('#rMeter i', radio).forEach((b, i) => b.toggleAttribute('data-on', L.best * 5 > i + 0.5));
     $$('.r-key', radio).forEach((k) => k.toggleAttribute('data-on', Math.abs(Number(k.dataset.f) - f) < 0.05));
     knob.setAttribute('aria-valuenow', f.toFixed(1));
     knob.setAttribute('aria-valuetext', `${f.toFixed(1)} MHz, ${name}`);
@@ -324,8 +330,8 @@ export function mountRadio(): () => void {
   function setMat(m: Mat) {
     mat = m; radio.dataset.mat = m;
     $$('.sw', plinth).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mat === m)));
-    $('#matName').textContent = m[0].toUpperCase() + m.slice(1);
-    $('#matNo').textContent = `0${MATS.indexOf(m) + 1}/0${MATS.length}`;
+    part('#matName').textContent = m[0].toUpperCase() + m.slice(1);
+    part('#matNo').textContent = `0${MATS.indexOf(m) + 1}/0${MATS.length}`;
     read(); detent();
     if (reduced()) draw(true);
     else radio.animate([{ transform: 'scale(0.985)', opacity: 0.55 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
@@ -343,7 +349,7 @@ export function mountRadio(): () => void {
   life.seen(plinth, 0.15, (on) => { seen = on; if (seen) kick(); else quiet(); });
   const size = () => { fit(); read(); show(); draw(true); kick(); };
   life.on(window, 'resize', size);
-  life.add(stage.watch(() => { if (!stage.live || stage.opened) quiet(); if (stage.live) size(); }));
+  life.add(page.watch(() => { if (!page.live || page.opened) quiet(); if (page.live) size(); }));
   size();
   return life.end;
 }
