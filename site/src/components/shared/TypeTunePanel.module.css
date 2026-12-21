@@ -1,0 +1,506 @@
+/*
+ * The type panel (?tune=type). A tool, not a page: Geist at 13px, numbers in
+ * mono at 12px, ink on paper, the wash panel's hairline and shadow. It lives
+ * outside the article, so nothing it changes changes it.
+ */
+
+.panel,
+.pill {
+  position: fixed;
+  right: 16px;
+  z-index: 9999;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 6px 24px rgba(22, 38, 94, 0.18);
+  font-family: var(--font-reading);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.panel {
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  max-height: calc(100vh - 24px);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pill {
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.pillCount {
+  opacity: 0.75;
+}
+
+.panel button,
+.panel a {
+  color: inherit;
+  font: inherit;
+}
+
+.panel button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.panel :focus-visible,
+.pill:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.panel h2,
+.panel h3,
+.panel p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+}
+
+/* ---- top ---- */
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 8px 12px;
+  border-bottom: 1px solid var(--ink-muted);
+  background: var(--paper-soft);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.header:active {
+  cursor: grabbing;
+}
+
+.header h2 {
+  font-weight: 600;
+}
+
+.window {
+  flex: 1;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.panel .header button,
+.panel .footer button,
+.panel .actions button,
+.panel .byHand button {
+  padding: 5px 9px;
+  border: 1px solid var(--ink-muted);
+  border-radius: 4px;
+}
+
+.panel .header button:not(:disabled):hover,
+.panel .footer button:not(:disabled):hover,
+.panel .actions button:not(:disabled):hover,
+.panel .byHand button:hover {
+  border-color: var(--ink);
+}
+
+.panel .header button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pages {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--ink-muted);
+}
+
+.panel .pages a {
+  padding: 8px 0 7px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.panel .pages a:hover {
+  color: var(--ink);
+}
+
+.panel .pages a[aria-current] {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 550;
+}
+
+/* ---- the list ---- */
+
+.scroll {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.panel .pick {
+  flex: none;
+  margin: 10px 12px 2px;
+  padding: 7px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+
+.panel .pick:hover {
+  background: var(--ink-faint);
+}
+
+.panel .pick[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* While picking, the page's own cursors give way to a cross. */
+:global(html[data-type-picking] article),
+:global(html[data-type-picking] article *) {
+  cursor: crosshair !important;
+}
+
+.list {
+  flex: 1 1 auto;
+  min-height: 150px;
+  padding: 0 6px 8px;
+  overflow-y: auto;
+}
+
+.panel .list h3 {
+  padding: 9px 6px 3px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.panel .role {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 3px;
+  text-align: left;
+}
+
+.panel .role:not(:disabled):hover {
+  background: var(--ink-faint);
+}
+
+.panel .role[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Changed: a dot after the name. */
+.role[data-changed] > span:first-child::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 2px;
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.empty {
+  padding: 14px 12px;
+  border-top: 1px solid var(--ink-muted);
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.pages + .empty {
+  border-top: 0;
+}
+
+/* ---- the controls ---- */
+
+.controls {
+  display: grid;
+  flex: none;
+  gap: 9px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--ink-muted);
+}
+
+.controlsHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.panel .controlsHead h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.panel .controlsHead button {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.panel .controlsHead button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.panel .changed {
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.panel .changed:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 74px;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.choice {
+  display: flex;
+  grid-column: 2 / -1;
+  border: 1px solid var(--ink-muted);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.panel .choice button {
+  flex: 1 1 auto;
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+
+.panel .choice button + button {
+  border-left: 1px solid var(--ink-muted);
+}
+
+.panel .choice button:not(:disabled, [aria-pressed='true']):hover {
+  background: var(--ink-faint);
+}
+
+.panel .choice button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.panel .choice :focus-visible {
+  outline-offset: -3px;
+}
+
+.panel .choice button[aria-pressed='true']:focus-visible {
+  outline-color: var(--paper);
+}
+
+.panel .note {
+  grid-column: 2 / -1;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.number {
+  display: flex;
+  align-items: baseline;
+  padding: 3px 5px;
+  border: 1px solid var(--ink-muted);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.number:focus-within {
+  border-color: var(--ink);
+}
+
+.panel .number input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  appearance: textfield;
+}
+
+.number input::-webkit-inner-spin-button,
+.number input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.unit {
+  color: var(--ink-soft);
+}
+
+.range {
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  /* Changed: a tick where the site has it. The thumb is 13px, so its centre
+     runs from 6.5px in to 6.5px short of the end. */
+  background: none;
+  cursor: pointer;
+}
+
+.range[data-changed] {
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat calc(6px + (100% - 12px) * var(--was)) 50% / 1px 13px;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--ink);
+}
+
+.range::-moz-range-track {
+  height: 1px;
+  background: var(--ink);
+}
+
+.range::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  margin-top: -6px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.actions,
+.footer {
+  display: flex;
+  gap: 6px;
+}
+
+.actions button:first-child,
+.footer button:first-child {
+  flex: 1;
+}
+
+/* ---- bottom ---- */
+
+.footer {
+  flex: none;
+  padding: 10px 12px;
+  border-top: 1px solid var(--ink-muted);
+  background: var(--paper-soft);
+}
+
+.panel .footer .copy:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.panel .footer .copy:not(:disabled):hover {
+  background: var(--ink-soft);
+}
+
+.byHand {
+  display: grid;
+  flex: none;
+  justify-items: start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--ink-muted);
+}
+
+.byHand textarea {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--ink-muted);
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* On a phone it is a sheet along the bottom, and the page shows over it. */
+@media (max-width: 899px) {
+  .panel {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-height: 56vh;
+  }
+
+  .header {
+    cursor: default;
+  }
+
+  .list {
+    flex: none;
+    max-height: 150px;
+  }
+}

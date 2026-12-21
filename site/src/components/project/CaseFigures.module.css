@@ -18,6 +18,27 @@
   font-variation-settings: 'opsz' 36;
 }
 
+/* On a page whose lines are Geist (NotebookCase.module.css), so are these: the
+   reading size, at the lines' weight. */
+:global([data-face='geist']) .word,
+:global([data-face='geist']) .modelFlow li {
+  font-family: var(--font-reading);
+  font-size: var(--text-reading);
+  font-weight: var(--weight-line);
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+  font-variation-settings: normal;
+}
+
+:global([data-face='geist']) .result dt {
+  font-family: var(--font-reading);
+  font-size: var(--text-line);
+  font-weight: var(--weight-line);
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  font-variation-settings: normal;
+}
+
 .word a {
   color: inherit;
   text-decoration: none;

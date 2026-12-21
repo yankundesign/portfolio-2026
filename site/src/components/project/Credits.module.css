@@ -24,7 +24,7 @@
 .dd {
   font-family: var(--font-reading);
   font-size: var(--text-aside);
-  font-weight: var(--weight-aside);
+  font-weight: var(--weight-reading);
   line-height: var(--leading-aside);
   color: var(--ink);
   margin: 0;

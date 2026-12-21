@@ -70,6 +70,12 @@ In `src/interactions/`:
   - Reduced motion, phones and case studies without an opening board never start a carry.
 - **`useTrailingPeek`**: the About photo that trails the cursor (its loop runs only while shown).
 - **Case study (notebook layout: Control Hub Workflows, the AI Assistant, Ebb and SAP Fieldglass, `NotebookCase.tsx`):**
+  - `data-face="geist"` on the article sets its lines in Geist and keeps Fraunces for what is set large. All four have it; About shares the pieces and doesn't. The rules are in `NotebookCase.module.css`, `CaseFigures.module.css`, `SequenceBoard.module.css` and `RoadmapDrawing.module.css`; a new line style needs its Geist setting there too.
+  - **The type panel** (`?tune=type` on a case study, dev server only): sets font, style, size, weight, line height and letter spacing for each kind of text, live.
+    - `components/project/typeRoles.ts` lists the kinds of text and their selectors, from the CSS Modules' class maps. A new text style needs a role there, or the panel can't reach it.
+    - `interactions/typeTune.ts` (`TypeTune`) measures the page, keeps the changes (in localStorage) and writes them as one `<style>`. `TypeTunePanel` is its face, `TypeTuneMount` its gate.
+    - It never edits the CSS: “Copy changes” gives them in words, and they are then made in the stylesheets by hand. Desktop and phone sizes are separate.
+    - Keep it out of the build: a second importer of the class maps makes Vite split the main stylesheet.
   - `useRunningHead`: the chapter named in the running head. The current chapter is the last one whose top has passed 40% down the window; it's worked out from where every chapter is, so long jumps land right.
   - `useBoardVideo`: a recording on a board plays, silent, while 40% of its board is on screen. It needs a poster: that is what reduced motion and a failed load show. A pause the reader chose holds. Reduced motion never starts it.
   - `useBoardSequence` (`SequenceBoard`, Workflows): a board whose picture changes over a strip of its steps. It plays while 40% of the stage is on screen, each picture up for `dwell` ms; pointing at, focusing or clicking a step holds it, and leaving the strip lets it go on. A click on the stage enlarges the picture that is up. Reduced motion never plays it.

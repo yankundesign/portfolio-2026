@@ -52,7 +52,8 @@ Paper grain: subtle SVG noise at ~6% opacity, fixed to viewport, multiply blend 
 |---|---|---|---|
 | Display | Fraunces | 300, 400, 500 | `opsz` variable axis. Use 144 for headlines, 36–72 for subheads. Slight negative tracking at display sizes. |
 | Body | Fraunces | 300, 400 italic | 18px / 1.55 line-height for essay body. Italic for emphasis and taglines. |
-| Case-study reading text | Geist | 330 (asides 350) | Added 2026-12-06. Running prose in the case studies only: 16px / 28.5px, lines held to 33rem (about 70 characters). Margin notes and credits 15px / 24px. Fraunces keeps every title, claim and quote; the homepage, About and CV keep Fraunces for body. The works page's raised plate sets its summary (14px, the aside's weight and leading) and figure labels in it, scaled with the book. |
+| Case-study reading text | Geist | 330 (asides 350) | Added 2026-12-06. Running prose in the case studies only: 16px / 28.5px, lines held to 33rem (about 70 characters). Margin notes 15px / 24px; credits the same at 330. Fraunces keeps what is set large (next row); the homepage, About and CV keep Fraunces for body. The works page's raised plate sets its summary (14px, the aside's weight and leading) and figure labels in it, scaled with the book. |
+| Lines in Geist | Geist | 400 (quotes 400 italic) | Added 2026-12-21, on all four case studies and the playground. Fraunces is kept for what is set large. Claims, section titles, quotes and an opened tile's title are 24px; steps, drawing labels and tile names 16px; size tells a line from its reading text, and italic says someone else is speaking. |
 | Metadata | JetBrains Mono | 300, 400 | 10–12px. Tracked 0.1–0.15em. Uppercase for labels, mixed-case for data. |
 | Marginalia (v1) | Caveat | 400, 500 | Handwriting stand-in. Swap for real handwriting before ship. |
 

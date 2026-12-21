@@ -9,7 +9,7 @@
  *
  *   1 ─────────── 6 │ 7 ─────────── 12
  *   what to keep    │ why
- *   (Fraunces)      │ (Geist, ≤ 33rem)
+ *   (Geist, 24px)   │ (Geist, 16px, ≤ 33rem)
  *
  * .a the left page: the claim, a title, a quote. .b the right page: reading
  * text, contents, notes. .f the whole spread: boards (ClothBoard) and wide
@@ -706,7 +706,7 @@
   grid-column: 2 / 4;
   font-family: var(--font-reading);
   font-size: var(--text-aside);
-  font-weight: var(--weight-aside);
+  font-weight: var(--weight-reading);
   line-height: var(--leading-aside);
   color: var(--ink-soft);
 }
@@ -1272,22 +1272,27 @@
   margin: 1.25rem 0 0;
 }
 
-/* ==== The even setting (Control Hub Workflows) ======================
+/* ==== The even setting (all four case studies) ======================
    One pattern for every piece that is only words: a mono label if it needs
-   one, the line to keep on the left page at one size (28px), why on the
-   right at one size (16px), first lines on one baseline. No rule over a
-   block: the space does that. Someone else's words are the italic; nothing
-   else is. The chapter rules, the title and the one poster line stay as
-   they are everywhere.
+   one, the line to keep on the left page at one size, why on the right at
+   one size (16px), first lines on one baseline. No rule over a block: the
+   space does that. Someone else's words are the italic; nothing else is. The
+   chapter rules, the title and the one poster line stay as they are
+   everywhere.
 
    Asked for on 2026-12-19, after the larger claims and the ruled blocks read
-   as too big and too many lines. The other three case studies keep the
-   scale above until that is decided for them. */
+   as too big and too many lines. */
 
 .even {
   --type-m: clamp(1.5rem, 1rem + 1vw, 1.75rem);
   --type-c: var(--type-m);
   --type-s: 1.125rem;
+}
+
+/* A chapter's word is 64px at full size, a little under the next project
+   and a big number (--type-l, 68px). */
+.even .markWord {
+  font-size: clamp(2.5rem, 4.33vw, 4rem);
 }
 
 .even .lead {
@@ -1370,6 +1375,37 @@
 .even .lesson + .lesson {
   margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
   border-top: 0;
+}
+
+/* ==== Geist for the lines (all four case studies) ====================
+   `data-face="geist"` on the article. Fraunces is kept for what is set large:
+   the title and its line, the chapter words, the poster line, a big number,
+   the next project. Every other line is Geist, quotes too, at one size (24px)
+   and one weight (400); a quote is its italic. What is read is 16px at 330.
+   The words in the drawings and under the steps are the reading size at 400
+   (CaseFigures.module.css, SequenceBoard.module.css, RoadmapDrawing.module.css).
+
+   Asked for on 2026-12-21; the sizes and weights are Yankun's, set in the type
+   panel (?tune=type). The About page shares these pieces and keeps Fraunces. */
+
+:global([data-face='geist']) .claim,
+:global([data-face='geist']) .pairTitle,
+:global([data-face='geist']) .lessonLine,
+:global([data-face='geist']) .stripWord,
+:global([data-face='geist']) .findingPhrase p {
+  font-family: var(--font-reading);
+  font-style: normal;
+  font-size: var(--text-line);
+  font-weight: var(--weight-line);
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  font-variation-settings: normal;
+}
+
+:global([data-face='geist']) .findingPhrase p {
+  font-style: italic;
+  line-height: 1.26;
+  letter-spacing: -0.02em;
 }
 
 /* One of a chapter's numbered parts (the brief's four): more room over it

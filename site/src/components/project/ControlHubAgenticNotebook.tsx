@@ -37,7 +37,8 @@ const beatNumber = (n: number) => `${String(n).padStart(2, '0')} / ${String(brie
  * layout, v5. Shared pieces and styles: NotebookCase.tsx and
  * NotebookCase.module.css; this page takes their even setting (`.even`): one
  * size for every line on the left page, one for the right, no rules over
- * blocks.
+ * blocks. Its lines are Geist (`data-face`): Fraunces is kept for what is set
+ * large.
  *
  * The story follows the December 2026 deck, and shows the work more than it
  * tells it:
@@ -62,7 +63,7 @@ export default function ControlHubAgenticNotebook({ backTo }: ControlHubAgenticN
 
   return (
     <ScreenInspector ground="haze">
-    <article className={`${s.article} ${s.even}`} data-layout="notebook">
+    <article className={`${s.article} ${s.even}`} data-layout="notebook" data-face="geist">
       <RunningHead
         slug="control-hub-agentic"
         backTo={backTo}

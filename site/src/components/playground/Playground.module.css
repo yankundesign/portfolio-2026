@@ -113,7 +113,8 @@
 }
 .root :global .plate:hover .toggle, .root :global .toggle:focus-visible, .root :global .plate[data-paused] .toggle { opacity: 1; }
 .root :global .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 12px; }
-.root :global .cap b { font-weight: 350; font-size: 1.1875rem; line-height: 1.2; letter-spacing: -0.005em; font-variation-settings: 'opsz' 24; }
+/* Fraunces is the page's title and the line beside it; every name under a picture is Geist. */
+.root :global .cap b { font-family: var(--font-reading); font-weight: var(--weight-line); font-size: 1rem; line-height: 1.2; letter-spacing: -0.01em; }
 .root :global .cap .mono { color: var(--ink-soft); white-space: nowrap; }
 .root :global .cap a.mono { border-bottom: 1px solid var(--ink-muted); }
 .root :global .cap a.mono:hover { color: var(--ink); border-bottom-color: var(--ink); }
@@ -577,7 +578,7 @@
 .root :global .detail[data-for='wlw'] .d-more[data-for='wlw'],
 .root :global .detail[data-for='zao'] .d-more[data-for='zao'],
 .root :global .detail[data-for='team'] .d-team { display: grid; }
-.root :global .d-ledger h2 { font-weight: 350; font-size: 1.8125rem; line-height: 1.12; letter-spacing: -0.012em; font-variation-settings: 'opsz' 48, 'SOFT' 30; }
+.root :global .d-ledger h2 { font-family: var(--font-reading); font-weight: var(--weight-line); font-size: var(--text-line); line-height: 1.22; letter-spacing: -0.022em; }
 .root :global .read { margin-top: 14px; font-family: var(--font-reading); font-weight: 330; font-size: 1rem; line-height: 1.78125; }
 .root :global .facts { margin: 26px 0 0; border-top: 1px solid var(--ink-muted); }
 .root :global .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0 10px; border-bottom: 1px solid var(--ink-muted); }
@@ -604,8 +605,8 @@
 .root :global .strip { grid-template-columns: repeat(5, 1fr); column-gap: var(--gutter); width: var(--w); }
 .root :global .step { position: relative; display: block; width: 100%; padding: 13px 0 4px; text-align: left; border-top: 1px solid var(--ink-muted); }
 .root :global .step i { position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
-.root :global .step b { display: block; font-weight: 350; font-size: 1.1875rem; font-variation-settings: 'opsz' 24; transition: font-weight 200ms var(--ease-out); }
-.root :global .step:hover b, .root :global .step:focus-visible b, .root :global .step[aria-current='true'] b { font-weight: 520; }
+.root :global .step b { display: block; font-family: var(--font-reading); font-weight: var(--weight-line); font-size: 1rem; letter-spacing: -0.01em; transition: font-weight 200ms var(--ease-out); }
+.root :global .step:hover b, .root :global .step:focus-visible b, .root :global .step[aria-current='true'] b { font-weight: 540; }
 .root :global .d-more { width: var(--w); grid-template-columns: 1fr 1fr; gap: 32px var(--gutter); margin-top: 40px; }
 .root :global .d-more figure.wide { grid-column: 1 / -1; }
 .root :global .d-more img, .root :global .d-more video { display: block; width: 100%; border: 1px solid var(--ink-muted); background: var(--paper); }

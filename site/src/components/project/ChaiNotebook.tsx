@@ -39,12 +39,13 @@ const workflows = casePosition(roadmapNext.slug, contents);
  * chapters that open like the works page's Contents, every screen on a
  * board, and one type scale.
  *
- * The fold: what to keep (the claim, a title, a quote, in Fraunces) is on
- * the left page; why (the reading text, in Geist) is on the right. Boards
- * and the roadmap take the whole spread.
+ * The fold: what to keep (the claim, a title, a quote) is on the left page;
+ * why (the reading text) is on the right. Boards and the roadmap take the
+ * whole spread.
  *
  * It takes the even setting (`.even`), as Workflows does: one size for every
- * line on the left page, one for the right, no rules over blocks.
+ * line on the left page, one for the right, no rules over blocks. Its lines
+ * are Geist (`data-face`): Fraunces is kept for what is set large.
  *
  * The chapters follow CHAI's own roadmap (find, understand, fix), drawn in
  * ink in the first chapter; each job in the drawing links to its chapter.
@@ -54,7 +55,7 @@ const workflows = casePosition(roadmapNext.slug, contents);
 export default function ChaiNotebook({ backTo }: ChaiNotebookProps) {
   return (
     <ScreenInspector ground="vellum">
-    <article className={`${s.article} ${s.even}`} data-layout="notebook">
+    <article className={`${s.article} ${s.even}`} data-layout="notebook" data-face="geist">
       <RunningHead
         slug="chai"
         backTo={backTo}

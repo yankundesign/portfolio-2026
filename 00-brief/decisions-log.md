@@ -4,6 +4,30 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-21 · Less serif: Fraunces is kept for what is set large
+
+**Decision:** On Control Hub Workflows and the playground first, Fraunces is only what is set large. In the case study: the title and its line, the chapter words, "Should we pause?" and the next project. On the playground: the title and the line beside it. Claims, section titles, quotes, results, lessons, step names, drawing labels, tile names and the opened views' titles are Geist.
+
+**The setting:** a line is 26px at 460, where Fraunces was 28px, because Geist runs larger at one size. Small words are 16px at 460, where they were 18px. Quotes are 26px in ExtraLight Italic (200).
+
+**Why:** Yankun: "reduce the usage of serif", in the case studies above all. The homepage is fine as it is.
+
+**Compared in a preview:** *Serif headlines* against *Serif title only*, where the chapter words and the poster line went to Geist too. Yankun chose the first, "and make the quotes san serif too".
+
+**Later the same day:** the quotes were first set roman at 330. Yankun: "make the quote ExtraLight 200 Italic". So italic still marks someone else's words, in Geist now.
+
+**What it changes:** this goes further than 2026-12-06, when Geist came in for reading text and Fraunces kept every title, claim and quote.
+
+**All four, and lighter (the same day):** Yankun tuned the type in the panel (`?tune=type`) and asked for the Geist setting on the other three. Every case study now has it. Lines and quotes are 24px at 400 (they were 26px, at 460 and 200), step names and drawing labels 16px at 400, chapter words 64px (68px), credits 330 (350). Phone sizes are unchanged.
+
+**Pieces only the others use:** CHAI's release numbers and roadmap jobs are lines (24px at 400); the items under each job are reading text (16px at 330). “Agentic AI” in the roadmap was italic and is now upright, because italic is a quote's here; its dashed rule already says it came after.
+
+**The playground too:** tile names and an opened tile's title follow at 400, the title at 24px (26px). The scene that is playing is 540 (600), the same step up as before.
+
+**Not changed:** About, which shares the pieces and keeps Fraunces lines and 68px chapter words.
+
+---
+
 ## 2026-12-17 · About: the floor plan is a house, after Atelier Bow-Wow
 
 **Decision:** The flat plan in chapter 01 is redrawn as a plan perspective, as in Atelier Bow-Wow's *Graphic Anatomy*: walls cut at 2.1 m with their insulation showing, and a view straight down into rooms in use. The rooms, doors and links are the same. One column is one metre, which makes a believable house: 12 × 5 m, with 80 cm doors.

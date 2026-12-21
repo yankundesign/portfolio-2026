@@ -136,6 +136,16 @@
   transition: opacity 240ms var(--ease-out);
 }
 
+/* On a page whose lines are Geist, as the drawings' words (CaseFigures.module.css). */
+:global([data-face='geist']) .word {
+  font-family: var(--font-reading);
+  font-size: var(--text-reading);
+  font-weight: var(--weight-line);
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+  font-variation-settings: normal;
+}
+
 .step:not([data-on]) .word {
   opacity: 0.55;
 }

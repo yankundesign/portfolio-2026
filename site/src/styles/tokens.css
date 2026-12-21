@@ -60,6 +60,11 @@
   --text-aside: 0.9375rem;         /* 15px */
   --leading-aside: 1.6;            /* 24px */
   --weight-aside: 350;
+  /* A line set in Geist: a claim, a section's title, a tile's name. Where a page
+   * keeps Fraunces for what is set large (data-face='geist' on a case study,
+   * and the playground). 24px on a desktop, 22px on a phone. */
+  --text-line: clamp(1.375rem, 1.125rem + 0.5vw, 1.5rem);
+  --weight-line: 400;
   /* --font-hand (Caveat) removed in v0.4 — handwriting is not part of the
    * Swiss editorial plate register. */
 

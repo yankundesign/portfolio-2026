@@ -28,7 +28,12 @@ Only two colors (ink + paper). No grays, no accent colors. If a third color feel
 | Body (essay) | Fraunces | 300, 400i | 18px / 1.55 |
 | Case-study reading text | Geist (`--font-reading`) | 330 | 16px / 28.5px, max 33rem (`--measure-reading`) |
 | Case-study lead | Geist | 330 | 18px / 30px |
-| Case-study asides (margin notes, credits) | Geist | 350 | 15px / 24px |
+| Case-study credits, the next project's line | Geist | 330 | 15px / 24px |
+| Asides (margin notes, About's captions) | Geist | 350 (`--weight-aside`) | 15px / 24px |
+| Case-study chapter word | Fraunces | 300i | 64px (40px on a phone), lh 0.95, tracking -0.025em |
+| Case studies and playground: a line (claim, section title, result, lesson, stage, an opened tile's title) | Geist | 400 (`--weight-line`) | 24px (`--text-line`, 22px on a phone), lh 1.22, tracking -0.022em |
+| Case studies: a quote | Geist | 400i | 24px (`--text-line`), lh 1.26, tracking -0.02em |
+| Case studies and playground: small words (steps, drawing labels, tile names) | Geist | 400 (540 for the scene that is playing) | 16px |
 | Works page, a row's title | Fraunces | 370 | 22px × the book's scale (`--sk-type`), lh 1.14 |
 | Works page, a row's caption | Geist | 350 | 13.5px × `--sk-type`, lh 1.42 |
 | Works page, open row: title | Fraunces | 350 | 25px × `--sk-nz`, lh 1.1 |

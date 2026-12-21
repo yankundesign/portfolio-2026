@@ -47,7 +47,7 @@ const position = casePosition('sap-fieldglass', contents);
 export default function SapFieldglassNotebook({ backTo }: SapFieldglassNotebookProps) {
   return (
     <ScreenInspector ground="vellum">
-    <article className={`${s.article} ${s.even}`} data-layout="notebook">
+    <article className={`${s.article} ${s.even}`} data-layout="notebook" data-face="geist">
       <RunningHead
         slug="sap-fieldglass"
         backTo={backTo}

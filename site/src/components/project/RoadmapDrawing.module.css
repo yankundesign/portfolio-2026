@@ -2,7 +2,8 @@
  * RoadmapDrawing — one ink rule under the sequence, a tick where each job
  * starts, dashed for what came after, an arrow at the end. Type is on the
  * page's scale: the jobs at --type-m, the items at --type-s, the caption
- * mono.
+ * mono. On a page whose lines are Geist, the jobs are its lines and the items
+ * its reading text.
  */
 
 .figure {
@@ -68,6 +69,25 @@
 .stageNext .word {
   font-style: italic;
   font-weight: 300;
+}
+
+/* On a page whose lines are Geist (NotebookCase.module.css). The italic there
+   is a quote's, so what came after is upright; its dashed rule says it. */
+:global([data-face='geist']) .word {
+  font-family: var(--font-reading);
+  font-style: normal;
+  font-size: var(--text-line);
+  font-weight: var(--weight-line);
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  font-variation-settings: normal;
+}
+
+:global([data-face='geist']) .items {
+  font-family: var(--font-reading);
+  font-size: var(--text-reading);
+  font-weight: var(--weight-reading);
+  line-height: 1.5;
 }
 
 .word:hover,

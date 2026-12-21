@@ -16,6 +16,7 @@ import { projects } from './data/projects'
 import { playgroundWindow } from './interactions/playgroundWindow'
 import { WashTuneProvider } from './components/shared/WashTuneContext'
 import WashTuneMount from './components/shared/WashTuneMount'
+import TypeTuneMount from './components/shared/TypeTuneMount'
 
 /**
  * "/" and "/works" are one place: the homepage and its notebook, closed or
@@ -99,6 +100,8 @@ export default function App() {
         {/* In-production tuning overlay. Mounts only when ?tune=wash is in the
          * URL on initial render, so production traffic pays no overhead. */}
         <WashTuneMount />
+        {/* The case studies' type panel: ?tune=type, on the dev server only. */}
+        <TypeTuneMount />
       </WashTuneProvider>
     </BrowserRouter>
   )
