@@ -2,7 +2,7 @@ import ClothBoard from './ClothBoard';
 import ScreenInspector from './ScreenInspector';
 import SequenceBoard from './SequenceBoard';
 import { Journey, Rise, Stops, ModelRows, Legend, Ledger, Results } from './CaseFigures';
-import { RunningHead, CaseOpener, ChapterMark, Pair, Finding, Entry, PosterLine, CaseEnd } from './NotebookCase';
+import { RunningHead, CaseOpener, ChapterMark, Pair, Finding, PosterLine, CaseEnd } from './NotebookCase';
 import { contents } from '../../data/projects';
 import { casePosition } from '../../data/notebookCase';
 import {
@@ -122,7 +122,6 @@ export default function ControlHubAgenticNotebook({ backTo }: ControlHubAgenticN
           <ModelRows {...model} />
           <Pair kicker={call.kicker} title={call.title} className={s.afterModel}>
             <p className={s.body}>{call.text}</p>
-            <Entry label="Trade-off" text={call.tradeoff} />
           </Pair>
         </div>
       </section>
@@ -148,7 +147,6 @@ export default function ControlHubAgenticNotebook({ backTo }: ControlHubAgenticN
         {/* 2 of 4 */}
         <Pair id={plan.id} kicker={beatNumber(2)} title={plan.line} className={s.beat}>
           <p className={s.body}>{plan.text}</p>
-          <Entry label="Trade-off" text={plan.tradeoff} />
         </Pair>
         <ClothBoard board={plan.closeup} className={s.board} />
         <Legend notes={plan.notes} />

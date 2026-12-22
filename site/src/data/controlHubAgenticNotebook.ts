@@ -178,7 +178,6 @@ export const path = {
     kicker: 'My call',
     title: 'Not an agent. Steps the admin can check.',
     text: 'A skill is instructions the AI interprets. Run it twice and it can take two different paths. That’s fine for an answer. It isn’t fine for a change to someone’s phone line.',
-    tradeoff: 'Admins give up full autonomy. That’s fine for now; they’re still learning what AI can do.',
   },
 } as const;
 
@@ -230,7 +229,6 @@ export const run = {
     stop: 'Shows the plan first',
     line: 'Shows the plan first.',
     text: 'It says what will change. And what won’t. Nothing changes until he approves.',
-    tradeoff: 'Approval adds a step. That’s on purpose: the pause keeps the admin in control.',
     closeup: {
       screens: [
         {

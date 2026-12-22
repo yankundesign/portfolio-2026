@@ -936,7 +936,7 @@
   margin-top: clamp(2rem, 4vw, 3rem);
 }
 
-/* ---- Entry: a ledger line under a paragraph (a trade-off) ------------ */
+/* ---- Entry: a ledger line under a paragraph (a scope) ---------------- */
 
 .entry {
   display: grid;

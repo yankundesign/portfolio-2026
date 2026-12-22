@@ -235,7 +235,7 @@ export function Finding({ label, phrase, children }: { label: string; phrase: st
   );
 }
 
-/** A ledger entry under a paragraph: its label, then one or two lines (a trade-off, a scope). */
+/** A ledger entry under a paragraph: its label, then one or two lines (a scope, a rule). */
 export function Entry({ label, text }: { label: string; text: string }) {
   return (
     <aside className={s.entry} aria-label={label}>
