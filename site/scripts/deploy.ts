@@ -114,12 +114,24 @@ async function ask(site: string, pathname: string, method: 'GET' | 'HEAD' = 'GET
 /** A missing file is answered with the page shell and a 200, so the type is what tells them apart. */
 const isFile = (answer: Answer) => answer.status === 200 && !answer.type.startsWith('text/html');
 
-/** The live page as it was published, without the analytics tag Cloudflare adds when it serves it. */
+/** The live page as it was published, without the analytics tags Cloudflare adds when it serves it:
+ *  one from Pages, and one from Web Analytics for requests that look like a browser's. */
 export function asPublished(html: string): string {
-  const tag = '<!-- Cloudflare Pages Analytics -->';
-  const from = html.indexOf(tag);
-  const to = html.lastIndexOf(tag);
-  return from < 0 || to === from ? html : html.slice(0, from) + html.slice(to + tag.length);
+  return html
+    .replaceAll('<!-- Cloudflare Pages Analytics -->', '')
+    .replace(/<script\b[^>]*\bstatic\.cloudflareinsights\.com\b[^>]*><\/script>\n?/g, '');
+}
+
+/** Whether an answer is this page: every line of it, in order, whatever Cloudflare has added between them. */
+export function isPage(html: string, page: string): boolean {
+  let from = 0;
+  for (const line of page.split('\n')) {
+    const text = line.trim();
+    const at = html.indexOf(text, from);
+    if (at < 0) return false;
+    from = at + text.length;
+  }
+  return true;
 }
 
 /** The built files a page, a script or a stylesheet asks for. */
@@ -275,7 +287,7 @@ export async function release(options: ReleaseOptions): Promise<void> {
       count(
         Array.from({ length: timing.perRound }, async () => {
           const answer = await ask(site, fresh(''));
-          return { right: asPublished(answer.body.toString('utf8')) === page, place: answer.place };
+          return { right: isPage(answer.body.toString('utf8'), page), place: answer.place };
         }),
       ),
     { ...timing, settle: 0 },
