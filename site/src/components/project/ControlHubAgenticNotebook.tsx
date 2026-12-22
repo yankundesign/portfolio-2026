@@ -199,7 +199,6 @@ export default function ControlHubAgenticNotebook({ backTo }: ControlHubAgenticN
           </Pair>
           <SequenceBoard sequence={canvas.building} />
           <ClothBoard board={canvas.inspector} className={s.module} />
-          <ClothBoard board={canvas.published} className={s.boardNext} />
         </div>
 
         <div className={s.module}>

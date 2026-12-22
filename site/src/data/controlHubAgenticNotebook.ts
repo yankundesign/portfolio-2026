@@ -409,17 +409,6 @@ export const builder = {
       ],
       caption: 'The inspector, five ways',
     } satisfies Board,
-    published: {
-      screens: [
-        {
-          kind: 'image',
-          src: `${IMG}/fd-published.png`,
-          size: [1920, 1080],
-          alt: 'The workflow, published: Edit is off and marked Read-only, the whole graph fits the canvas, and Errors and recommendations reads “Validation passed. This workflow is ready to publish”, with two recommendations to connect an error path.',
-        },
-      ],
-      caption: 'Published · read-only',
-    } satisfies Board,
   },
   block: {
     title: 'The original names the engine’s function. Mine names the admin’s action.',
