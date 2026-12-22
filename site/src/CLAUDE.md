@@ -130,4 +130,4 @@ Route components wire together layer components and data. Keep them thin.
 
 ## Deploy
 
-SPA needs a fallback rewrite rule — all routes serve `index.html`. Cloudflare Pages uses `public/_redirects`. See the root `CLAUDE.md` for the manual Wrangler workflow.
+SPA needs a fallback rewrite rule — all routes serve `index.html`. Cloudflare Pages uses `public/_redirects`. Because of it, a missing file is answered with the page and a 200, never a 404. That is why deploys go through `npm run deploy` (`scripts/deploy.ts`), which publishes in two steps; see the root `CLAUDE.md`.

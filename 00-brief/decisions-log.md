@@ -4,6 +4,18 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-21 · Deploys go out in two steps
+
+**Decision:** `npm run deploy` (`site/scripts/deploy.ts`) replaces the build and Wrangler commands. It publishes the new files beside the old page, waits until every server has them, then publishes the new page.
+
+**Why:** a one-step deploy that day left the San Jose server with the page cached as the site's script, for a year, and the site blank for the people it serves. Some servers were still on the old version 33 seconds after a deploy finished, so the wait is at least 60.
+
+**The limit:** the checks only reach the servers near the machine that deploys. The 60 seconds are for the rest.
+
+**Also:** the site's script is now `site-[hash].js`, so nothing asks for the address that was cached wrong.
+
+---
+
 ## 2026-12-21 · Less serif: Fraunces is kept for what is set large
 
 **Decision:** On Control Hub Workflows and the playground first, Fraunces is only what is set large. In the case study: the title and its line, the chapter words, "Should we pause?" and the next project. On the playground: the title and the line beside it. Claims, section titles, quotes, results, lessons, step names, drawing labels, tile names and the opened views' titles are Geist.

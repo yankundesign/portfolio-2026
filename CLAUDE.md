@@ -89,6 +89,7 @@ npm install
 npm run dev          # Local dev server (Vite HMR)
 npm run build        # Production build to dist/
 npm run preview      # Preview production build
+npm run deploy       # Build and put it live, in two steps (see Deploy)
 ```
 
 TypeScript strict mode for all code. Self-hosted fonts (woff2) with `font-display: swap`.
@@ -105,23 +106,34 @@ After making changes, from the repo root:
 
 ```bash
 cd site
-npm run build
-npx wrangler pages deploy dist --project-name=yankun-portfolio --branch=main --commit-dirty=true
+npm run deploy
 cd ..
 git add .
 git commit -m "<your message>"
 git push
 ```
 
-Build + Wrangler ships the live site. `git push` updates the GitHub repo. They are independent — running one does not trigger the other. Order is not strict, but deploying before pushing is the cleaner habit: a failed build gets fixed before a commit lands.
+`npm run deploy` (`site/scripts/deploy.ts`) builds the site and publishes it in two steps. It takes about two minutes.
+
+1. It publishes the page that is live now, with the new files beside it.
+2. It waits until every answer for the new files is right: at least 60 seconds, then five clean rounds in a row.
+3. It publishes the new page, with the last version's files still beside it, then checks the live site.
+
+**Don't run `wrangler pages deploy` by hand.** For about half a minute after a deploy, some Cloudflare servers still have the old version. Asked for a new script, they answer with the page, and that answer is cached as the script for a year. On 2026-12-21 it left the site blank for part of the Bay Area.
+
+- `npm run deploy -- --dry-run` does everything except publish.
+- If it stops before step 3, the site is as it was; run it again.
+- If a check asks for a new file while a deploy is spreading, add a query (`?check=1`), or the check itself can get the wrong answer cached.
+
+`npm run deploy` ships the live site. `git push` updates the GitHub repo. They are independent — running one does not trigger the other. Order is not strict, but deploying before pushing is the cleaner habit: a failed build gets fixed before a commit lands.
 
 ### Wrangler auth
 
-First-time use opens a browser OAuth flow to Cloudflare; stays logged in ~30 days. If `wrangler` reports `Failed to fetch auth token`, run the command again — it retries via OAuth automatically.
+First-time use opens a browser OAuth flow to Cloudflare; stays logged in ~30 days. If `wrangler` reports `Failed to fetch auth token`, run `npm run deploy` again — it retries via OAuth automatically.
 
 ### Future fix
 
-Retry the dashboard git-connect flow occasionally — the OAuth bug tends to clear after several days. Pages → yankun-portfolio → Settings → Builds & deployments → "Connect to Git." If it succeeds, auto-deploy on push starts working and the Wrangler step becomes optional. If it errors, a GitHub Actions workflow with a Cloudflare API token is the backup. Decisions captured in `00-brief/decisions-log.md` under the 2026-05-10 entry.
+Retry the dashboard git-connect flow occasionally — the OAuth bug tends to clear after several days. Pages → yankun-portfolio → Settings → Builds & deployments → "Connect to Git." If it succeeds, auto-deploy on push starts working, but it publishes in one step, with the caching problem above; solve that before relying on it. A GitHub Actions workflow with a Cloudflare API token, running `npm run deploy`, is the backup. Decisions captured in `00-brief/decisions-log.md` under the 2026-05-10 entry.
 
 ## Image assets
 
