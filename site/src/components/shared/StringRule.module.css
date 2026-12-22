@@ -20,7 +20,7 @@
 .rule path {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 1;
+  stroke-width: var(--rule-weight, 1px);
   /* drawn in from the left: the path's length is 1 */
   stroke-dasharray: 1;
   stroke-dashoffset: 1;

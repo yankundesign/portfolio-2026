@@ -9,7 +9,7 @@
  *
  *   1 ─────────── 6 │ 7 ─────────── 12
  *   what to keep    │ why
- *   (Geist, 24px)   │ (Geist, 16px, ≤ 33rem)
+ *   (Geist, 22px)   │ (Geist, 16px, ≤ 33rem)
  *
  * .a the left page: the claim, a title, a quote. .b the right page: reading
  * text, contents, notes. .f the whole spread: boards (ClothBoard) and wide
@@ -129,7 +129,7 @@
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   line-height: 1.5;
@@ -160,7 +160,7 @@
   padding-bottom: 14px;
   border-bottom: 1px solid var(--ink-muted);
   font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -317,7 +317,7 @@
   margin: clamp(2.25rem, 4.5vw, 3.25rem) 0 0;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   line-height: 1.5;
@@ -368,7 +368,7 @@
 
 .glanceItem dt {
   font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -469,7 +469,7 @@
   grid-row: 1;
   margin: 0;
   font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   color: var(--ink);
@@ -567,7 +567,7 @@
 .posterFrom {
   margin-top: 1.25rem;
   font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -627,7 +627,7 @@
 
 .inlineLink {
   font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -674,7 +674,7 @@
 .tocN {
   grid-column: 1;
   font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   color: var(--ink-soft);
@@ -695,7 +695,7 @@
 .tocMove {
   grid-column: 3;
   font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -866,7 +866,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--ink-muted);
   font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
@@ -894,7 +894,7 @@
   margin: 0 0 0.75rem;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   line-height: 1.5;
@@ -991,7 +991,7 @@
   margin: 0 0 1.35rem;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   line-height: 1.5;
@@ -1108,7 +1108,7 @@
   display: block;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   letter-spacing: var(--chrome-tracking);
   line-height: 1.5;
   color: var(--ink-soft);
@@ -1289,10 +1289,21 @@
   --type-s: 1.125rem;
 }
 
-/* A chapter's word is 64px at full size, a little under the next project
-   and a big number (--type-l, 68px). */
-.even .markWord {
-  font-size: clamp(2.5rem, 4.33vw, 4rem);
+/* What is set large, at full size: the poster line 100px, a chapter's word and
+   the next project 60px, the title's line 24px. The title (--type-xl, 156px)
+   and a big number (--type-l, 68px) keep the scale's own. On a phone all of
+   them are the scale's. */
+.even .subtitle {
+  font-size: 1.5rem;
+}
+
+.even .markWord,
+.even .nextTitle {
+  font-size: clamp(2.5rem, 4.06vw, 3.75rem);
+}
+
+.even .posterPhrase p {
+  font-size: clamp(3.5rem, 6.8vw, 6.25rem);
 }
 
 .even .lead {
@@ -1380,13 +1391,33 @@
 /* ==== Geist for the lines (all four case studies) ====================
    `data-face="geist"` on the article. Fraunces is kept for what is set large:
    the title and its line, the chapter words, the poster line, a big number,
-   the next project. Every other line is Geist, quotes too, at one size (24px)
-   and one weight (400); a quote is its italic. What is read is 16px at 330.
-   The words in the drawings and under the steps are the reading size at 400
-   (CaseFigures.module.css, SequenceBoard.module.css, RoadmapDrawing.module.css).
+   the next project. Every other line is Geist, quotes too, at one size (22px)
+   and one weight (360); a quote is its italic. What is read is 16px at 330, on
+   24px. The words in the drawings and under the steps are the reading size at
+   400 (CaseFigures.module.css, SequenceBoard.module.css,
+   RoadmapDrawing.module.css). Mono is 300 throughout.
 
    Asked for on 2026-12-21; the sizes and weights are Yankun's, set in the type
-   panel (?tune=type). The About page shares these pieces and keeps Fraunces. */
+   panel (?tune=type). The About page shares these pieces and keeps Fraunces,
+   and the tokens' own values. */
+
+.article:global([data-face='geist']) {
+  --text-line: 1.375rem;
+  --weight-line: 360;
+  --weight-label: 300;
+  --leading-reading: 1.5;
+  --leading-aside: 1.5;
+  --leading-caption: 1.5;
+  /* the rule under a chapter's word (StringRule) */
+  --rule-weight: 0.5px;
+}
+
+/* Credits are the reading size where there is a right page to read them on. */
+@media (min-width: 900px) {
+  .article:global([data-face='geist']) {
+    --text-aside: 1rem;
+  }
+}
 
 :global([data-face='geist']) .claim,
 :global([data-face='geist']) .pairTitle,

@@ -26,21 +26,23 @@ Only two colors (ink + paper). No grays, no accent colors. If a third color feel
 | Display M (section heads) | Fraunces | 300–500 | 32–40px |
 | Body large (essay lead) | Fraunces | 300, 400i | 22px / 1.5 |
 | Body (essay) | Fraunces | 300, 400i | 18px / 1.55 |
-| Case-study reading text | Geist (`--font-reading`) | 330 | 16px / 28.5px, max 33rem (`--measure-reading`) |
-| Case-study lead | Geist | 330 | 18px / 30px |
-| Case-study credits, the next project's line | Geist | 330 | 15px / 24px |
+| Case-study reading text | Geist (`--font-reading`) | 330 | 16px / 24px, max 33rem (`--measure-reading`) |
+| Case-study credits, the next project's line | Geist | 330 | 16px / 24px (15px on a phone) |
 | Asides (margin notes, About's captions) | Geist | 350 (`--weight-aside`) | 15px / 24px |
-| Case-study chapter word | Fraunces | 300i | 64px (40px on a phone), lh 0.95, tracking -0.025em |
-| Case studies and playground: a line (claim, section title, result, lesson, stage, an opened tile's title) | Geist | 400 (`--weight-line`) | 24px (`--text-line`, 22px on a phone), lh 1.22, tracking -0.022em |
-| Case studies: a quote | Geist | 400i | 24px (`--text-line`), lh 1.26, tracking -0.02em |
-| Case studies and playground: small words (steps, drawing labels, tile names) | Geist | 400 (540 for the scene that is playing) | 16px |
+| Case-study chapter word, next project | Fraunces | 300i, 300 | 60px (40px on a phone), tracking -0.025em |
+| Case-study poster line | Fraunces | 300i | 100px (56px on a phone), lh 0.95, tracking -0.04em |
+| Case-study title's line | Fraunces | 300i | 24px, lh 1.15 |
+| Case studies: a line (claim, section title, result, lesson, stage) | Geist | 360 (`--weight-line`) | 22px (`--text-line`), lh 1.22, tracking -0.022em |
+| Case studies: a quote | Geist | 360i | 22px (`--text-line`), lh 1.26, tracking -0.02em |
+| Playground: an opened tile's title | Geist | 400 | 24px (22px on a phone), lh 1.22, tracking -0.022em |
+| Case studies and playground: small words (steps, drawing labels, tile names) | Geist | 400 (`--weight-word`; 540 for the scene that is playing) | 16px |
 | Works page, a row's title | Fraunces | 370 | 22px × the book's scale (`--sk-type`), lh 1.14 |
 | Works page, a row's caption | Geist | 350 | 13.5px × `--sk-type`, lh 1.42 |
 | Works page, open row: title | Fraunces | 350 | 25px × `--sk-nz`, lh 1.1 |
 | Works page, open row: summary | Geist | 350 | 14px × `--sk-nz`, lh 1.5 |
 | Works page, open row: facts | JetBrains Mono | 400 | 11.5px × `--sk-nz`, never under 11px, tracked 0.08em |
 | Caption / metadata | JetBrains Mono | 300, 400 | 11–12px, tracked 0.1em |
-| Caption / metadata on case studies | JetBrains Mono | 400 | 12px, tracked 0.08em |
+| Caption / metadata on case studies | JetBrains Mono | 300 (`--weight-label`) | 12px, tracked 0.08em (captions 0.04em, lh 1.5) |
 | Marginalia (v1) | Caveat | 400, 500 | 2–6 words max |
 
 ## Spacing & Grid

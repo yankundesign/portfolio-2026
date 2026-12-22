@@ -38,6 +38,12 @@ Track design and build decisions as they're made.
 
 **Not changed:** About, which shares the pieces and keeps Fraunces lines and 68px chapter words.
 
+**Quieter, tuned again in the panel (the same day):** all four case studies. Lines and quotes are 22px at 360 (24px at 400), so a claim stands less far above its reading text. Reading text is 16px on 24px (28.5px), credits the same size. In Fraunces the poster line is 100px (156px), chapter words and the next project 60px (64 and 68), the title's line 24px (28px). Every mono label and caption is 300 (400). Phone sizes are unchanged; weights and line heights changed there too.
+
+**The chapter rule:** 0.5px on the case studies (1px), to go with the lighter labels. About keeps 1px.
+
+**Followed without being asked:** CHAI's release numbers and roadmap jobs, which are lines. **Left alone:** the title (156px), a big number (68px), the words in drawings and under steps (16px at 400), the playground.
+
 ---
 
 ## 2026-12-17 · About: the floor plan is a house, after Atelier Bow-Wow

@@ -24,7 +24,7 @@
 :global([data-face='geist']) .modelFlow li {
   font-family: var(--font-reading);
   font-size: var(--text-reading);
-  font-weight: var(--weight-line);
+  font-weight: var(--weight-word);
   line-height: 1.35;
   letter-spacing: -0.008em;
   font-variation-settings: normal;
@@ -59,7 +59,7 @@
   flex: none;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   letter-spacing: var(--chrome-tracking);
   line-height: 1.5;
   color: var(--ink-soft);
@@ -148,7 +148,7 @@
   margin: 0.65rem 0 0;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   letter-spacing: var(--chrome-tracking);
   line-height: 1.5;
   color: var(--ink-soft);
@@ -433,7 +433,7 @@
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -604,7 +604,7 @@ ol.legend + * {
   margin-bottom: 0.75rem;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   letter-spacing: var(--chrome-tracking);
   line-height: 1.5;
   text-transform: uppercase;

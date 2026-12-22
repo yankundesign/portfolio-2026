@@ -13,9 +13,10 @@
   position: relative;
   padding: 0 clamp(1.5rem, 5vw, var(--grid-margin));
   padding-top: 0;
-  /* Mono labels on a case study: 12px, regular weight, tracked 0.08em.
-     They were 11px, light, tracked 0.14em: a label takes the same length
-     of line with larger, firmer letters. The rest of the site keeps the
+  /* Mono labels on a case study: 12px, tracked 0.08em. They were 11px,
+     tracked 0.14em: a label takes the same length of line with larger
+     letters. The four notebook case studies set them at 300
+     (--weight-label, NotebookCase.module.css). The rest of the site keeps the
      global values. */
   --text-caption: 0.75rem;
   --chrome-tracking: 0.08em;

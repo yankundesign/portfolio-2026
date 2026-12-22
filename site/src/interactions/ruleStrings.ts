@@ -23,6 +23,8 @@ const RING_MS = 1500;
 interface Rule {
   svg: SVGSVGElement;
   line: PluckedLine;
+  /** The stroke, px. */
+  weight: number;
   visible: boolean;
   left: number;
   top: number;
@@ -41,7 +43,8 @@ class RuleStrings {
   add(svg: SVGSVGElement): () => void {
     const path = svg.querySelector('path');
     if (!path) return () => {};
-    const rule: Rule = { svg, line: new PluckedLine([path], FEEL), visible: false, left: NaN, top: NaN, width: NaN };
+    const weight = parseFloat(getComputedStyle(path).strokeWidth) || 1;
+    const rule: Rule = { svg, line: new PluckedLine([path], FEEL), weight, visible: false, left: NaN, top: NaN, width: NaN };
     this.rules.add(rule);
     this.place(rule);
     rule.line.step(performance.now());
@@ -92,12 +95,13 @@ class RuleStrings {
     }
   };
 
-  /** Where the rule is in the window now. The line sits on a whole pixel row. */
+  /** Where the rule is in the window now. The line's top edge is on a whole pixel,
+   * so a half-pixel rule fills one row of a Retina screen, not half of two. */
   private place(rule: Rule) {
     const box = rule.svg.getBoundingClientRect();
     if (box.left === rule.left && box.top === rule.top && box.width === rule.width) return;
     rule.left = box.left; rule.top = box.top; rule.width = box.width;
-    const vy = Math.floor(box.top + RULE_Y) + 0.5;
+    const vy = Math.floor(box.top + RULE_Y) + rule.weight / 2;
     rule.line.place(box.left, vy, box.width, vy - box.top);
   }
 

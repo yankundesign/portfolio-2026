@@ -14,7 +14,7 @@
 
 .dt {
   font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   font-size: var(--text-caption);
   letter-spacing: var(--chrome-tracking);
   text-transform: uppercase;

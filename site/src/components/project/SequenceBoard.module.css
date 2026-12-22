@@ -117,7 +117,7 @@
   display: block;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  font-weight: 400;
+  font-weight: var(--weight-label);
   letter-spacing: var(--chrome-tracking);
   line-height: 1.5;
   color: var(--ink-soft);
@@ -140,7 +140,7 @@
 :global([data-face='geist']) .word {
   font-family: var(--font-reading);
   font-size: var(--text-reading);
-  font-weight: var(--weight-line);
+  font-weight: var(--weight-word);
   line-height: 1.35;
   letter-spacing: -0.008em;
   font-variation-settings: normal;

@@ -70,7 +70,7 @@ In `src/interactions/`:
   - Reduced motion, phones and case studies without an opening board never start a carry.
 - **`useTrailingPeek`**: the About photo that trails the cursor (its loop runs only while shown).
 - **Case study (notebook layout: Control Hub Workflows, the AI Assistant, Ebb and SAP Fieldglass, `NotebookCase.tsx`):**
-  - `data-face="geist"` on the article sets its lines in Geist and keeps Fraunces for what is set large. All four have it; About shares the pieces and doesn't. The rules are in `NotebookCase.module.css`, `CaseFigures.module.css`, `SequenceBoard.module.css` and `RoadmapDrawing.module.css`; a new line style needs its Geist setting there too.
+  - `data-face="geist"` on the article sets its lines in Geist and keeps Fraunces for what is set large. All four have it; About shares the pieces and doesn't. The rules are in `NotebookCase.module.css`, `CaseFigures.module.css`, `SequenceBoard.module.css` and `RoadmapDrawing.module.css`; a new line style needs its Geist setting there too. The sizes, weights and line heights the four share are tokens, given their case-study values in one block (`.article[data-face='geist']` in `NotebookCase.module.css`); what is set large is sized in `.even`.
   - **The type panel** (`?tune=type` on a case study, dev server only): sets font, style, size, weight, line height and letter spacing for each kind of text, live.
     - `components/project/typeRoles.ts` lists the kinds of text and their selectors, from the CSS Modules' class maps. A new text style needs a role there, or the panel can't reach it.
     - `interactions/typeTune.ts` (`TypeTune`) measures the page, keeps the changes (in localStorage) and writes them as one `<style>`. `TypeTunePanel` is its face, `TypeTuneMount` its gate.
