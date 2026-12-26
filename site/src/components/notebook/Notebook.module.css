@@ -170,13 +170,16 @@
   opacity: 0;
 }
 
-/* Board thickness, seen only while the cover turns (the engine fades it in). */
+/* Board thickness, seen only while the cover turns (the engine fades it in).
+ * It is the straight run of the fore-edge and tapers into the rounded corners:
+ * any longer and its ends show past them as two hairlines. */
 .edge {
   position: absolute;
   left: 99.2%;
-  top: 3.15%;
+  top: 5.2%;
   width: 1.4%;
-  height: 96.25%;
+  height: 92.15%;
+  border-radius: 50% / 1.8%;
   margin-left: -0.7%;
   background: linear-gradient(90deg, #0f1c46, #1f2f66 60%, #0f1c46);
   transform: rotateY(90deg);

@@ -14,7 +14,7 @@ This is the Vite + React SPA for the portfolio. Interaction model: Monograph hom
 - **`routes/HomeRoute.tsx`**: the homepage and the works page in one component, mounted for both `/` and `/works`. It holds the name, the index, the About photo, and the URL-to-book sync.
 - **`components/notebook/`**: the Field Notebook.
   - `Notebook`: the 3D book.
-  - `SettleCover`: the front board.
+  - `FieldCover`: the front board (`WheatField` draws it).
   - `NotebookSketches`: the works spread, six sketches (markup only; `SketchSpread` moves it).
   - `MobileContents`: the works list on phones.
 - **`components/project/`**: project detail, vertical scroll (plate and reading layouts, metrics).
@@ -38,6 +38,14 @@ In `src/interactions/`:
   - The two pages of the works spread are made together. The left page lies under the cover's lining until the cover is down (k = 0.85 of the open); the engine then swaps the cover for the whole spread and marks the pages `data-flat`, and from that moment both pages' drawings and names come in while the camera finishes. The cover lifts off bare paper.
   - The back of the cover has no backing colour, and its shade is clipped to the board: either one past the board's edge shows as a pale panel while the cover swings.
   - API: `open()`, `close()`, `showOpen()` (instant, for direct `/works` visits), `aim()` for pointer extras, `peek()`, and `ref(part)` callbacks.
+  - Nothing may show past the shut cover's outline while it is cracked open under the cursor. The board's thickness (`.edge`) stops where the corners start to round, and `halfSpread` holds the spine back (it stands a hair past the boards).
+- **The cover** (`WheatField`, via `FieldCover`). WebGL 2, no library. Three files:
+  - `wheatDrawing.ts`: what is on it, as a list of marks laid from the back to the front, with the rules written over each part. It keeps to the title's left edge and the years' right edge (`LEFT`, `RIGHT`), and to `FOOT` below. The marks are seeded in the order they are made, so moving one line changes the hand of every mark after it. The train, its steam and the butterfly are here too: each has a `move`, called every frame, that places its marks.
+  - `wheatField.ts`: puts it on the cloth and moves it. A plant is rooted: the foot hardly turns, the ear turns most and trails behind. Each has its own slow, lightly damped spring (near ones slower), so it sways past its place once or twice. Where the hand is, it parts the plants and presses them down; where it goes, it drags a coarse grid of air (`Air`) that runs on ahead, spreads and dies. A light breeze blows only while the hand is on the board.
+  - `wheatFieldShaders.ts`: a mark is a strip that bends, and its kind says what made it (a brush, a dab, a pen, an ear drawn grain by grain, or `LIFT`, which takes paint off). The marks are drawn on a sheet of their own, each over the ones before it, and an ear keeps a thin line of cloth round itself. The board's shader then lays the sheet on the photograph of the cloth, thread by thread, with the cursor as the lamp.
+  - The loop runs only while something moves. After the hand leaves, the train goes on until all of it is in the open, up to ten seconds if it had just gone behind the house. With the book open it waits where it is.
+  - Simulation steps are at most 12 ms, so a slow frame can't throw the wheat. The class makes its own `<canvas>` and makes it again if the context is lost: a busy machine can refuse one for a while (Safari does), so it asks a few times. Meanwhile, and where there is no WebGL 2, the drawing stands still on a 2D canvas. Reduced motion: drawn once, and it doesn't move.
+  - Once it is drawn, the photograph under the canvas is hidden. Left there, it makes the browser blend the two and scale the result, and the drawing goes soft.
 - **`useNotebook`**: creates the engine once, configures it, and attaches it to the slot element.
 - **`monographPointer.ts`** (`MonographPointer`, via `useMonographPointer`): the homepage's one frame loop.
   - The lamp, moved by transform.
@@ -47,7 +55,7 @@ In `src/interactions/`:
   - “Open →” as the cursor over the book.
   - The index (`MonographIndex`), and the cover's crack while Works is pointed at or focused.
   - Each part writes only when its value changes.
-- **`pluckedLine.ts`** (`PluckedLine`): a hairline that is a string. Crossing it plucks it where the cursor crossed, harder the faster it crossed. It rings with the cover line's spring, e^(−4.4t)·cos(2π·3.2t), falls off as a Gaussian around the pluck, and is pinned at both ends. Plucks add up, so a sweep across several lines strums them. Used for the top rule and the index's five rules.
+- **`pluckedLine.ts`** (`PluckedLine`): a hairline that is a string. Crossing it plucks it where the cursor crossed, harder the faster it crossed. It rings with a damped spring, e^(−4.4t)·cos(2π·3.2t), falls off as a Gaussian around the pluck, and is pinned at both ends. Plucks add up, so a sweep across several lines strums them. Used for the top rule and the index's five rules.
 - **`monographIndex.ts`** (`MonographIndex`): the homepage index, run from `MonographPointer`'s loop.
   - Its rules are `PluckedLine`s drawn in one SVG over the list (the `li` borders stay, transparent, for layout). A click pushes the row's own rule down.
   - Each label is one span per letter (`data-glyph`). Weight and SOFT swell under the cursor in a Gaussian field about two letters wide and one row tall; the row pointed at also gets a little heavier as a whole. Keyboard focus counts as a gentle field along the whole word.
@@ -83,7 +91,7 @@ In `src/interactions/`:
   - `useBoardSequence` (`SequenceBoard`, Workflows): a board whose picture changes over a strip of its steps. It plays while 40% of the stage is on screen, each picture up for `dwell` ms; pointing at, focusing or clicking a step holds it, and leaving the strip lets it go on. A click on the stage enlarges the picture that is up. Reduced motion never plays it.
   - `screenView.ts` (`ScreenView`, via `ScreenInspector` and `useInspect`): a still on a board, enlarged. It grows out of its place to twice its size on the page, never past its capture's pixels and never smaller than the window allows. Where that is larger than the window, the pointer's place in the window is the reader's place on the screen; on touch it scrolls. A click, Esc, the wheel or the page scrolling sends it back. The field is the board's own material, and over it the cursor is “Close ×”. Reduced motion cross-fades.
   - `ruleStrings.ts` (`RuleStrings`, via `StringRule`): the full-measure chapter rules are `PluckedLine`s with the homepage top rule's feel. One pointer listener and one frame loop for the page; the loop runs only while a string rings, and off-screen rules are never measured. Each rule draws in from the left when it first comes on screen. Touch and reduced motion get the drawn rule only.
-  - `SpringRule`: the cover's line, y = e^(−4.4u)·cos(2π·3.2u), then flat across the measure, as the case study's closing rule. It draws in on view.
+  - `SpringRule`: a damped spring (the notebook's old cover line), y = e^(−4.4u)·cos(2π·3.2u), then flat across the measure, as the case study's closing rule. It draws in on view.
   - `RevealOnScroll` variants: `set` (boards: set down, settling with the cover's spring), `ink` (quotes: fade in place), `rise` (the default, used by the older layouts).
 - **About (`AboutRoute`, `components/about/`):**
   - `letterField.ts` (`LetterField`): the title's letters swell under the cursor, by the homepage name's rule (a Gaussian field a fifth of the window wide, eased each frame). Letter centres are measured from the title's own corner once the title has risen in, and on resize; the loop runs only while a letter is moving. The page's scroller is `body`, so nothing here reads `window.scrollY`.
@@ -124,7 +132,7 @@ Route components wire together layer components and data. Keep them thin.
 
 - **Notebook assets:** in `public/notebook/` (cover board, v2 spread, ribbon), as WebP at q85. Geometry is in `data/notebook.ts`. The cover's face is the spread's right-hand board, so nothing stretches when it opens.
 - **Project mockups:** in `public/canvas/mockups/` (PNG), each with a light copy in `public/canvas/thumbs/` (640px WebP). An open row on the works page shows the copy, then the PNG; both load once the book is first asked for. Case study screenshots are in `public/images/{slug}/`.
-- **Fonts:** self-hosted in `public/fonts/` (`@font-face` in `styles/typography.css`, three faces preloaded in `index.html`).
+- **Fonts:** self-hosted in `public/fonts/` (`@font-face` in `styles/typography.css`, three faces preloaded in `index.html`, and Geist where the page opens with it: the notebook, the case studies, the playground).
 - **Tab titles:** `titleFor` in `App.tsx` sets one per route.
 - **Plate pattern:** 1px ink border, mono caption. The works page drops "fig." and uses `01 · Title`.
 - **Hand-drawn marks:** inline SVG when small.

@@ -63,9 +63,11 @@ Key constraints from the guideline:
 - No CSS frameworks, no Tailwind, no component libraries — plain CSS with design tokens is part of the craft demonstration
 - Motion is weighted and paper-like. Respect `prefers-reduced-motion`: the notebook's open and close become a short cross-fade. No scroll-jacking.
 - 12-column grid (1280px max, 24px gutter, 60px margin) for the homepage and project detail pages.
-- Notebook cover ("Settle"):
-  - Paper-coloured type stamped on navy cloth: "Field Notebook", "Selected work", "2024–2026".
-  - One line, a damped spring that draws itself in.
+- Notebook cover ("Wheat and train"), after Raoul Dufy's *Champ de blé et train à vapeur*:
+  - A field of wheat on a hill, on navy cloth; behind the hill a train and a house; on one ear a butterfly. The words are the sky: "Field Notebook" and "2024–2026", in Geist, paper-coloured.
+  - An ear has as many grains as can be seen from there: a dozen in front, then one, then a dot. No rows: a plant has more room the nearer it is, and its ear grows to where no other ear is. It all leans one way. Keep it open and simple; a denser field was tried and was too much.
+  - The field keeps to the type's own margins, left and right, and stands as far from the bottom edge as from the right. Nothing is cut off. Its ink is thinned (quieter than the type) and comes up to paper under the cursor.
+  - The wheat moves softly, rooted and slow to come back. With a hand on the cover the train runs, and the butterfly goes to another ear when the hand comes near. Left alone, the train stops where all of it can be seen, and everything is still.
   - No edition number, no "Vol.", no name on the cover: the homepage already sets the name at poster scale.
 
 ## Repository structure
@@ -159,7 +161,7 @@ When adding a new image:
 - `routes/HomeRoute.tsx`: the homepage and the works page, mounted for both `/` and `/works` (see `App.tsx`). It stays mounted across the two so the notebook can animate between them. It holds the name, the index, the About photo, and the URL-to-book sync. Esc closes the book.
 - `components/notebook/`:
   - `Notebook.tsx`: the 3D book (pages, cover, shadows, ribbon, Close tab, click-outside-to-close).
-  - `SettleCover.tsx`: the front board.
+  - `FieldCover.tsx`: the front board (the field on it is `interactions/wheatField.ts`).
   - `NotebookSketches.tsx`: the works spread (the markup; `SketchSpread` places and moves every part).
   - `MobileContents.tsx`: the works list on phones.
 - `components/project/`: project detail (vertical scroll, plate and reading layouts). Control Hub Workflows (slug `control-hub-agentic`, project 01), the Control Hub AI Assistant (`chai`, 02), Ebb (`ebb`, 03) and SAP Fieldglass (`sap-fieldglass`, 05) use the notebook layout: shared pieces in `NotebookCase.tsx` and `NotebookCase.module.css` (running head, opener, chapter marks, the fold, one type scale), and every screen on a board (`ClothBoard.tsx`). Each case study has one ground, set on its `ScreenInspector`: Haze for Workflows (ink's hue lifted toward the lamp, with rings and grain), Vellum for CHAI (ink mixed into paper at 15%, for dark and light screens alike). Paper is kept for light artwork with its own mat or labels. SAP Fieldglass is on Vellum too: its four role homepages sit two to a board, each a whole page under its role's stamp (`tall`), and its composed slides, which have mats of their own, are shown as themselves (`tone: 'bare'`). Ebb's ground is Wash, the watercolour its own slides are composed on (`images/ebb/wash.webp`): its slides are shown as themselves, and its two phone recordings sit on Wash, each on the left page with its text on the right (`.beside`; a screen marked `phone` gets the display's corner and is held to the window's height). The cover's navy cloth was the first ground and no page uses it now. The options are in `03-prototype-explore/case-study-backdrops/`. Pages: `ControlHubAgenticNotebook.tsx`, `ChaiNotebook.tsx`, `EbbNotebook.tsx`, `SapFieldglassNotebook.tsx`. Their older pages stay at `?v=3`; references in `00-brief/references/agentic-case-study-v4/`.
@@ -171,7 +173,7 @@ When adding a new image:
   - All four take the even setting (`.even` in `NotebookCase.module.css`): one size for every line on the left page, one for the right (16px), italic kept for quotes, and no rules over blocks (a strip of steps keeps its rules; a result that is a number keeps its size). All four add `data-face="geist"`: lines and quotes are Geist 360 at 22px, the words in drawings and under steps Geist 400 at 16px, and in Fraunces the chapter words and the next project are 60px and the poster line 100px. In Workflows an interaction is shown as its states on one board over a strip of its steps (`SequenceBoard.tsx`, `useBoardSequence`); a close-up carries numbered marks in the board's margin with a legend under it (`pins` on a board's screen, `Legend`); a list is set as the drawing it describes (`CaseFigures.tsx`: `Journey`, `Rise`, `Stops`, `ModelRows`, `Ledger`, `Results`). An early recording carries a tag on its board (`flag`). What follows a legend stands a module's distance off. The prototype is `03-prototype-explore/workflows-case-v5/`.
   - Every still on a board enlarges on click (`ScreenInspector.tsx`, `screenView.ts`): it grows out of its place to twice its size on a field of the board's own material, and moves under the pointer where it is larger than the window. Recordings keep Play / Pause.
   - The chapter rules are strings, as on the homepage (`StringRule`, `ruleStrings.ts`): they draw in from the left and ring where the cursor crosses them.
-  - The cover's spring line closes the page (`SpringRule`).
+  - A spring line closes the page (`SpringRule`; it was the notebook's cover line until December 2026).
   - Boards are set down on the page (`RevealOnScroll variant="set"`); quotes appear in place (`variant="ink"`). Nothing fades up.
   - The opener's facts are one mono line, like the facts under an open row on the works page.
   - Opened from the works page, the opening board is that page's plate: the frame is picked up, flies across the change of page and lands as the board, its picture changing on the way (`plateCarry.ts`, `PlateCarrier.tsx`, mounted once in `App.tsx`). “← Works” from the top of the page carries the board home to its thumbnail. Reduced motion, phones and the older layouts change page plainly.

@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { NOTEBOOK_ASSETS } from '../../data/notebook';
 import type { NotebookEngine, NotebookState } from '../../interactions/notebookEngine';
 import { useFollowLabel } from '../../interactions/useFollowLabel';
-import SettleCover from './SettleCover';
+import FieldCover from './FieldCover';
 import styles from './Notebook.module.css';
 
 export interface NotebookProps {
@@ -86,7 +86,7 @@ export default function Notebook({ engine, state, onClose, keyboardOpen, childre
         <div className={styles.cast} ref={engine.ref('cast')} />
         <div className={styles.cover} ref={engine.ref('cover')} aria-hidden="true">
           <div className={styles.front}>
-            <SettleCover />
+            <FieldCover active={state === 'closed'} />
             <div className={styles.frontShade} ref={engine.ref('frontShade')} />
           </div>
           <div className={styles.back} style={{ backgroundImage: `url(${NOTEBOOK_ASSETS.spread})` }}>

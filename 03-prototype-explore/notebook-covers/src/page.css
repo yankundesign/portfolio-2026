@@ -1,0 +1,17 @@
+@font-face { font-family: 'Geist'; src: url('/fonts/geist-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+.all { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: var(--paper); display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 56px 40px; padding: 48px 60px 120px; align-content: start; }
+.all figure { margin: 0; }
+.all .board { position: relative; display: block; width: 100%; aspect-ratio: 100 / 135.2; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 14px 18px rgba(22, 38, 94, 0.26)); }
+.all .board:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 6px; }
+.all figcaption { display: grid; gap: 4px; margin-top: 20px; font: 400 15px/1.45 'Geist', sans-serif; color: var(--ink); max-width: 34ch; }
+.all figcaption b { font-weight: 500; }
+.all figcaption small { font-size: 13px; color: var(--ink-soft); }
+/* The cat's tail hangs in the ribbon's place, from under the cat. */
+html[data-cover='7'] img[data-was] { left: 84.4%; width: 11.9%; top: 98.6%; }
+/* Round two: each cover beside the one it came from, a row to a cover. */
+@media (min-width: 1000px) { .all[data-round='2'] { grid-template-columns: repeat(3, minmax(0, 380px)); justify-content: center; } .all[data-round='2'] figure:nth-child(3) { grid-column-start: 1; } }
+/* Round three: a row to a cover, the one it came from first. */
+@media (min-width: 1000px) { .all[data-round='3'] { grid-template-columns: repeat(4, minmax(0, 340px)); justify-content: center; } }
+/* Round four: today's cover and the five, three to a row. */
+@media (min-width: 1000px) { .all[data-round='4'] { grid-template-columns: repeat(3, minmax(0, 380px)); justify-content: center; } }
+.field-today canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }

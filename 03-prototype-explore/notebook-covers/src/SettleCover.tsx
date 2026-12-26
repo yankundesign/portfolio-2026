@@ -1,4 +1,4 @@
-import { NOTEBOOK_ASSETS } from '../../data/notebook';
+import { NOTEBOOK_ASSETS } from '../../../site/src/data/notebook';
 import styles from './SettleCover.module.css';
 
 /**

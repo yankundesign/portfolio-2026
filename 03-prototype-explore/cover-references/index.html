@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Covers to learn from</title>
+<style>
+@font-face { font-family: Fraunces; src: url(../works-sketchbook/chai-five/assets/fraunces-latin.woff2); font-weight: 100 900; }
+@font-face { font-family: Geist; src: url(../works-sketchbook/chai-five/assets/geist-latin.woff2); font-weight: 100 900; }
+:root { --ink: #16265e; --soft: #2a3a7a; --line: rgba(22, 38, 94, .2); --paper: #f4f1ea; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 350 16px/24px Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1400px; margin: 0 auto; padding: 60px 60px 120px; }
+header { display: grid; grid-template-columns: 1fr 250px; gap: 60px; align-items: end; padding-bottom: 48px; }
+h1 { font: 350 clamp(48px, 6.4vw, 92px)/.95 Fraunces, Georgia, serif; letter-spacing: -.035em; max-width: 8em; text-wrap: balance; }
+header p { max-width: 33rem; margin-top: 24px; }
+header figure img { width: 100%; display: block; border-radius: 2px 8px 8px 2px; }
+section { border-top: 1px solid var(--line); padding: 24px 0 72px; }
+h2 { font: 360 24px/1.2 Geist, system-ui, sans-serif; letter-spacing: -.022em; }
+h2 + p { max-width: 33rem; margin-top: 8px; color: var(--soft); }
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px 32px; margin-top: 40px; }
+.item { display: flex; flex-direction: column; min-width: 0; }
+.look { all: unset; box-sizing: border-box; cursor: zoom-in; --tall: 360px; height: var(--tall); display: flex; align-items: flex-end; }
+.look:focus-visible, a:focus-visible, .x:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+.pic { position: relative; overflow: hidden; width: min(100%, calc(var(--tall) * var(--r))); aspect-ratio: var(--r); box-shadow: 0 1px 2px rgba(22, 38, 94, .18), 0 10px 24px -10px rgba(22, 38, 94, .35); background: #e4decf; }
+.pic.bare { box-shadow: none; background: none; }
+.pic img { position: absolute; display: block; max-width: none; }
+.no { font: 400 12px/16px var(--mono); letter-spacing: .06em; margin-top: 16px; }
+.item h3 { font: 500 16px/22px Geist, system-ui, sans-serif; margin-top: 4px; }
+.who, .item .who { font: 400 12px/18px var(--mono); color: var(--soft); margin-top: 4px; }
+.item p { font-size: 15px; line-height: 22px; margin-top: 8px; max-width: 30em; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+a:hover { text-decoration-color: currentColor; }
+.ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 32px; }
+.ways h3 { font: 360 22px/1.2 Geist, system-ui, sans-serif; letter-spacing: -.022em; }
+.ways p { margin-top: 8px; font-size: 15px; line-height: 22px; }
+.ways .who { font-size: 12px; line-height: 18px; }
+dialog { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--paper); color: var(--ink); }
+.big { height: 100%; display: grid; grid-template-rows: 1fr auto; padding: 40px 60px 28px; gap: 20px; }
+.big .stage { min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.big .pic { width: min(100cqw, 100cqh * var(--n)); }
+.big footer { display: flex; justify-content: space-between; gap: 32px; align-items: baseline; }
+.x { all: unset; cursor: pointer; font: 400 12px/16px var(--mono); padding: 12px 0; white-space: nowrap; }
+@media (max-width: 1100px) { .shelf, .ways { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 820px) { main { padding: 32px 24px 80px; } header { grid-template-columns: 1fr; } header figure { width: 200px; } .shelf, .ways { grid-template-columns: repeat(2, 1fr); gap: 40px 16px; } .look { --tall: 240px; } .big { padding: 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Covers to learn from</h1>
+      <p>Books by the artists you picked, then others made the way your new sketches are: one brush, one filled shape, words cut or left open. Each has a number, so you can tell me “more like 4 and 21”. Click one to see it large.</p>
+    </div>
+    <figure><img src="assets/now.jpg" alt="Today’s cover: navy cloth with a drawn spring line, Selected work, 2024–2026"><p class="who" style="margin-top:12px">Today’s cover</p></figure>
+  </header>
+  <div id="shelves"></div>
+  <section>
+    <h2>Four ways these could become your cover</h2>
+    <p>All four keep the navy cloth, so the book on the homepage stays the same object.</p>
+    <div class="ways" id="ways"></div>
+  </section>
+</main>
+<dialog id="d" aria-label="Cover, large"><div class="big"><div class="stage"></div><footer><div><b></b> <span class="who"></span></div><button class="x">Close (Esc)</button></footer></div></dialog>
+<script>
+// r: the picture's own size. c: the part of it that is the cover, as fractions [left, top, right, bottom].
+var CU = 'https://cooper.edu/sites/default/files/uploads/assets/architecture/images/2011/Publications_Hejduk_', CUP = 'https://cooper.edu/architecture/john-hejduk-works';
+var OL = function (i) { return 'https://covers.openlibrary.org/b/id/' + i + '-L.jpg'; }, OW = function (w) { return 'https://openlibrary.org/works/' + w; };
+var LM = 'https://www.lars-mueller-publishers.com/sites/default/files/styles/large_uncropped/public/', LP = 'https://www.lars-mueller-publishers.com/';
+var PR = 'https://i0.wp.com/www.printmag.com/wp-content/uploads/', KU = 'https://www.printmag.com/daily-heller/the-daily-heller-roy-kuhlmans-narrative-abstration/';
+var BS = 'https://images-us.bookshop.org/ingram/', L25 = 'https://lithub.com/the-173-best-book-covers-of-2025/', L26 = 'https://lithub.com/the-135-best-book-covers-of-2026/';
+var SHELVES = [
+  ['From your six', 'Dufy is missing: I found his prints and book illustrations, but no picture of a cover he designed that I could check.', [
+    ['Vladivostok', 'John Hejduk, 1989', 'Two towers and a star, filled in one colour on a dark board. It reads as a building and as a sign.', OL(8519300), [378, 500], 0, OW('OL18289848W')],
+    ['Soundings', 'John Hejduk, 1993', 'His own drawing at full size, gone over many times, beside one solid mark.', CU + 'SOUNDINGS.jpg', [768, 1000], 0, CUP],
+    ['Pewter Wings, Golden Horns, Stone Veils', 'John Hejduk, 1997', 'His whole cast of figures as black cut-outs, scattered edge to edge.', CU + 'Pewter%20Wings.jpg', [698, 1000], 0, CUP],
+    ['Práce', 'John Hejduk, 1991', 'A chalk-white figure on black, drawn in a few fat strokes. The closest to your sketches in its line.', 'https://bookshop.aaschool.ac.uk/wp-content/uploads/2025/05/Hejduk_PRACE.jpg', [600, 726], 0, 'https://bookshop.aaschool.ac.uk/?p=22370'],
+    ['The Last Notebook', 'Louis Kahn, facsimile, 2024', 'The dark marks are ink blots from the notebook he carried, so the cover shows it was used.', LM + '2026-10/Louis%20Kahn_The%20Last%20Notebook_Cover.png', [500, 805], 0, LP + 'louis-i-kahn-last-notebook', 1],
+    ['The Notebooks and Drawings', 'Louis Kahn, 1962; facsimile 2022', 'One of his line drawings crosses both books. There is no title on the front.', 'https://yale-press-us.imgix.net/covers/9780300263848.jpg', [1000, 973], 0, 'https://yalebooks.yale.edu/book/9780300263848/notebooks-and-drawings-louis-i-kahn'],
+    ['Sketches, Drawings, and Architecture', 'Tadao Ando, 2025', 'A quick scribble inside a box, straight on blue. It looks as if it took ten seconds.', 'https://taschen.makaira.media/taschen/image/upload/f_webp,w_1200/v1757665768/products-live/2830920ee4e7147262d576f05a3359b2.png', [1200, 1405], 0, 'https://www.taschen.com/en/books/architecture-design/08025/tadao-ando-sketches-drawings-and-architecture/', 1],
+    ['Notes in Hand', 'Claes Oldenburg, 1971', 'A pocket book of his notebook pages. A stencil, a spray can and his initials are the whole cover.', OL(8148414), [355, 499], 0, OW('OL959958W')],
+    ['Raw Notes', 'Claes Oldenburg, 1973', 'One black shape, a man in profile, fills the board. You can read it from across a room.', OL(1670178), [346, 500], 0, OW('OL959962W')],
+    ['reConnaître', 'Vera Molnár, 2001', 'One short stroke repeated by a rule, and the turn of each stroke is the drawing.', OL(3120740), [302, 475], 0, OW('OL9970047W')]
+  ]],
+  ['One brush, one shape', 'Same way of working as the six sketches.', [
+    ['The New Book / A Book of Torture', 'Roy Kuhlman, 1961', 'Wide strokes piled in the lower half, with small type left calm above.', PR + '2025/11/Screen-Shot-2025-11-03-at-1.49.19-PM.png', [1398, 2112], 0, KU],
+    ['The Apple', 'Roy Kuhlman, 1961', 'A few round black shapes and a lot of empty paper.', PR + '2012/07/2a34d8_cd3403c85d234564964979c46c26aeadmv2.jpg', [492, 719], 0, 'https://www.printmag.com/daily-heller/remembering-roy-kuhlman/'],
+    ['Four Plays', 'Grove Press, 1958', 'A black 4 with stripes wiped through it: a filled shape with something left open.', OL(6623374), [333, 500], 0, OW('OL674677W')],
+    ['Last Exit to Brooklyn', 'Roy Kuhlman, 1964', 'The title is the drawing. Every letter is cut by hand and packed into the board.', PR + '2025/11/Screen-Shot-2025-11-03-at-1.51.20-PM.png', [1380, 1792], 0, KU],
+    ['Jazz: Its Evolution and Essence', 'Roy Kuhlman, for Grove Press', 'Three rings, each one turn of a dry brush, light on black. The last one runs off the page.', PR + '2025/11/Screen-Shot-2025-11-03-at-1.44.50-PM.png', [1278, 1716], 0, KU],
+    ['The Quare Fellow', 'Roy Kuhlman, for Grove Press', 'Prison bars painted right over the title. The drawing explains the play.', PR + '2025/11/Screen-Shot-2025-11-03-at-1.47.15-PM.png', [1252, 1810], 0, KU],
+    ['Ko, or A Season on Earth', 'Grove Press, 1959', 'Fat black letters that will not sit in line, on four flat bands.', OL(10589694), [337, 500], 0, OW('OL31265W')],
+    ['Hans Richter', 'Willem Sandberg, 1961', 'One red brush figure above a brushed signature, on rough grey stock.', 'https://designreviewed.com/wp-content/uploads/2021/01/hans-richter-1024x1024.jpg', [1024, 1024], [.25, .13, .766, .838], 'https://designreviewed.com/artefacts/hans-richter-stedelijk-museum-amsterdam-1961'],
+    ['The Shape of Content', 'Ben Shahn, 1957', 'Dry black brush for the drawing, and red hand-cut letters for the title.', OL(6562194), [337, 500], 0, OW('OL4725905W')],
+    ['The Rising Gorge', 'Ben Shahn, 1961', 'A flat red shape first, then the line drawn on top without following its edge.', 'https://images.squarespace-cdn.com/content/v1/516351c0e4b032c4bb392b81/1398785043278-DF7FJ4Z9DRL9GGSED2FG/shahn.jpg', [0, 0], 0, 'https://stephanie-birdsong.squarespace.com/blog/2013/4/20/ben-shahn'],
+    ['Le Poème de l’angle droit', 'Le Corbusier, 1955', 'The title is cut out of the coloured shapes, so the letters and the picture are one thing.', 'https://www.fondationlecorbusier.fr/wp-content/uploads/2022/04/work-book-le-poeme-de-angle-droit.jpg', [0, 0], 0, 'https://fondationlecorbusier.fr/oeuvre-architecture/ouvrages/le-poeme-de-langle-droit/'],
+    ['The Decisive Moment', 'Henri Matisse, 1952', 'Cut paper with air round every piece. It runs across the front and the back.', OL(15278597), [297, 400], 0, OW('OL513975W')],
+    ['Verve, no. 13', 'Henri Matisse, 1945', 'One pale figure cut from a dark band, with one red mark on it.', 'https://1.api.artsmia.org/800/32653.jpg', [592, 800], 0, 'https://collections.artsmia.org/art/32653'],
+    ['Paterson', 'Alvin Lustig, 1948', 'Six blocks, each with its own texture. Your six projects could sit like this.', 'https://images.collection.cooperhewitt.org/39726_9d057abbb6f2fa49_b.jpg', [717, 1024], 0, 'https://www.cooperhewitt.org/2017/08/01/cover-art-cubism/'],
+    ['Jacob’s Room', 'Vanessa Bell, 1922', 'Title, drawing and frame made by one hand with one brush.', 'https://eyeondesign.aiga.org/wp-content/uploads/2022/04/JacobsRoom_1200x750.jpg', [1200, 750], [.333, .075, .667, .93], 'https://eyeondesign.aiga.org/the-sisterly-collusion-behind-vanessa-bells-book-covers-for-virginia-woolf/'],
+    ['The Memorial', 'John Banting, 1932', 'One blue ink on brown paper. The tree joins the two faces.', 'https://library.vicu.utoronto.ca/exhibitions/bloomsbury/covers/hogarth/memorial.jpg', [300, 439], 0, 'https://library.vicu.utoronto.ca/exhibitions/bloomsbury/covers/hogarth/memorial.htm']
+  ]],
+  ['On cloth and board', 'What a mark does on a material like yours.', [
+    ['Kōgei, no. 1', 'Keisuke Serizawa, 1931', 'Navy cloth, with the title and marks stencilled in pale colour. Your materials, ninety-five years earlier.', 'https://wrqc9vvfhu8e.global.ssl.fastly.net/images/migration/2016/08/1787c390aadddd5d1d5514748da588b4.jpg', [640, 820], 0, 'https://www.fashion-headline.com/article/9533/98904'],
+    ['Sketchbook No. 76', 'Eduardo Souto de Moura, 2012', 'Blue boards and one small label. It looks like a notebook first and a book second.', LM + '2023-01/eduardo-souto-de-moura-sketchbook-no-76.png', [0, 0], 0, LP + 'sketchbook-no-76', 1],
+    ['Imagining the House', 'Wang Shu, 2012', 'The visible stitching is the decoration.', LM + '2023-01/wang-shu-imagining-the-house.png', [0, 0], 0, LP + 'wang-shu-imagining-house', 1],
+    ['Sketchbook', 'Sou Fujimoto, 2012', 'A plain black sketchbook with its title pressed in. Everything the reader needs to know is on the band.', LM + '2023-01/sou-fujimoto-sketchbook.png', [0, 0], 0, LP + 'sou-fujimoto-sketchbook', 1],
+    ['Scale', 'Steven Holl, 2012', 'The title is pressed in without ink. You find it when the light moves.', LM + '2023-01/steven-holl-scale.png', [0, 0], 0, LP + 'steven-holl-scale', 1],
+    ['Berlin Night', 'John Hejduk, designed by Piet Gerards, 1993', 'Open this one large. All his figures are pressed into the board with no ink, so only the light draws them.', CU + 'berlin%20night.jpg', [800, 596], 0, CUP],
+    ['Yoru no e (Night Pictures)', 'Samiro Yunoki, 2019', 'A face made of three scraps of cloth on black, with a lot of dark left round it.', 'https://chikumashobo.co.jp/docs/images/book/big/9784480804877.jpg', [0, 0], 0, 'https://chikumashobo.co.jp/product/9784480804877/'],
+    ['Book-cover designs', 'Keisuke Serizawa, about 1971–73', 'Huge characters used as shapes, stencilled across a whole wrapper.', 'https://web.sas.upenn.edu/eastasianbooks/files/2018/04/IMG-6413-1wz0ivl.jpg', [0, 0], 0, 'https://web.sas.upenn.edu/eastasianbooks/?p=97']
+  ]],
+  ['Made in the last two years', 'To see how this looks today.', [
+    ['A Room Above a Shop', 'Tom Etherington, 2025', 'Two shapes that almost touch. The gap between them is the idea.', OL(15567883), [500, 775], 0, L25],
+    ['Mare', 'Na Kim, 2026', 'The M grows a mane, so the title is also the drawing.', BS + '9780374617707.jpg?width=640', [640, 980], 0, L26],
+    ['Paying Attention', 'Bonnie Briant, art by Paul Chan, 2026', 'Black ink on coloured paper, and one small line of type.', BS + '9781644231746.jpg?width=640', [640, 940], 0, L26],
+    ['Lolita', 'Na Kim, 2025', 'Two soft washes and brushed letters, with most of the cover empty.', 'https://images.penguinrandomhouse.com/cover/9780679723165', [0, 0], 0, 'https://kottke.org/25/07/gorgeous-new-covers-for-nabokov-by-na-kim'],
+    ['Mothers and Sons', 'Keith Hayes, 2026', 'Two circles overlap, and the overlap changes colour.', BS + '9780316574723.jpg?width=640', [640, 960], 0, L26],
+    ['Unfit', 'Erik Carter, 2025', 'Crayon scribbled across the whole cover, with type outlined on top so it can still be read.', 'https://cdn.sanity.io/images/p34gzxcg/production/af1d122a00a00548183ea74e28448243162f7642-6225x9600.jpg?auto=format&w=1000', [648, 1000], 0, L25]
+  ]]
+];
+var WAYS = [
+  ['One brushed shape', ['Vladivostok', 'Raw Notes', 'The Apple', 'Paying Attention'], 'A single filled shape in paper colour, large on the cloth, with something left open in it. The same rule as your sketches.'],
+  ['Six marks, pressed in', ['Berlin Night', 'Scale', 'Kōgei, no. 1'], 'One mark for each project, taken from its sketch and pressed into the cloth with no ink. The cursor is already the lamp on your homepage, so moving it would bring them out.'],
+  ['A title made by hand', ['Four Plays', 'Last Exit to Brooklyn', 'Le Poème de l’angle droit', 'Mare'], '“Field Notebook” cut or brushed, large enough to be the picture.'],
+  ['A cover that was used', ['The Last Notebook', 'Sketches, Drawings, and Architecture', 'Sketchbook No. 76'], 'Almost nothing: a label, or a scribble and a few ink marks, as if you had just put it down.']
+];
+var n = 0, NO = {}, root = document.getElementById('shelves'), dlg = document.getElementById('d');
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+function pic(b) {
+  var p = el('div', 'pic' + (b[7] ? ' bare' : '')), i = el('img'), c = b[5] || [0, 0, 1, 1], w = c[2] - c[0], h = c[3] - c[1];
+  function shape(W, H) { var r = W * w / (H * h); p.style.setProperty('--r', r); p.style.setProperty('--n', r); }
+  shape(b[4][0] || 3, b[4][1] || 4);
+  i.alt = 'Cover of ' + b[0] + ', ' + b[1]; i.referrerPolicy = 'no-referrer';
+  i.style.width = 100 / w + '%'; i.style.left = -100 * c[0] / w + '%'; i.style.top = -100 * c[1] / h + '%';
+  i.onload = function () { shape(i.naturalWidth, i.naturalHeight); };
+  i.onerror = function () { p.className = 'pic'; i.remove(); p.appendChild(el('span', 'who', 'The picture did not load. Use the link below.')).style.cssText = 'position:absolute;inset:auto 12px 12px'; };
+  i.src = b[3]; p.appendChild(i); return p;
+}
+function show(b) {
+  dlg.querySelector('.stage').replaceChildren(pic(b)); dlg.querySelector('b').textContent = b[0]; dlg.querySelector('footer .who').textContent = b[1]; dlg.showModal();
+}
+SHELVES.forEach(function (s) {
+  var sec = el('section'), shelf = el('div', 'shelf'); sec.append(el('h2', '', s[0]), el('p', '', s[1]), shelf);
+  s[2].forEach(function (b) {
+    var it = el('article', 'item'), k = el('button', 'look'), who = el('p', 'who'), a = el('a', '', 'Source'); n++; NO[b[0]] = n;
+    k.type = 'button'; k.setAttribute('aria-label', 'See ' + b[0] + ' large'); k.append(pic(b)); k.onclick = function () { show(b); };
+    a.href = b[6]; a.target = '_blank'; a.rel = 'noreferrer'; who.append(b[1] + ' · ', a);
+    it.append(k, el('div', 'no', (n < 10 ? '0' : '') + n), el('h3', '', b[0]), who, el('p', '', b[2])); shelf.append(it);
+  });
+  root.append(sec);
+});
+WAYS.forEach(function (w) { var d = el('div'); d.append(el('h3', '', w[0]), el('p', '', w[2]), el('p', 'who', 'After ' + w[1].map(function (t) { return NO[t]; }).join(', '))); document.getElementById('ways').append(d); });
+dlg.querySelector('.x').onclick = function () { dlg.close(); };
+dlg.querySelector('.stage').onclick = function () { dlg.close(); };
+</script>
+</body>
+</html>

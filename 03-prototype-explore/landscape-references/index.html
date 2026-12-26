@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fields to learn from</title>
+<style>
+@font-face { font-family: Fraunces; src: url(../works-sketchbook/chai-five/assets/fraunces-latin.woff2); font-weight: 100 900; }
+@font-face { font-family: Geist; src: url(../works-sketchbook/chai-five/assets/geist-latin.woff2); font-weight: 100 900; }
+:root { --ink: #16265e; --soft: #2a3a7a; --line: rgba(22, 38, 94, .2); --paper: #f4f1ea; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 350 16px/24px Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1400px; margin: 0 auto; padding: 60px 60px 120px; }
+header { display: grid; grid-template-columns: 1fr 250px; gap: 60px; align-items: end; padding-bottom: 48px; }
+h1 { font: 350 clamp(48px, 6.4vw, 92px)/.95 Fraunces, Georgia, serif; letter-spacing: -.035em; max-width: 8em; text-wrap: balance; }
+header p { max-width: 33rem; margin-top: 24px; }
+header figure img { width: 100%; display: block; border-radius: 2px 8px 8px 2px; }
+section { border-top: 1px solid var(--line); padding: 24px 0 72px; }
+h2 { font: 360 24px/1.2 Geist, system-ui, sans-serif; letter-spacing: -.022em; }
+h2 + p { max-width: 33rem; margin-top: 8px; color: var(--soft); }
+.shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 32px; margin-top: 40px; }
+.item { display: flex; flex-direction: column; min-width: 0; }
+.look { all: unset; box-sizing: border-box; cursor: zoom-in; --tall: 330px; height: var(--tall); display: flex; align-items: flex-end; }
+.look:focus-visible, a:focus-visible, .x:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+.pic { position: relative; overflow: hidden; width: min(100%, calc(var(--tall) * var(--r))); aspect-ratio: var(--r); box-shadow: 0 1px 2px rgba(22, 38, 94, .18), 0 10px 24px -10px rgba(22, 38, 94, .35); background: #e4decf; }
+.pic img { position: absolute; display: block; max-width: none; }
+.no { font: 400 12px/16px var(--mono); letter-spacing: .06em; margin-top: 16px; }
+.item h3 { font: 500 16px/22px Geist, system-ui, sans-serif; margin-top: 4px; }
+.who, .item .who { font: 400 12px/18px var(--mono); color: var(--soft); margin-top: 4px; }
+.item p { font-size: 15px; line-height: 22px; margin-top: 8px; max-width: 27em; }
+.item .who { max-width: none; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+a:hover { text-decoration-color: currentColor; }
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; margin-top: 32px; }
+.ways h3 { font: 360 22px/1.2 Geist, system-ui, sans-serif; letter-spacing: -.022em; }
+.ways p { margin-top: 8px; font-size: 15px; line-height: 22px; max-width: 27em; }
+.ways .who { font-size: 12px; line-height: 18px; }
+dialog { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--paper); color: var(--ink); }
+.big { height: 100%; display: grid; grid-template-rows: 1fr auto; padding: 40px 60px 28px; gap: 20px; }
+.big .stage { min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; container-type: size; cursor: zoom-out; }
+.big .pic { width: min(100cqw, 100cqh * var(--n)); }
+.big footer { display: flex; justify-content: space-between; gap: 32px; align-items: baseline; }
+.big footer p { max-width: 60rem; }
+.x { all: unset; cursor: pointer; font: 400 12px/16px var(--mono); padding: 12px 0; white-space: nowrap; }
+@media (max-width: 1100px) { .shelf, .ways { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) { main { padding: 32px 24px 80px; } header { grid-template-columns: 1fr; } header figure { width: 200px; } .shelf, .ways { grid-template-columns: 1fr; gap: 40px; } .look { height: auto; } .big { padding: 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Fields to learn from</h1>
+      <p>Forty-two works near your cover in feeling. In most of them one small mark is repeated until it is a field. Each has a number, so you can tell me “more like 1 and 15”. Click one to see it large.</p>
+    </div>
+    <figure><img src="assets/now.jpg" alt="Your cover now: navy cloth, the words Field Notebook and 2024–2026, and a field of paper-coloured strokes below"><p class="who" style="margin-top:12px">Your cover now</p></figure>
+  </header>
+  <div id="shelves"></div>
+  <section>
+    <h2>Six ways these could change your grass</h2>
+    <p>All six keep the navy cloth, the words and the way the grass follows your hand.</p>
+    <div class="ways" id="ways"></div>
+  </section>
+</main>
+<dialog id="d" aria-label="Picture, large"><div class="big"><div class="stage"></div><footer><p><b></b> <span class="who"></span></p><button class="x">Close (Esc)</button></footer></div></dialog>
+<script>
+// One work: [title, who and when, where it is, what to learn, picture, [its size], the part shown (fractions: left, top, right, bottom) or 0, source page]
+// Every picture is linked from its museum, gallery or studio. Nothing is copied into this folder.
+var PO = 'https://www.centrepompidou.fr/media/picture/', NG = 'https://api.nga.gov/iiif/', NS = '/full/!800,800/0/default.jpg', MI = 'https://iiif.micr.io/';
+var MO = function (id, sha) { return 'https://www.moma.org/media/' + id + '.jpg?sha=' + sha; }, MP = 'https://www.moma.org/collection/works/';
+var ME = 'https://images.metmuseum.org/CRDImages/', MT = 'https://www.metmuseum.org/art/collection/search/', CO = 'https://commons.wikimedia.org/wiki/';
+var NV = 'https://content.ngv.vic.gov.au/retrieve.php?type=image&size=xl&vernonID=', TA = 'https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/';
+var SHELVES = [
+  ['One stroke makes the field', 'Dufy and Van Gogh. These are the closest to your cover.', [
+    ['Champ de blé et train à vapeur', 'Raoul Dufy, 1932', 'Centre Pompidou', 'The same ear of wheat again and again, large in front and only a dot at the back. This is your cover’s rule.', PO + '7e/6c/7e6cff688aa199558545db18439181cc/thumb_large.jpg', [800, 606], 0, 'https://www.centrepompidou.fr/en/ressources/oeuvre/cKaEzr'],
+    ['Champ de blé', 'Raoul Dufy, about 1933–35', 'Centre Pompidou', 'Loose short strokes under a dark line of trees. The trees tell you how far the field goes.', PO + '9a/9b/9a9b51fc9d6258ea964fa661b037a14a/thumb_large.jpg', [800, 615], 0, 'https://www.centrepompidou.fr/fr/ressources/oeuvre/cKaX54'],
+    ['Les Blés', 'Raoul Dufy, about 1930', 'Centre Pompidou', 'Half the field is drawn and half is only a wash. You still see one field.', PO + '78/5c/785c6ba1c0f509d5374a42982c5bd726/thumb_large.jpg', [800, 557], 0, 'https://www.centrepompidou.fr/en/ressources/oeuvre/c4jBA7'],
+    ['Harvest–The Plain of La Crau', 'Vincent van Gogh, 1888', 'National Gallery of Art', 'Dots for the sky, dashes for the stubble, hatching for the hay. Each strip of land has its own mark.', NG + '3a35fb1a-b885-462c-9274-631f14761780' + NS, [800, 615], 0, 'https://www.nga.gov/artworks/76218-harvest-plain-la-crau'],
+    ['The Harvest', 'Vincent van Gogh, 1888', 'National Gallery of Art', 'Wide gaps between the dashes in front, a tight band of standing wheat behind. The paper between the strokes is part of the field.', NG + '08cc5a56-75b6-4641-ab4a-a9ececf5acf8' + NS, [611, 800], 0, 'https://www.nga.gov/artworks/66492-harvest'],
+    ['View of Arles from Montmajour', 'Vincent van Gogh, 1888', 'Nasjonalmuseet, Oslo', 'The grass in front grows in clumps that fan out from a root. Further off it flattens into lines.', 'https://ms01.nasjonalmuseet.no/iip/?iiif=/tif/NG.K_H.B.00068_PUBLISERING.tif/full/1200,/0/default.jpg', [1200, 975], 0, 'https://www.nasjonalmuseet.no/en/collection/object/NG.K_H.B.00068'],
+    ['The Rock of Montmajour with Pine Trees', 'Vincent van Gogh, 1888', 'Van Gogh Museum', 'Grass, rock and pine in one ink. Only the length and the direction of the stroke tell them apart.', MI + 'jThsE/full/1280%2C/0/default.jpg', [1280, 1031], 0, 'https://www.vangoghmuseum.nl/en/collection/d0344V1962'],
+    ['Enclosed Wheat Field with Sun and Cloud', 'Vincent van Gogh, 1889', 'Kröller-Müller Museum', 'Inside the wall the strokes turn in patches, the way a gust crosses wheat.', MI + 'mwYHLu/full/1280%2C/0/default.jpg', [1200, 1013], 0, 'https://www.krollermuller.nl/en/collection/vincent-van-gogh-enclosed-wheat-field-with-sun-and-cloud-km-125-482'],
+    ['Street in Saintes-Maries-de-la-Mer', 'Vincent van Gogh, 1888', 'The Met', 'Thatch, path and bushes each get their own stroke, like letters in an alphabet.', ME + 'dp/web-large/DP108504.jpg', [599, 461], 0, MT + '336318']
+  ]],
+  ['Grass and wind', 'How a blade bends, and how you can tell there is wind.', [
+    ['The Large Piece of Turf', 'Albrecht Dürer, 1503', 'Albertina, on Wikimedia', 'Your eye is down at the ground. Each blade stands against empty paper, so you could count them.', CO + 'Special:FilePath/Albrecht_D%C3%BCrer_-_The_Large_Piece_of_Turf,_1503_-_Google_Art_Project.jpg?width=960', [960, 1233], 0, CO + 'Category:Great_Piece_of_Turf_by_Albrecht_D%C3%BCrer'],
+    ['Susuki Grass', 'Japan, about 1525', 'Cleveland Museum of Art', 'One curved blade, repeated across six panels, with no ground and no horizon.', 'https://openaccess-cdn.clevelandart.org/1984.43.1/1984.43.1_web.jpg', [900, 420], [.018, .035, .982, .965], 'https://www.clevelandart.org/art/1984.43'],
+    ['Flowering Plants of Summer and Autumn', 'Sakai Hōitsu, about 1821', 'Tokyo National Museum, on Wikipedia', 'Long blades spring from a few roots and bend under their own weight. The rest of the silver is left empty.', CO + 'Special:FilePath/Summer_and_Autumn_Flower_Plants_(right).jpg?width=1280', [1102, 994], 0, 'https://en.wikipedia.org/wiki/Flowering_Plants_of_Summer_and_Autumn'],
+    ['Ejiri in Suruga Province', 'Katsushika Hokusai, about 1830–32', 'The Met', 'You see the wind only by what it bends and what it carries off.', ME + 'as/web-large/DP141046.jpg', [599, 401], 0, MT + '55735'],
+    ['The Tale of the Princess Kaguya', 'Isao Takahata, 2013', 'Studio Ghibli', 'A film drawn by hand. Here the grass is a few rough charcoal strokes, darkest where she has fallen.', 'https://www.ghibli.jp/gallery/kaguyahime030.jpg', [1920, 1038], 0, 'https://www.ghibli.jp/works/kaguyahime/'],
+    ['Blue-joint grass, Sept. 11 2004', 'Susan Hartnett, 2004', 'Zeno X Gallery', 'Each blade is one pull of charcoal: thin, thick, thin. The title is the kind of grass and the day.', 'https://assets.zeno-x.com/fmdata/2044730013238678404535551188383186804542012859574307975909/thumbnail_medium/182f4525-de15-4520-bde3-9bf9c62d63b9.jpg', [500, 376], 0, 'https://zeno-x.com/exhibitions/susan-hartnett-susan-hartnett/'],
+    ['Black Grass', 'Fleur van Dodewaard, 2024', 'Kröller-Müller Museum', 'Fat ink strokes, packed until almost no paper is left. The closest to your cover in its touch.', MI + 'BMzCaT/full/1280%2C/0/default.jpg', [800, 904], 0, 'https://www.krollermuller.nl/en/collection/fleur-van-dodewaard-black-grass-km-134-995'],
+    ['Grass 2', 'Alex Katz, 2016', 'Richard Gray Gallery', 'Wide, fast green strokes on flat yellow. It paints the light on the grass and leaves the blades out.', 'https://static-assets.artlogic.net/w_780,h_780,c_limit/exhibit-e/5761760584184e24248b4568/717024229931ee240ea9f3b617f6e6ba.jpeg', [780, 545], 0, 'https://richardgraygallery.com/exhibitions/alex-katz7'],
+    ['Untitled (Leaves)', 'Gloria Tamerre Petyarre, 2003', 'Art Gallery of South Australia', 'One leaf-shaped mark, over and over. The field moves because neighbours turn a little together.', 'https://thumbor.ixchosted.com/6L983MsyPc29vuJFj5W5YzMBI0c=/adaptive-fit-in/1200x1200/filters:format(webp)/https://agsa-prod.s3.amazonaws.com/media/dd/images/91262-WR-20155G123.312f3b6.jpg', [820, 1200], 0, 'https://www.agsa.sa.gov.au/collection-publications/collection/works/untitled-leaves/36109/']
+  ]],
+  ['Rows to the horizon', 'How a flat page gets deep.', [
+    ['Dune Landscape near Haarlem', 'Hendrick Goltzius, 1603', 'Museum Boijmans Van Beuningen', 'The land is thin bands of small marks, and the sky is plain paper. The sky gets half the sheet.', CO + 'Special:FilePath/Hendrick_Goltzius_-_Duinlandschap_bij_Haarlem.jpg?width=1280', [1280, 773], 0, 'https://www.boijmans.nl/en/collection/artworks/57840/dune-landscape-near-haarlem'],
+    ['The Valley Thick with Corn (detail)', 'Samuel Palmer, 1825', 'Ashmolean Museum', 'Corn drawn stalk by stalk, and a valley packed to the top. The moon is the one calm place.', 'https://ashmolean.org/sites/default/files/ashmolean/images/media/wa_1941_103-b-sm.jpg', [640, 400], 0, 'https://ashmolean.org/node/207216'],
+    ['Field Landscape', 'Egon Schiele, 1914', 'Leopold Museum', 'Each field is a patch of lines with its own direction. The bottom of the sheet stays empty.', 'https://onlinecollection.leopoldmuseum.org/images/web-lm-01396-default.jpg', [992, 638], 0, 'https://onlinecollection.leopoldmuseum.org/en/object/1536-field-landscape'],
+    ['Hill in Jersey', 'Wanda Gág, 1927', 'Princeton University Art Museum', 'The strokes follow the ground, so you can feel each hill turn.', 'https://media.artmuseum.princeton.edu/iiif/3/collection/INV31704/full/800,/0/default.jpg', [800, 625], 0, 'https://artmuseum.princeton.edu/art/collections/objects/3843'],
+    ['July Fifteenth', 'Grant Wood, 1938', 'Smithsonian American Art Museum', 'Round hills step back one behind another, each with a finer texture than the one in front.', 'https://ids.si.edu/ids/deliveryService?id=SAAM-1979.98.254_1&max=960', [960, 743], 0, 'https://americanart.si.edu/node/37041'],
+    ['The Vale of the White Horse', 'Eric Ravilious, about 1939', 'Tate', 'Dry strokes side by side over a pale wash, so the grass looks light and thin.', TA + '.width-600_LT24dsM.jpg', [600, 484], 0, 'https://www.tate.org.uk/art/artworks/ravilious-the-vale-of-the-white-horse-n05164'],
+    ['The Long Man of Wilmington', 'Eric Ravilious, 1939', 'V&A', 'Long grass in front, almost none on the hill behind. The fence gives you the scale.', 'https://framemark.vam.ac.uk/collections/2006AK9767/full/!800,/0/default.jpg', [800, 664], 0, 'https://collections.vam.ac.uk/item/O16431/'],
+    ['You Yangs landscape I', 'Fred Williams, 1963', 'National Gallery of Victoria', 'The dabs are loose near you and crowd together far off. The horizon sits very high.', NV + '56930', [694, 530], [0, 0, 1, .955], 'https://ngv.vic.gov.au/explore/collection/work/56930'],
+    ['You Yangs landscape number 1', 'Fred Williams, 1963–64', 'National Gallery of Victoria', 'The same country with no horizon at all. The marks alone say land.', NV + '61676', [694, 635], 0, 'https://ngv.vic.gov.au/explore/collection/work/61676']
+  ]],
+  ['Fields that keep a rule', 'One mark, one rule, a whole surface. Most of these are not pictures of grass.', [
+    ['Pastorale (Rhythms)', 'Paul Klee, 1927', 'MoMA', 'A landscape written like a page: rows of small signs, with one strip of blue at the top.', MO('W1siZiIsIjE1MTA0NiJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ', 'fc9348fa9d23d88e'), [768, 1024], 0, MP + '79012'],
+    ['Pier and Ocean 5', 'Piet Mondrian, 1915', 'MoMA', 'The sea in upright and level dashes. Only their length and spacing change.', MO('W1siZiIsIjI0MjMyMiJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ', '503eab0207e31502'), [2000, 1577], 0, MP + '33419'],
+    ['Untitled', 'Agnes Martin, 1960', 'MoMA', 'Ruled lines that stop where they like. The uneven edge is where you see the hand.', MO('W1siZiIsIjk3MTgyIl0sWyJwIiwiY29udmVydCIsIi1xdWFsaXR5IDkwIC1yZXNpemUgMjAwMHgyMDAwXHUwMDNlIl1d', '805bfbec4f79a3ca'), [2000, 1963], 0, MP + '34006'],
+    ['From Line', 'Lee Ufan, 1974', 'MoMA', 'A brush loaded once and pulled down until it runs dry. The fading is the picture.', MO('W1siZiIsIjI3OTAwMCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ', '741f5ef49d952828'), [2000, 1602], 0, MP + '136184'],
+    ['Untitled (Ocean)', 'Vija Celmins, 1970', 'MoMA', 'Pencil waves with no horizon and no shore. They get smaller toward the top, and that is enough for distance.', MO('W1siZiIsIjIxMjIyNiJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ', 'a99a7c6b2d689cc4'), [2000, 1466], 0, MP + '37431'],
+    ['Untitled (Irregular Desert)', 'Vija Celmins, 1973', 'MoMA', 'Every stone gets the same care, near or far. Nothing in the field is the subject.', MO('W1siZiIsIjE4MzU2NCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ', 'ba6637a595d436bc'), [2000, 1599], 0, MP + '100217'],
+    ['Untitled', 'Henri Michaux, 1960', 'MoMA', 'Hundreds of quick ink marks, no two the same. It could be a crowd, a field or writing.', MO('W1siZiIsIjE0OTgwMCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ', '31b587ed8459a77b'), [2000, 1408], 0, MP + '33256'],
+    ['Hamonshū', 'Mori Yūzan, 1903', 'Public Domain Review', 'A pattern book for craftsmen. It draws one thing, a wave, in many different line rules.', 'https://images.pdimagearchive.org/collections/hamonshu-a-japanese-book-of-wave-and-ripple-designs-1903/43994125164_f5915fca91_o.jpg?width=1000', [1000, 717], 0, 'https://publicdomainreview.org/collections/hamonshu-a-japanese-book-of-wave-and-ripple-designs-1903/'],
+    ['Wild Grass XII', 'Hung Fai, 2017', 'INKstudio', 'Fine ink marks build up bands across four tall sheets. Called grass, it looks as much like water.', 'https://static-assets.artlogic.net/w_1600,h_1600,c_limit,f_auto,fl_lossy,q_auto/artlogicstorage/inkstudio/images/view/3973cf3b17b68aa24cf52a2a6b7afd63j.jpg', [1600, 741], 0, 'https://www.inkstudio.com.cn/artworks/2251-hung-fai-wild-grass-xii-2017/']
+  ]],
+  ['Almost nothing', 'How little a landscape needs.', [
+    ['Pine Trees (right screen)', 'Hasegawa Tōhaku, late 1500s', 'Tokyo National Museum, on Wikimedia', 'A few trees, some dark and some nearly gone. The empty paper does the work of the mist.', CO + 'Special:FilePath/Hasegawa_Tohaku_-_Pine_Trees_(Sh%C5%8Drin-zu_by%C5%8Dbu)_-_right_hand_screen.jpg?width=1280', [1280, 599], 0, CO + 'File:Hasegawa_Tohaku_-_Pine_Trees_(Sh%C5%8Drin-zu_by%C5%8Dbu)_-_right_hand_screen.jpg'],
+    ['Autumn Evening with Full Moon on Musashino Plain', 'Japan, early 1600s', 'Cleveland Museum of Art', 'All the grass is in one low band. The rest is plain gold sky.', 'https://openaccess-cdn.clevelandart.org/2000.4.1/2000.4.1_web.jpg', [900, 442], 0, 'https://www.clevelandart.org/art/2000.4.1'],
+    ['End of the Harvest', 'Charles Angrand, about 1892–1905', 'Cleveland Museum of Art', 'Charcoal that catches only the ridges of the paper. The field is light and a few shadows.', 'https://openaccess-cdn.clevelandart.org/1999.49/1999.49_web.jpg', [900, 685], 0, 'https://www.clevelandart.org/art/1999.49'],
+    ['Three Landscapes', 'Saul Steinberg, 1974', 'National Gallery of Art', 'A horizon and some tiny figures are enough to make a place.', NG + 'e5862d8f-bcaf-4a5e-90cd-f1982cc308f4' + NS, [800, 593], 0, 'https://www.nga.gov/artworks/207845-three-landscapes'],
+    ['Dune and Bushes', 'Milton Avery, 1958', 'MoMA', 'The grass is a few thin tufts, set far apart on white. The gaps make it a dune.', MO('W1siZiIsIjI0ODY2NiJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ', '03eb5bf0f543ec97'), [2000, 1464], 0, MP + '35088'],
+    ['A Line Made by Walking', 'Richard Long, 1967', 'Tate', 'He walked up and down the grass until it showed a line, then took this picture.', TA + '.width-600_cP2eSRz.jpg', [600, 729], 0, 'https://www.tate.org.uk/art/artworks/long-a-line-made-by-walking-p07149']
+  ]]
+];
+// Each points at works by number of shelf and place on it, because two works share a title.
+var WAYS = [
+  ['Ears on the front rows', [[0, 0], [0, 2]], 'The nearest strokes become ears of wheat, and the far ones stay plain dashes. You would find the detail only when you come close.'],
+  ['Blades that swell', [[1, 2], [1, 5], [3, 3]], 'Each stroke starts thin, gets wide and ends thin, with a bend in it. Softer and more like grass than the straight brush mark it is now.'],
+  ['Wind in patches', [[0, 7], [1, 8]], 'Neighbours lean together, so you can see where a gust is, even when nothing moves.'],
+  ['A path that stays', [[1, 3], [4, 5]], 'Your cursor presses a line through the field, and the line closes slowly behind you.'],
+  ['Loose in front, tight behind', [[0, 4], [2, 0], [2, 7]], 'More cloth between the near strokes, and far rows so close that they turn into a horizon.'],
+  ['Less field, more cloth', [[1, 1], [4, 0], [4, 1]], 'One low band of grass along the bottom, and the navy cloth as the sky.']
+];
+var n = 0, NO = {}, root = document.getElementById('shelves'), dlg = document.getElementById('d');
+function two(v) { return (v < 10 ? '0' : '') + v; }
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+function pic(b, now) {
+  var p = el('div', 'pic'), i = el('img'), c = b[6] || [0, 0, 1, 1], w = c[2] - c[0], h = c[3] - c[1];
+  function shape(W, H) { var r = W * w / (H * h); p.style.setProperty('--r', r); p.style.setProperty('--n', r); }
+  shape(b[5][0], b[5][1]);
+  i.alt = b[0] + ', ' + b[1]; i.referrerPolicy = 'no-referrer'; i.loading = now ? 'eager' : 'lazy';
+  i.style.width = 100 / w + '%'; i.style.left = -100 * c[0] / w + '%'; i.style.top = -100 * c[1] / h + '%';
+  i.onload = function () { shape(i.naturalWidth, i.naturalHeight); };
+  i.onerror = function () { i.remove(); p.appendChild(el('span', 'who', 'The picture did not load. Use the link below.')).style.cssText = 'position:absolute;inset:auto 12px 12px'; };
+  i.src = b[4]; p.appendChild(i); return p;
+}
+function show(b, k) {
+  dlg.querySelector('.stage').replaceChildren(pic(b, 1)); dlg.querySelector('b').textContent = two(k) + '  ' + b[0]; dlg.querySelector('footer .who').textContent = b[1] + ' · ' + b[2]; dlg.showModal();
+}
+SHELVES.forEach(function (s, si) {
+  var sec = el('section'), shelf = el('div', 'shelf'); sec.append(el('h2', '', s[0]), el('p', '', s[1]), shelf);
+  s[2].forEach(function (b, bi) {
+    var it = el('article', 'item'), k = el('button', 'look'), who = el('p', 'who'), a = el('a', '', b[2]), num = ++n; NO[si + ',' + bi] = num;
+    k.type = 'button'; k.setAttribute('aria-label', 'See ' + b[0] + ' large'); k.append(pic(b)); k.onclick = function () { show(b, num); };
+    a.href = b[7]; a.target = '_blank'; a.rel = 'noreferrer'; who.append(b[1] + ' · ', a);
+    it.append(k, el('div', 'no', two(num)), el('h3', '', b[0]), who, el('p', '', b[3])); shelf.append(it);
+  });
+  root.append(sec);
+});
+WAYS.forEach(function (w) { var d = el('div'); d.append(el('h3', '', w[0]), el('p', '', w[2]), el('p', 'who', 'After ' + w[1].map(function (t) { return two(NO[t]); }).join(', '))); document.getElementById('ways').append(d); });
+dlg.querySelector('.x').onclick = function () { dlg.close(); };
+dlg.querySelector('.stage').onclick = function () { dlg.close(); };
+</script>
+</body>
+</html>

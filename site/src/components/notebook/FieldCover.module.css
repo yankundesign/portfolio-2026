@@ -1,0 +1,62 @@
+/*
+ * FieldCover — the type is paper-coloured paint on navy cloth (#ebe6d9 ≈ 12.4:1
+ * on #142350). The canvas (WheatField) draws the cloth, the type and the field;
+ * the photograph and the words below are what stands there until it does. Sizes
+ * are in the board's own width, and match WORDS in wheatField.ts, and LEFT and
+ * RIGHT in wheatDrawing.ts.
+ */
+
+.board {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  color: #ebe6d9;
+}
+
+.photo,
+.board canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.photo {
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.title,
+.years {
+  position: absolute;
+  top: 16.4cqw;
+  font-family: var(--font-reading);
+  line-height: 0;
+  white-space: nowrap;
+}
+
+.title {
+  left: 15.1cqw;
+  font-size: 5.3cqw;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  transform: translateY(-0.34em);
+}
+
+.years {
+  right: 7.8cqw;
+  font-size: 3.6cqw;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  transform: translateY(-0.34em);
+}
+
+/* The canvas has all of it now. Left under the canvas, the photograph also makes
+ * the browser blend the two and scale the result, and the drawing goes soft. */
+.board[data-drawn] .photo,
+.board[data-drawn] .title,
+.board[data-drawn] .years {
+  visibility: hidden;
+}

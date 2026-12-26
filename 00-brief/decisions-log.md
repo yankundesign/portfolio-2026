@@ -4,6 +4,41 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-26 · The notebook's cover is a field of wheat (Wheat and train replaces Field)
+
+**Decision:** The Field Notebook's cover is a field of wheat with a train behind the hill, after Raoul Dufy's *Champ de blé et train à vapeur*. It replaces Field, chosen earlier the same day and never put live. The type, the margins, the cloth and the way it moves are Field's.
+
+- **The rule:** an ear has as many grains as can be seen from there: a dozen, then one, then a dot. There are no rows; a plant has more room the nearer it is, and its ear grows to where no other ear is.
+- **What moves:** the wheat bends, the butterfly goes to another ear, and the train runs while the cursor is on the cover. Left alone, the train stops where all of it can be seen.
+
+**How it was chosen:** Yankun picked five landscapes to learn from (one by Dufy, two by Van Gogh, one each by Lee Ufan and Steinberg). Of the covers made from them they took Wheat, asked for it without its wood (Open wheat), then for a version after a second Dufy, with a train or a house in the far back.
+
+**Rejected:** a denser field, which lost the simple feel of Open wheat; ears that hang in every direction; loose leaves.
+
+**Found on the way:** the photograph of the cloth, left under the canvas, made the whole cover softer than it should be. It is hidden once the cover is drawn.
+
+**Source:** `03-prototype-explore/notebook-covers/` (round four, `?v=23`); `site/src/interactions/wheatDrawing.ts`, `wheatField.ts`
+
+---
+
+## 2026-12-26 · The notebook's cover is a field (Field replaces Settle)
+
+**Decision:** The Field Notebook's cover is now a field of brush strokes under two lines of type, "Field Notebook" and "2024–2026". It replaces Settle (the damped spring line, "Selected work").
+
+- **The rule:** one stroke repeated in rows that step back to a horizon; a stroke is as tall and wide as it is near. Every row runs from the title's left edge to the years' right edge, so the space on both sides is even. The first row stands whole, as far from the bottom edge as from the right; it was cut off by the edge at first, and Yankun asked for all of it.
+- **It is grass:** each stroke is rooted and bends most at its tip. The cursor parts and presses it, and drags the air, so a gust runs on ahead and dies. With no cursor it is still.
+- **Clean corners:** the thin lines past the cover's corners on hover were the board's edge, drawn the full height of a board with rounded corners. It now stops where the corners begin. The spine, which showed as a small tab at the bottom left, is held back while the book is shut.
+
+**Why:** It shares the hand of the works page's sketches (one thick brush, after Hejduk) and says the notebook's name as a picture.
+
+**Rejected on the way:** three rounds of covers, among them One shape (it didn't read as a notebook at once), Standing, Shut, Spiral, Spread and Rings; and Field with stiff strokes, which moved like sticks.
+
+**Kept:** the spring line still closes the case studies (`SpringRule`), and the site's easing still comes from it.
+
+**Source:** `03-prototype-explore/notebook-covers/` (round three, Field; its code is now `src/grassField.ts` there)
+
+---
+
 ## 2026-12-25 · Works: the six sketches are drawn with one thick brush
 
 **Decision:** The pen and crayon sketches on `/works` are replaced by brush drawings, after John Hejduk. One thing on each cover is one filled shape, and what it says is left open in it. The rest is a few strokes of the same brush, and one colour taken from the cover. The bigger the filled shape, the thinner its ink, so no drawing outweighs the others.

@@ -226,6 +226,17 @@ export class NotebookEngine {
     cast.style.transform = `scaleX(${clamp(c + 0.35 * s)})`;
     this.el.shadowL?.style.setProperty('--left-shadow', String(Math.max(0, -c)));
     pages.style.opacity = p > 0.0005 || this.state !== 'closed' ? '1' : '0';
+    if (!pages.hasAttribute('data-flat')) this.halfSpread(p);
+  }
+
+  /**
+   * Under the cover there is only the right half of the spread. The spine stands
+   * a hair past the boards, top and bottom: it is held back while the cover is
+   * all but shut, or it shows as a tab under the cover's corner.
+   */
+  private halfSpread(p: number) {
+    const hold = 1 - clamp((p - 0.12) / 0.25), top = COVER_FACE.y * 100 * hold, foot = (1 - COVER_FACE.y - COVER_FACE.h) * 100 * hold;
+    if (this.el.pages) this.el.pages.style.clipPath = `inset(${top.toFixed(3)}% 0 ${foot.toFixed(3)}% 50%)`;
   }
 
   /**
@@ -254,7 +265,8 @@ export class NotebookEngine {
     this.measure();
     this.peekTo = 0; this.peekV = 0;
     this.setState('opening');
-    if (this.el.pages) { this.el.pages.style.opacity = '1'; this.el.pages.style.clipPath = 'inset(0 0 0 50%)'; }
+    if (this.el.pages) this.el.pages.style.opacity = '1';
+    this.halfSpread(this.p);
     if (this.reduced) {
       await this.fade(1, 0, 180);
       this.t = 1; this.setCover(1); this.render(); this.land();
@@ -283,7 +295,7 @@ export class NotebookEngine {
     this.el.pages?.removeAttribute('data-flat');
     await new Promise((r) => setTimeout(r, this.reduced ? 0 : LEFT_PAGE_LEAVES));
     if (this.el.cover) this.el.cover.style.visibility = 'visible';
-    if (this.el.pages) this.el.pages.style.clipPath = 'inset(0 0 0 50%)';
+    this.halfSpread(1);
     if (this.reduced) {
       await this.fade(1, 0, 180);
       this.t = 0; this.setCover(0); this.render();
