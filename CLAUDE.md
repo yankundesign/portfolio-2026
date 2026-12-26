@@ -19,13 +19,13 @@ Personal portfolio for Yankun, a senior product designer. The site is built arou
    - One sentence in the top right corner states a conviction about the work, in the cover title's italic: "A good tool goes quiet in the hand. I work until the AI does too." It is a belief, not a bio, and it never describes a product as hard or messy (a hiring manager reads that as their product). The cover says what the object is; nothing else on the page repeats it.
    - The notebook *is* the navigation: there is no nav bar.
 2. **Works** (`/works`): the same notebook, open.
-   - Six sketches, three to a page, after architects' sketchbooks: each is a pen drawing of its project's real cover with one patch of crayon, beside its title and one-line caption (`data/sketches.ts`; the pen is `#23326c`).
+   - Six sketches, three to a page, after architects' sketchbooks: each is its project's real cover drawn with one thick brush, after John Hejduk, beside its title and one-line caption (`data/sketches.ts`; the ink is `#23326c`). One thing on each cover is a filled shape, and what it says is left open in it; the bigger the shape, the thinner its ink. One colour, taken from the cover.
    - Pointing at one opens its row. The row takes height from the other two, a sheet of paper comes under it, the sketch is rubbed over with crayon until the cover itself is there, and the notes come in under the picture: the title, a summary and a facts line (`notes` in `data/projects.ts`). No figures.
    - The cursor is the label over a row (“Read →”, “Visit ↗”, “Open →”). Titles carry no arrows.
-   - The two pages are made together: when the cover comes down, the pen draws all six and their names come in. Until then both pages are bare paper.
+   - The two pages are made together: when the cover comes down, the brush draws all six and their names come in. Until then both pages are bare paper.
    - They are unmade together too: closing, an eraser goes over all six at once in three goes (360 ms), leaving bands and a grainy trace on the way, and the cover closes on bare paper.
    - The Playground's row holds the six cards on the cover's cloth; they are dealt when it opens, and the one under the cursor rises.
-   - This replaced the contents list, navy band and contact sheet in December 2026. The prototype is in `03-prototype-explore/works-sketchbook/` (Sketches).
+   - This replaced the contents list, navy band and contact sheet in December 2026. The prototypes are in `03-prototype-explore/works-sketchbook/` (Sketches; the brush is `brush-six/`, Lighter).
    - `/` and `/works` are one route, `HomeRoute`. The URL decides whether the book is open, and the book animates between the two.
    - On phones (≤ 900px) the works page is a single-column list.
 3. **Project detail** (`/works/:slug`, the case study): a vertical-scroll editorial layout, long-form and well paced.
@@ -183,7 +183,7 @@ When adding a new image:
     - `monographIndex.ts`: the homepage index (its strings, letters and ink), run from the pointer's frame loop.
     - `pluckedLine.ts`: a hairline that rings like a string when the cursor crosses it (the top rule and the index's rules).
     - `cursorLabel.ts`: labels that replace the cursor.
-    - `sketchPen.ts`, `sketchSheet.ts`, `sketchSpread.ts`, `sketchEraser.ts`: the works page's sketches (the pen and the paper's tooth; one drawing with its crayon and the rub to its cover; the six rows, their spring and the pointer; the eraser that unmakes them on close), via `useSketchSpread`.
+    - `sketchBrush.ts`, `sketchShapes.ts`, `sketchSheet.ts`, `sketchSpread.ts`, `sketchEraser.ts`: the works page's sketches (the brush and the paper's tooth; the shapes the drawings are cut from; one drawing and the rub to its cover; the six rows, their spring and the pointer; the eraser that unmakes them on close), via `useSketchSpread`.
     - `plateCarry.ts`: a row's picture carried into its case study's opening board, and the board carried home to it.
   - Hooks:
     - Pointer and selection: `useMonographPointer`, `useTrailingPeek`, `useSketchSpread`, `useFollowLabel`, `usePlateLanding`.
@@ -224,7 +224,7 @@ Note: Smart Search was retired from the canvas in v0.7. It remains a *proof beat
   - Nothing is pre-selected; a highlighted default reads as a mistake.
   - The rows follow one rule: one open height for all six, the other two rows share what is left, and every part is placed once and then only moved, scaled and faded.
   - Titles carry no arrows; over a row the cursor is the label.
-  - A sketch's construction lines are straight, follow the drawing's own directions, and stay finer and fainter than the drawing.
+  - A sketch draws what is on its cover, measured off it, so the rub lands on the drawing. One filled shape to a drawing, its ink thinner the bigger it is; the rest is strokes of the same brush; one colour, from the cover.
   - Each row has a one-line caption (`caption` in `data/projects.ts`, about 50 characters at most), in Yankun's words.
   - An open row's notes use only Yankun's words, from the case study or the live project. Never invent a metric.
   - The notes keep three levels: title, summary, facts. No level takes the size or the face of the one above it. No figures (they read as too much text).

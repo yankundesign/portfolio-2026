@@ -58,6 +58,8 @@ const HOME_MS = 680;
 const HOME_TURN_AT = 0.16;
 /** How long the carrier waits for somewhere to land, and for a board's picture. */
 const LOST_MS = 900;
+/** On the way home, the frames to wait for the works page to be laid out before giving up. */
+const HOME_LOOKS = 12;
 const PICTURE_MS = 1400;
 /** To be carried back, the board's top edge must be on screen, at least this far above the window's foot. */
 const SEEN_PX = 120;
@@ -247,12 +249,17 @@ class PlateCarry {
     // The works page doesn't scroll, and the page that just left may still report one: only a resize counts.
     this.listen(true, false);
 
-    // The notebook is placed by the page's own effects, after this call: measure on the next frame.
-    requestAnimationFrame(() => {
+    // The notebook is placed by the page's own effects, after this call, and the spread lays its rows out once the
+    // book has a size: measure on the next frame, or on the first after it that has something to measure.
+    let looks = 0;
+    const fly = () => {
       if (run !== this.run) return;
       const from = boxOf(el.getBoundingClientRect());
       const to = boxOf(frame.getBoundingClientRect());
-      if (!to.width || !to.height) { this.clear(); return; }
+      if (!to.width || !to.height) {
+        if (++looks < HOME_LOOKS) requestAnimationFrame(fly); else this.clear();
+        return;
+      }
       const radius = parseFloat(el.style.borderRadius) || 0;
       const w = parseFloat(holder.style.width) || from.width;
       const h = parseFloat(holder.style.height) || from.height;
@@ -274,7 +281,8 @@ class PlateCarry {
       });
       this.anims.push(turn);
       Promise.all([flight.promise, turn.finished]).then(() => { if (run === this.run) this.clear(); }, () => undefined);
-    });
+    };
+    requestAnimationFrame(fly);
   }
 
   /** Where the carrier was going went away. If it isn't back by the next frame, set everything down. */

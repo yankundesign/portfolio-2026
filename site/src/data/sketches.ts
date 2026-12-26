@@ -1,89 +1,252 @@
 /**
- * The works page's sketches: one drawing per project, measured on its cover.
+ * The works page's sketches: one drawing per project, made with one thick
+ * brush, after John Hejduk's sketchbooks.
  *
- * Rule: every pen stroke lies on an edge of the real cover (192 × 120 cover
- * units), and every sketch has one crayon, its colour picked from that cover.
- * `rest` is the crayon at rest: an ellipse (centre `c`, radii `r`) rubbed at
- * pressure `p`, leaving out the rectangles in `skip`. `seed` keeps each
- * drawing the same drawing every time it is made.
+ * Rule: one thing on each cover is one filled shape, and what it says is left
+ * open in it. The rest is a few strokes of the same brush, and one colour,
+ * taken from the cover, only where the cover has it. Everything is measured
+ * off the real cover (192 × 120 cover units, 1 unit = 10 px of it), so when
+ * the cover is rubbed in it lands on the drawing.
  *
- * Drawn in 03-prototype-explore/works-sketchbook/ (December 2026), where the
- * decisions and the rejected options are written down.
+ * The bigger the filled shape, the thinner its ink (`strength`), so no drawing
+ * outweighs the others.
+ *
+ * Drawn in 03-prototype-explore/works-sketchbook/brush-six/ (Lighter, December
+ * 2026), where the decisions and the rejected options are written down.
  */
-import { hash, type SketchLine } from '../interactions/sketchPen';
+import { lerp } from '../interactions/motion';
+import { hash, type Brush, type Point } from '../interactions/sketchBrush';
+import { band, cut, EVEN, fill, FLAT, LINE, rect, round, write } from '../interactions/sketchShapes';
 
 export interface Sketch {
+  /** Keeps the drawing the same drawing every time it is made. */
   seed: number;
-  /** The crayon: a colour taken from the cover itself. */
+  /** The one colour, from the cover, and how strong it is laid. */
   hue: string;
-  rest: { c: number[]; r: number[]; p: number; skip?: number[][] };
-  lines: SketchLine[];
+  full: number;
+  /** The filled shape's area, less what is left open in it, in square units (measured). */
+  area: number;
+  draw: (d: Brush) => void;
 }
 
-/** The pen's ink, one colour for every sketch (chosen by Yankun, 2026-12-17). Between --ink and --ink-soft. */
+/** The brush's ink, one colour for every sketch (chosen by Yankun, 2026-12-17). Between --ink and --ink-soft. */
 export const SKETCH_INK = '#23326c';
+/** The same ink thinned, for the filled shape: a little bluer, so it stays blue when the paper comes through. */
+export const SKETCH_THIN = '#273a86';
+
+/** How strong a filled shape's ink is: 0.98 for the smallest, then down with the shape's side. */
+export const strength = ({ area }: Sketch): number => (0.98 * Math.sqrt(2315 / area)) / 0.82;
 
 /** Which project is in which place: three to a page, left page first. ZAO closes the left page, Ebb opens the right. */
 export const SKETCH_ORDER = ['control-hub-agentic', 'chai', 'zao', 'ebb', 'sap-fieldglass', 'playground'];
 
-const box = (w: number, x0: number, y0: number, x1: number, y1: number): SketchLine[] =>
-  [['l', w, x0, y0, x1, y0], ['l', w, x1, y0, x1, y1], ['l', w, x0, y0, x0, y1], ['l', w, x0, y1, x1, y1]];
+/** A little past the cover's foot: where things that go on past it are cut off. */
+const FOOT = 121.5;
 
-const DRAWN: Pick<Sketch, 'rest' | 'lines'>[] = [
-    { rest: { c: [96, 50], r: [78, 48], p: .5 }, lines: [
-      ['l', 3.6, 45.5, 36, 117.5, 6.5], ['l', 3.6, 117.5, 6.5, 151.5, 29.8], ['l', 4.2, 45.5, 36, 82, 60], ['l', 4.6, 82, 60, 151.5, 30],
-      ['l', 1.5, 55, 33, 91, 56], ['l', 1.4, 61.5, 34, 110, 14.5], ['l', 1.4, 110, 14.5, 136, 31], ['l', 1.4, 136, 31, 86, 51], ['l', 1.4, 61.5, 34, 86, 51],
-      ...Array.from({ length: 12 }, (_, i) => ['l', 2.5, 92.8 + i * 2.65, 49.4 - i * 1.13, 95.6 + i * 2.65, 51.6 - i * 1.13]),
-      ...[17, 34, 51.5].flatMap((d, i) => [['l', 3.4 - i * .3, 45.5, 36 + d, 82, 60 + d], ['l', 3.4 - i * .3, 82, 60 + d, 151.5, 30 + d], ['l', 1.8, 45.5, 36 + d, 61, 29.6 + d], ['l', 1.6, 139, 21.5 + d, 151.5, 30 + d]]),
-      ['l', 2.6, 45.5, 105, 69, 120], ['l', 2.6, 114, 115, 151.5, 98], ['l', 1.6, 45.5, 105, 58, 100],
-      /* what is on the sheets: the side list of the top two (its lines run with the back edge, all one length), the cards on the second, the prompt on the third, the button on the fourth */
-      ...[0, 17].flatMap((d, j) => Array.from({ length: j ? 5 : 7 }, (_, i) => { const t = .16 + i * (j ? .15 : .11), x = 47.7 + 36.5 * t, y = 35.1 + d + 24 * t; return ['l', 1.1, x, y, x + 4.6, y - 1.9]; })),
-      ['l', 1.2, 88, 66.4, 141, 43.5], ['l', 1.8, 90, 85.5, 145, 61.8], ['l', 3.2, 76, 103.7, 93, 96.6],
-      /* construction lines, as on a drawing: the edges of the top and the bottom sheet run on past the stack's left and right corners,
-       * along the drawing's own two directions, to the edge of the picture. Each starts a little off its corner. */
-      ...[[45.5, 36], [45.5, 105]].flatMap(([x, y]) => [['g', .8, x - 3.2, y - 2.1, x - 39, y - 25.6], ['g', .8, x - 3.4, y + 1.4, Math.max(4, x - (119 - y) / .41), Math.min(119, y + (x - 4) * .41)]]),
-      ...[[151.5, 30], [151.5, 98]].flatMap(([x, y]) => [['g', .8, x + 3.2, y - 1.4, 190, y - 16.6], ['g', .8, x + 2.8, y + 1.9, Math.min(190, x + (119 - y) / .685), Math.min(119, y + 38.5 * .685)]]),
-      ['d', 1.4, 117.5, 4], ['d', 1.6, 43.6, 37.6], ['d', 1.3, 154, 31]] },
-    { rest: { c: [150, 66], r: [44, 52], p: .62 }, lines: [
-      ['l', 3.4, 11, 19, 107, 19], ['l', 3.4, 11, 19, 11, 119], ['l', 1.4, 14, 29.7, 107, 29.7], ['s', 2.2, 36, 106, 38, 1.5],
-      ['l', 1.3, 36, 46, 107, 46], ['l', 1.3, 36, 46, 36, 87], ['l', 1.3, 36, 87, 107, 87], ['s', 1.3, 40, 106, 57, .8], ['s', 1.3, 40, 104, 61, .8], ['s', 1.3, 44, 104, 71.6, .8], ['s', 1.3, 44, 106, 75.3, .8], ['s', 1.3, 44, 100, 79, .8],
-      ['l', 1.5, 46, 102, 46, 119], ['h', 2, 48, 113.5, 57, 120, 4], ['h', 2, 59, 108.4, 68, 120, 4], ['h', 2, 81, 113.5, 90, 120, 4],
-      ['l', 5, 108.6, 8, 108.6, 119], ['l', 4.4, 110, 6.6, 190, 6.6], ['s', 2, 116, 143, 10.7, 1.2], ['l', 1.8, 186.5, 9.2, 189.5, 12.2], ['l', 1.8, 189.5, 9.2, 186.5, 12.2],
-      ['l', 1.3, 111.5, 21.3, 141, 21.3], ['l', 1.3, 159, 21.3, 189, 21.3], ['o', 1.8, 117.5, 30.8, 2.1], ['l', 1.7, 115.2, 34.8, 185, 34.8], ['l', 1.7, 115.2, 38.4, 185, 38.4], ['s', 1.4, 115.4, 180, 42.4, .8], ['s', 1.4, 115.4, 134, 46.3, .8],
-      ['l', 5.6, 111.8, 54, 111.8, 119], ['o', 2.2, 117.5, 58.7, 2], ['s', 1.4, 115.4, 183, 65, .8], ['s', 1.4, 115.4, 181, 69, .8], ['s', 1.4, 115.4, 177, 73, .8],
-      ['l', 2, 132.7, 82, 132.7, 119], ['l', 1.1, 132.7, 82.6, 173, 82.6], ['l', 1.1, 132.7, 93.8, 173, 93.8], ['h', 2.9, 136.2, 94.7, 141.2, 120, 4], ['h', 2.9, 147.7, 101, 152.7, 120, 4], ['h', 2.9, 159.4, 99, 164.4, 120, 4], ['h', 2.9, 171, 100.3, 176, 120, 4], ['d', 1.5, 192, 6.8]] },
-    { rest: { c: [96, 62], r: [94, 54], p: .5, skip: [[42, 9, 85.5, 103], [101.5, 18.5, 145.5, 112.5]] }, lines: [
-      ...[[40.6, 7.6], [100.2, 17]].flatMap(([x, y]) => [['c', 4.4, x + 5, y + 1.2, x + 12, y, x + 35, y, x + 42, y + 1.3, x + 46, y + 6, x + 46.6, y + 14], ['l', 4.2, x + 46.6, y + 12, x + 46.6, y + 85], ['c', 4.4, x + 46.6, y + 83, x + 46, y + 91, x + 42, y + 95.6, x + 34, y + 97, x + 12, y + 97, x + 4.4, y + 95.4, x + .5, y + 90, x, y + 83], ['l', 4.6, x, y + 86, x, y + 12], ['c', 3.6, x, y + 13, x + .7, y + 6, x + 5, y + 1.2]]),
-      ['l', 7, 59, 13, 69, 13], ['l', 7, 118.6, 22.5, 128.6, 22.5],
-      ...[[45.7, 0], [49, 0], [52.3, 1], [55.7, 0], [59, 1], [62.3, 0], [65.6, 0], [69, 1], [72.3, 0], [75.6, 0]].map(([x, d]) => ['l', 1.9, x, 31.4 + d * 2.3, x, 34.6 + d * 2.3]), ['l', 2.8, 79, 30, 79, 35],
-      ['s', 2.2, 45.5, 50, 45.2, 1.7], ['s', 1.8, 65.6, 68, 45.2, 1.7], ['s', 1.4, 45.5, 77, 56.9, .8], ['s', 1.4, 45.5, 63, 59.7, .8], ['s', 1.3, 45.5, 51, 73.7, .7], ['s', 1.2, 45.5, 54.5, 78.8, .7], ['s', 1.2, 45.5, 52.5, 84, .7],
-      ['s', 2.5, 104.6, 130, 47.2, 1.5], ['s', 2.5, 104.6, 118, 53, 1.5], ['l', 1.1, 104.6, 75.4, 119, 75.4], ['c', 2.4, 119, 75.4, 120.6, 73.6, 122.5, 72, 124.4, 73.6, 126.1, 75.4, 127.8, 73.6, 129.7, 72, 131.5, 73.6, 133.2, 75.4, 134.8, 74, 136.3, 72.3], ['s', 1.3, 104.6, 112.6, 95.4, .7], ['l', 1.6, 104.6, 97, 111.3, 97], ['s', 1.1, 104.6, 111.6, 102.2, .6],
-      ['c', 2.4, 149, 22, 157, 33, 170, 38, 191, 35], ['c', 1.7, 150, 16, 160, 25, 174, 28, 191, 24], ['c', 2.2, 150, 72, 162, 77, 178, 72, 191, 63], ['c', 1.6, 152, 95, 168, 97, 180, 88, 191, 86], ['c', 2.2, 1, 20, 12, 33, 22, 43, 38, 47], ['c', 1.7, 1, 60, 14, 64, 26, 74, 38, 78], ['c', 2.2, 1, 100, 16, 106, 28, 102, 38, 106], ['c', 1.6, 60, 1, 76, 4, 92, 12, 98, 22], ['d', 1.6, 136.9, 70]] },
-    { rest: { c: [108, 88], r: [52, 34], p: .42 }, lines: [
-      ['l', 3.6, 17.6, 7, 174, 7], ['l', 4, 17.6, 7, 17.6, 119], ['l', 4, 174.4, 7, 174.4, 119], ['l', 1.4, 17.6, 13, 174, 13],
-      ['s', 2, 29, 34.5, 9.7, 1], ['s', 1.4, 29, 32, 17.9, .7], ['l', 2.4, 28, 21.3, 45, 21.3], ...Array.from({ length: 8 }, (_, i) => ['s', 1.2, 29, 33 + hash(i + 3) * 6, 31.7 + i * 3.57, .6]), ...Array.from({ length: 15 }, (_, i) => ['s', 1.2, 29, 32.5 + hash(i + 21) * 5.5, 67.1 + i * 3.57, .6]),
-      ['s', 3, 49, 101, 20.4, 2], ['s', 3, 49, 89, 26.4, 2], ['s', 1.2, 49, 92, 33.1, .6], ['s', 1.2, 49, 72, 35.1, .6], ['l', 5.4, 50, 39.8, 64, 39.8], ...box(1.3, 66.5, 38.2, 79.5, 41.6),
-      ['l', 2.8, 139.5, 18, 164, 18], ['l', 2, 139.5, 18, 139.5, 21], ['l', 2, 164, 18, 164, 21], ['l', 2.4, 140.6, 21.9, 163, 21.9], ['c', 2, 142, 23.8, 143.5, 26.4, 147, 26.8, 155, 26.8, 160, 26.4, 161.5, 23.8], ['c', 2, 145, 28, 147, 31, 150, 31.8, 154, 31.8, 157, 31, 158.5, 28], ['l', 2.4, 148, 32, 148.6, 35.9], ['l', 2.4, 155.5, 32, 155, 35.9], ['l', 1.9, 148.6, 35.9, 155, 35.9], ['l', 1.2, 139, 37, 164.5, 37],
-      ['l', 1.6, 48.7, 53.5, 164.5, 53.5], ['l', 1.6, 48.7, 53.5, 48.7, 119], ['l', 1.6, 164.5, 53.5, 164.5, 119],
-      ['l', 1.1, 64.6, 81, 122.5, 58.8], ['l', 1.1, 122.5, 58.8, 149, 76.5], ['l', 3, 65.5, 100.5, 124, 76.5], ['l', 3, 124, 76.5, 149, 98], ['l', 3.6, 65.5, 101, 91, 119.5], ['l', 3.4, 98, 119, 149, 98], ['l', 1.8, 88.5, 90.5, 104, 109], ['o', 2.8, 81.5, 99.8, 3.3], ['l', 3.4, 92.5, 87.4, 106.4, 82], ['l', 4.4, 123, 87, 130.6, 84.3], ...[0, 1, 2, 3].map((i) => ['l', 1.3, 88 + i * 2, 108 + i * 3, 131 + i * 3, 91 + i * 3.4]), ['d', 1.5, 151, 99]] },
-    { rest: { c: [152, 70], r: [40, 36], p: .6 }, lines: [
-      ...[0, 1, 2, 3].flatMap((i) => { const x = 5.7 + i * 39.1, y = 27.5 + i * 5.97, last = i === 3, b = last ? 3.8 : 3; return [
-        ['l', b, x, y, x + 63.3, y], ['l', b, x, y, x, y + 55], ['l', b, x, y + 55, last ? x + 63.3 : x + 39, y + 55], ['l', b, x + 63.3, y, x + 63.3, last ? y + 55 : y + 5.6],
-        ['h', last ? 3.2 : 2.4, x + 3.8, y + 3.4, last ? x + 62 : x + 38.6, y + 8.2, last ? 26 : 16, 1], ['s', 1.2, x + 4.6, x + 26, y + 12.6, .7], ['l', 1.2, x + 3.6, y + 16, last ? x + 62 : x + 38, y + 16], ['l', 1.2, x + 3.6, y + 33.8, last ? x + 62 : x + 38, y + 33.8], ['l', 1.3, x + 17.6, y + 16, x + 17.6, y + 33]]; }),
-      ['s', 1.3, 12, 20, 53.7, .8], ['l', 3, 13, 56.5, 19.5, 56.5], ['o', 1.8, 70.2, 56, 2.9], ['c', 2, 98.4, 85, 101, 84, 104.2, 81.4, 106.8, 84.4], ['o', 4.2, 140.5, 88.1, 3.5], ['s', 1.2, 127, 138, 63.2, .6], ['s', 1.2, 127, 137, 66.2, .6], ['s', 1.2, 127, 138, 69.4, .6], ['s', 1.2, 160, 170, 64, .6], ['s', 1.2, 160, 172, 69.4, .6],
-      ['c', 1.8, 0, 108, 14, 107, 34, 109, 58, 112, 92, 113.4, 126, 111, 156, 107.4, 174, 107.2, 192, 109], ['d', 1.5, 189, 46]] },
-    { rest: { c: [150, 66], r: [46, 50], p: .56 }, lines: [
-      ['l', 2.8, 0, 31, 26, 24], ['l', 2.8, 0, 33, 15.5, 108], ['l', 2.8, 16, 108.6, 40, 101.5], ['l', 3, 26.4, 23.4, 55, 18], ['l', 3, 26.4, 23.4, 36, 101.6], ['l', 3, 36.5, 102, 58, 98], ['l', 3.2, 56, 18.6, 85.6, 17], ['l', 3.4, 55.8, 18.6, 59.4, 97.6], ['l', 3, 59.4, 97.8, 81.6, 96.4], ['l', 3.2, 86.4, 16.2, 115, 17.6], ['l', 3.4, 86, 16.4, 82.6, 95.6], ['l', 3, 82.6, 95.8, 105, 96.4], ['l', 3.2, 116, 17, 145.4, 21.2], ['l', 3.4, 115.6, 17.2, 105.6, 95.4], ['l', 3, 105.6, 95.6, 128, 98.8], ['l', 4, 146.4, 20.6, 191, 31.4], ['l', 4.6, 146, 20.8, 128.6, 97.4], ['l', 4, 129, 98, 175.4, 108.6], ['l', 4, 175.8, 108, 191, 46],
-      ...box(1.8, 8.4, 39, 18, 53.6), ['h', 2.4, 25, 56, 33, 67, 4], ['d', 2.4, 36.4, 49], ['d', 1.4, 43.5, 48], ['d', 2, 46, 55], ['d', 2.4, 45, 62], ['d', 1.6, 51.5, 61],
-      ['c', 2.6, 85, 29, 70, 30, 65.6, 31, 65.4, 36, 66, 51, 68, 54, 72.4, 54.2, 72.8, 61, 78, 54, 85, 53.6], ['d', 2.4, 74.4, 41.6], ['d', 2.4, 82, 41.2],
-      ['l', 2.2, 91, 59.6, 109, 60.2], ...box(2, 94, 42.8, 99.6, 59.6), ...box(2, 102.6, 37.4, 108.4, 59.6), ['l', 3.6, 111.6, 29, 110.4, 59.8], ['l', 3.6, 118, 54.4, 135, 37], ['l', 4.2, 135, 37, 133, 55.6], ['l', 2, 124, 48.6, 133, 49.6],
-      ['c', 3.4, 152, 40.4, 148.4, 43, 146, 50, 147, 55, 151, 57, 180, 63, 184, 60, 186, 52, 184, 48, 180, 46.4, 152, 40.4], ['h', 3, 149, 43, 166, 58, 8], ...Array.from({ length: 9 }, (_, i) => ['l', 1.8, 147.4 + i * 3.9, 59.4 + i * .9, 146.4 + i * 3.9, 64 + i * .9]), ['l', 1.6, 138, 80.6, 160, 86], ['l', 1.6, 136, 88, 148, 91]] },
-];
+/** Control Hub Workflows. The top sheet, where the assistant sets out its plan, is filled in. Under it, the edges of the other four. */
+function workflows(d: Brush) {
+  const L: Point = [45.5, 36], T: Point = [118, 6.4], R: Point = [151.6, 29.6], B: Point = [82, 60.4];
+  // along the sheet's front edge (u), and back from it (v)
+  const go = ([x, y]: Point, u: number, v = 0): Point => [x + 0.916 * u - 0.836 * v, y - 0.4 * u - 0.549 * v];
+  // the other four, back to front: from the left corner to the front one and up to the right
+  [69, 51.4, 34.2, 17.1].forEach((s, i) => {
+    const w = 3 + i * 0.15;
+    d.off([[L, T, R, B]]);
+    if (i === 0) d.line([45.5, 36 + s, 70, 121.6], { ...LINE, w }).line([112, 116.4, 151.6, 29.4 + s], { ...LINE, w });
+    else d.line([L[0], L[1] + s, B[0], B[1] + s, R[0], R[1] + s], { ...LINE, w, wob: 0.6 });
+    d.line([L[0], L[1] + s, L[0] + 11, L[1] + s - 4.6], { ...LINE, w: w - 0.8, tail: 0.6 });
+    d.line([R[0], R[1] + s, R[0] - 9, R[1] + s - 6.2], { ...LINE, w: w - 0.8, tail: 0.6 });
+    d.anywhere();
+  });
+  // the button that waits for a yes
+  d.line([76.4, 103.4, 92.6, 97.2], { ...FLAT, w: 2.8 });
+  const front: Point = [88, 53];
+  const bars = [3.6, 5, 4.4, 5.4, 4.8, 6.2].map((h, i) => {
+    const a = go([93.8, 53], i * 5.6), b = go(a, 3.7);
+    return cut([a, b, go(b, 0, h), go(a, 0, h)], 0.15);
+  });
+  const words = [band(71.6, 37.4, 104, 23.3, 1.9, 0.85), band(76.2, 41, 108.4, 27, 1.9, 0.85), band(81, 44.6, 100, 36.3, 1.9, 0.85)];
+  d.within(bars).line([...front, ...go(front, 44)], { l: 'hue', w: 15, p: 1, dry: 0.1, head: 0, tail: 1 });
+  fill(d, [L, T, R, B], [...bars, ...words, band(87.2, 49.4, 130.8, 31.3, 2.4), band(57.4, 31.2, 91.6, 54.2, 1), band(87, 18.6, 99, 13.7, 1.8)], { dir: Math.atan2(-0.4, 0.916), w: 12.5 });
+}
 
-const WHOSE: [slug: string, hue: string][] = [
-  ['control-hub-agentic', '#2f7be8'], ['chai', '#06a0b4'], ['ebb', '#5f8696'], ['zao', '#8a8676'], ['sap-fieldglass', '#5b36f2'], ['playground', '#3049a6'],
-];
+/** Control Hub AI Assistant. The assistant is filled in, its chart open on a card of its own. The report beside it is a few strokes. */
+function chai(d: Brush) {
+  const card = cut(rect(117.6, 80, 183.6, FOOT + 9), 0.4);
+  const bars = [[135.3, 142.1, 94.7], [146.9, 153.6, 101], [158.5, 165.2, 98.9], [170.1, 176.8, 100.2]].map(([x0, x1, y]) => cut(rect(x0, y, x1, FOOT + 9), 0.35));
+  d.within(bars).line([132, 108, 181, 106.4], { l: 'hue', w: 36, p: 1, dry: 0.12, head: 0, tail: 1 }).anywhere();
+  d.line([128.6, 86, 128.4, FOOT], { ...LINE, w: 1.9 });
+  // the report: its corner, its title, three lines, and the tops of its bars
+  d.line([10, 19.8, 104, 18.4], { ...LINE, w: 3.6 }).line([11.8, 18, 11.4, 122], { ...LINE, w: 3.4 });
+  d.line([36, 38.2, 98, 37.6], { ...LINE, w: 5.6, flat: true, tail: 1, scrape: 1 });
+  for (const [y, x1] of [[55, 98], [65.4, 84], [75.8, 98]]) write(d, 39, x1, y, { w: 2.5, scrape: 0.7 });
+  for (const [x0, x1, y] of [[47.6, 57.3, 113.4], [58.6, 68.3, 108.3], [80.6, 90.3, 113.4], [91.5, 101.2, 118.6]]) {
+    d.line([(x0 + x1) / 2, y, (x0 + x1) / 2 + 0.3, FOOT + 1.5], { ...FLAT, w: x1 - x0 + 0.2, wob: 0.3 });
+  }
+  fill(d, rect(108.3, 6.5, 191.4, FOOT + 0.6), [
+    card, cut(rect(115.6, 34, 184.6, 38.8), 0.4), band(116, 45, 172, 45, 1.7, 0.95), cut(rect(116, 9.6, 143, 12.4), 0.3),
+    [187.2, 11.2, 2.3, 2.3], [119.6, 59.6, 4.2, 4.2],
+    band(128, 57.6, 176, 57.6, 1.8, 0.95), band(128, 63.4, 166, 63.4, 1.8, 0.95), band(116, 72, 180, 72, 1.8, 0.95),
+  ], { w: 16.4, runs: true });
+  d.line([119.4, 59.4, 120, 59.8], { ...EVEN, w: 2.8 });
+}
 
-export const sketches: Record<string, Sketch> = Object.fromEntries(
-  WHOSE.map(([slug, hue], seed) => [slug, { seed, hue, ...DRAWN[seed] }]),
-);
+/** ZAO. The drawing of the system's parts is filled in, and the sheet the parts stand on is left open. Above it, the title and the bracket set. */
+function zao(d: Brush) {
+  d.line([16.6, 7.8, 175.6, 7], { ...LINE, w: 3.4 }).line([17.8, 6.4, 17.4, 122], { ...LINE, w: 3.4 }).line([174.2, 6.4, 174.5, 122], { ...LINE, w: 3.4 });
+  const title = { ...LINE, w: 4.4, flat: true, tail: 1, scrape: 0.9 };
+  d.line([49, 20.6, 101, 20.2], title).line([49, 27.2, 89, 26.8], title);
+  d.line([48.8, 39.8, 65, 39.8], { ...FLAT, w: 3.8 }).line([28.2, 21.3, 44.8, 21.3], { ...FLAT, w: 3 });
+  [31.7, 38.8, 46, 53.2, 63.7, 70.7, 77.9, 85, 92.2, 99.3, 106.5, 113.7].forEach((y, i) => d.line([29, y, 34.5 + 4.6 * hash(i + 3), y], { ...LINE, w: i === 4 ? 2.2 : 1.7, tail: 0.8 }));
+  // the bracket set, each part a stroke as wide as it is
+  for (const [x0, x1, y, w] of [[139.4, 164.2, 19.9, 3.7], [142, 161.6, 24.7, 3.9], [145, 158.6, 29.5, 3.7], [148.2, 155.4, 34, 3.8]]) d.line([x0, y, x1, y], { ...FLAT, w, wob: 0.4 });
+  const base: Point[] = [[65.4, 100.6], [123.6, 76.6], [149, 98], [90.5, 124]];
+  const parts = [cut([[70.4, 97.4], [88, 90.6], [99, 99.8], [80.6, 107.6]], 0.2), cut([[89, 90.2], [108.4, 82.2], [119, 91], [100, 99.2]], 0.2)];
+  d.within(parts).line([66, 103, 122, 80], { l: 'hue', w: 30, p: 1, dry: 0.1, head: 0, tail: 1 });
+  // what is written on the sheet, in front of the parts
+  d.off([...parts, rect(40, FOOT, 170, 140)]);
+  for (const [a, b, c, e] of [[86, 111, 112, 100.2], [91, 114.6, 124, 101]]) {
+    const Q: number[] = [];
+    for (let i = 0; i <= 8; i++) Q.push(lerp(a, c, i / 8), lerp(b, e, i / 8) + Math.sin(i * 1.7) * 0.9);
+    d.line(Q, { ...LINE, w: 1.8, curve: true, wob: 0.3 });
+  }
+  d.line([122.8, 87.2, 131, 84], { ...FLAT, w: 2.6 }).anywhere();
+  fill(d, rect(48.7, 53.5, 164.5, FOOT + 0.6), [
+    cut(base, 0.3), band(64.8, 81.6, 122.6, 58.6, 1.5), band(122.6, 58.6, 149, 80, 1.5), cut([[118, 67.4], [127.2, 63.8], [131, 67], [121.8, 70.9]], 0.2),
+  ], { w: 16.6, runs: true });
+  d.ring(81.7, 99.6, 4, 3.4, { ...EVEN, w: 1.8, n: 1.05, j: 0.1 });
+}
+
+/** Ebb. The pause is filled in: three breaths, then in. The other phone, and two strokes of the wash they lie on. */
+function ebb(d: Brush) {
+  const phone = round(40.8, 7.6, 87, 104.6, 9.6), pause = round(99.8, 17, 146.9, 114, 9.6), wash = { l: 'hue' as const, p: 1, head: 0, tail: 1, dry: 0.7, curve: true };
+  d.off([phone, pause]);
+  d.line([80, 15, 104, 7, 132, 9, 160, 21, 193, 26], { ...wash, w: 25 }).line([0, 88, 16, 101, 42, 109, 74, 108, 106, 97], { ...wash, w: 27 });
+  d.anywhere();
+  d.line([...phone, phone[0]].flat(), { ...EVEN, w: 3.5, wob: 0.6 }).line([59.4, 13.1, 68.4, 13.1], { ...EVEN, w: 4 });
+  [0, 0, 1, 0, 1, 0, 0, 1, 0, 0].forEach((low, i) => {
+    const x = [45.7, 49, 52.3, 55.7, 59, 62.3, 65.6, 69, 72.3, 75.6][i];
+    d.line([x, 31 + low * 2.5, x, 34.6 + low * 2.5], { ...FLAT, w: 1.7, wob: 0.2 });
+  });
+  d.line([79, 29.6, 79, 35.6], { ...FLAT, w: 2.2, wob: 0.2 });
+  // 15 and 9, as the phone has them
+  const digit = { ...EVEN, w: 1.5, wob: 0.2 };
+  d.line([45.8, 43.6, 46.8, 42.9, 46.8, 47], digit).line([51, 43, 49.1, 43, 48.9, 44.8, 50.4, 44.7, 51.3, 45.6, 50.7, 46.7, 48.8, 46.9], digit);
+  d.ring(66.9, 44.2, 1.2, 1.3, { ...digit, n: 1.05, j: 0 }).line([68.2, 44.2, 67.9, 45.8, 66.6, 47.1], digit);
+  write(d, 46, 78, 57.4);
+  write(d, 46, 63, 63.2);
+  for (const [x, y] of [[52, 74], [55, 79.6], [53, 85.2]]) d.line([45.6, y, x, y], { ...LINE, w: 2 });
+  fill(d, pause, [
+    round(116.6, 20.5, 130.2, 24.5, 2), band(104.6, 47.2, 130.6, 47.2, 3.2), band(104.6, 53.4, 118, 53.4, 3.2),
+    ...[105.2, 108.6, 112, 115.4].map((x, i) => band(x, i % 2 ? 74.6 : 72.8, x, i % 2 ? 78 : 76.2, 1.5)),
+    band(118.4, 73.9, 138.6, 73.9, 1.9, 2.1, 0.86), band(104.6, 95.6, 112.8, 95.6, 2), band(104.6, 102.6, 111.8, 102.6, 2),
+  ], { w: 15.7 });
+}
+
+/** SAP Fieldglass. Four homepages, one to a role. The one in front is filled in; what tells them apart, the banner, is the colour. */
+function sap(d: Brush) {
+  const at = (i: number): Point => [5.7 + i * 39.1, 27.5 + i * 5.96];
+  const page = (i: number): Point[] => { const [x, y] = at(i); return rect(x, y, x + 63.4, y + 55); };
+  const banner = (i: number) => { const [x, y] = at(i); return cut(rect(x + 3.6, y + 3.2, x + 62, y + 8.6), 0.3); };
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = at(i), front = page(i + 1).map(([a, b]): Point => [a - 1, b - 1]), edge = { ...LINE, w: 3 };
+    d.within([banner(i)], i < 3 ? [front] : []).line([x + 2, y + 6, x + 64, y + 5.8], { l: 'hue', w: 9, p: 1, dry: 0.1, head: 0, tail: 1 });
+    d.anywhere();
+    if (i === 3) break;
+    d.off([front]);
+    d.line([x - 0.6, y + 0.4, x + 63.8, y], edge).line([x + 0.4, y - 0.8, x, y + 55.4], edge).line([x - 0.6, y + 55, x + 44, y + 55.4], edge).line([x + 63.2, y, x + 63.4, y + 12], edge);
+    d.anywhere();
+  }
+  // one thing from each: what is waiting, the workers, the spending
+  const dot = (x: number, y: number, w: number) => d.line([x - 0.2, y, x + 0.2, y], { ...EVEN, w });
+  const rows = (x0: number, x1: number, ys: number[], w = 1.8) => ys.forEach((y, i) => d.line([x0, y, x1 - 2.4 * hash(y + i), y], { ...LINE, w }));
+  const dots = (x: number, ys: number[]) => ys.forEach((y) => dot(x, y, 2.6));
+  dot(16.3, 50, 5.4);
+  d.line([13, 56.6, 19.6, 56.6], { ...FLAT, w: 2.4 });
+  dots(25.9, [46.8, 50.8, 54.6]); rows(29, 35, [46.8, 50.8, 54.6]); rows(10, 37, [69.2, 73.2, 77], 2);
+  rows(50, 61, [51.4, 54.6, 57.8]);
+  dot(70.2, 55.8, 5.4);
+  d.line([67.6, 63.2, 73, 63.2], { ...FLAT, w: 2.4 });
+  dots(49.9, [75, 79, 82.8]); rows(54, 75, [75, 79, 82.8], 2);
+  rows(90, 99.6, [58, 61.4, 64.8]);
+  dots(104.1, [58.8, 62.6, 66.4]); rows(107.4, 114, [58.8, 62.6, 66.4]);
+  d.line([98.4, 85, 101.4, 83.6, 104.2, 80.6, 107.4, 84.2], { ...LINE, w: 2.4, wob: 0.3 });
+  fill(d, page(3), [
+    banner(3), [140.6, 88.2, 4.9, 4.9],
+    ...[63.2, 67.2, 71.2].flatMap((y) => [band(128, y, 139.4, y, 1.5), band(142.4, y, 147.4, y, 1.5)]),
+    ...[64, 70.4, 76.6].map((y) => band(159.6, y, 171, y, 1.6, 0.5)),
+    ...[84, 88, 92].map((y) => band(156.8, y, 164, y, 1.5)), ...[86, 89.6, 93].map((y) => band(171.6, y, 179.4, y, 1.4)),
+  ], { w: 15.8 });
+  dot(140.6, 88.2, 4.4);
+}
+
+/** The Playground. A hand of six cards, each with its mark. The last one is filled in: the button being held. */
+function playground(d: Brush) {
+  // a card's own places (60 × 95), on the hand: card i is turned (i − 2.5) · 5.4° about one point below the picture
+  type Place = (u: number, v: number) => Point;
+  const card = (i: number): Place => {
+    const a = ((i - 2.5) * 5.4 * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), k = 50.3 / 60;
+    return (u, v) => { const x = -25.15 + u * k, y = 16.8 + v * k - 338.4; return [96 + x * c - y * s, 338.4 + x * s + y * c]; };
+  };
+  const on = (q: Place, P: Point[]): Point[] => P.map(([u, v]) => q(u, v));
+  const line = (q: Place, P: Point[], o: Parameters<Brush['line']>[1]) => d.line(on(q, P).flat(), o);
+  const cards = [0, 1, 2, 3, 4, 5], face = (i: number) => on(card(i), round(0, 0, 60, 95, 4.4));
+  // what lies over card i: the cards after it, and a little room round them
+  const over = (i: number) => {
+    const after = cards.slice(i + 1).map(card);
+    return [...after.map((q) => on(q, round(-1.4, -1.4, 61.4, 96.4, 5))), ...after.map((q) => on(q, rect(5, -9, 69, 104)))];
+  };
+  const marks: ((q: Place) => void)[] = [
+    (q) => { // the canvas film: four windows, one playing
+      for (const [u, v] of [[9.5, 13], [24, 13], [9.5, 35]]) { const b = rect(u + 0.8, v + 0.8, u + 11.2, v + 16.2); line(q, [...b, b[0]], { ...EVEN, w: 2, wob: 0.3 }); }
+      line(q, [[30, 35], [30, 52]], { ...FLAT, w: 10 });
+    },
+    () => undefined,
+    (q) => { // a message
+      line(q, [[46, 15], ...round(10, 15, 50, 44, 5.5).slice(27).reverse(), [10, 38.5], [10.6, 41.4], [12.4, 43.2], [15.5, 44], [18, 44], [18, 52], [27, 44], [46, 44]], { ...LINE, w: 2.4, wob: 0.3 });
+      for (const u of [21, 30]) line(q, [[u - 0.2, 29.5], [u + 0.2, 29.5]], { ...EVEN, w: 4.8 });
+    },
+    (q) => { // three bars
+      for (const [u, h] of [[15.5, 20], [25.5, 27], [35.5, 38]]) line(q, [[u, 52 - h], [u, 52]], { ...FLAT, w: 6 });
+      line(q, [[8, 52.6], [51, 52.6]], { ...LINE, w: 1.9 });
+    },
+    (q) => { // a letter
+      line(q, [[8.6, 44], [28, 21.6]], { ...LINE, w: 2.2, wob: 0.4 });
+      line(q, [[28.4, 21], [28.6, 44]], { ...EVEN, w: 3.8, wob: 0.3 });
+      for (const [a, b, v] of [[16, 28, 36.6], [5.6, 12.4, 44.2], [23.6, 33.4, 44.2]]) line(q, [[a, v], [b, v]], { ...LINE, w: 1.9 });
+    },
+  ];
+  marks.forEach((mark, i) => {
+    const q = card(i), F = face(i);
+    if (i === 1) { // blueprint: the colour, with the loud dots of its speaker left open
+      const dots: [number, number, number, number][] = [];
+      for (let k = 0; k < 42; k++) {
+        const c = Math.floor(k / 7), r = k % 7, loud = Math.exp(-(((r - (3 + 1.7 * Math.sin(c * 1.15))) / 1.15) ** 2));
+        if (loud > 0.18) dots.push([...q(10 + c * 8, 9 + r * 8), 0.9 + 2.1 * loud, 0.9 + 2.1 * loud]);
+      }
+      d.within([cut(F, 0.25)], [...dots, ...over(1), band(...q(6, 72), ...q(34, 72), 1.7), band(...q(6, 81), ...q(21, 81), 1.7)]);
+      for (const u of [6, 21, 36]) line(q, [[u, -2], [u, 108]], { l: 'hue', w: 15, p: 1, dry: 0.06, head: 0, tail: 1 });
+      d.anywhere();
+      return;
+    }
+    d.off(over(i));
+    d.line([...F, F[0]].flat(), { ...EVEN, w: 2.9, wob: 0.5 });
+    for (const [b, v] of [[34, 72], [21, 81]]) line(q, [[6, v], [b, v]], { ...LINE, w: 1.8 });
+    mark(q);
+    d.anywhere();
+  });
+  const q = card(5), turn = (13.5 * Math.PI) / 180;
+  const ticks = cards.map((k) => band(...q(11 + k * 4.22, 45), ...q(11 + k * 4.22, 51.4), 1.5));
+  fill(d, face(5), [on(q, round(9, 23, 51, 40, 4.5)), ...ticks, band(...q(6, 72), ...q(34, 72), 2), band(...q(6, 81), ...q(21, 81), 2)], { dir: Math.PI / 2 + turn, w: 14.6, a: 0.3 });
+  // what is left of the hold
+  fill(d, on(q, round(35, 25.2, 48.8, 37.8, 2.8)), [], { dir: turn, w: 6, a: 0.1, solid: true });
+}
+
+export const sketches: Record<string, Sketch> = {
+  'control-hub-agentic': { seed: 3, hue: '#2b8bff', full: 1.3, area: 2315, draw: workflows },
+  chai: { seed: 4, hue: '#06a0b4', full: 0.95, area: 5953, draw: chai },
+  zao: { seed: 5, hue: '#a79d83', full: 0.95, area: 5823, draw: zao },
+  ebb: { seed: 6, hue: '#5b8a9d', full: 0.95, area: 4195, draw: ebb },
+  'sap-fieldglass': { seed: 7, hue: '#5b3cf0', full: 1.05, area: 2905, draw: sap },
+  playground: { seed: 8, hue: '#3a58c4', full: 0.95, area: 3392, draw: playground },
+};

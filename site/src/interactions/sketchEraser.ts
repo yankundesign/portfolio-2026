@@ -1,9 +1,8 @@
 /**
  * sketchEraser — the works page's drawings rubbed out as the book closes.
  *
- * The page is made by a pen and a crayon, so it is unmade by an eraser, the
- * way a pencil drawing really goes. Graphite sits in the paper's tooth: one
- * pass lifts most of it and not all. One rule: an eraser of one width goes
+ * The page is made by hand, so it is unmade by hand, with an eraser. Ink sits
+ * in the paper's tooth: one pass lifts most of it and not all. One rule: an eraser of one width goes
  * over each drawing and its name in strokes, there and back, in three goes.
  *
  *   1. every other band, lightly: a faint, grainy trace stays where it went,

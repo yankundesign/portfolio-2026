@@ -76,3 +76,61 @@ Then, the same day, three more asked for:
   saturation and lightness, starting points, Copy). A colour in the address (`?ink=0d1638`) overrides the default.
 
 Not done here: phones (≤ 900px), and touch. On the site, phones keep the works list.
+
+## The AI Assistant, five ways (2026-12-25)
+
+`chai-five/index.html`. Five new drawings for the AI Assistant's row, after artists Yankun chose: Tadao Ando, Claes
+Oldenburg, Raoul Dufy, John Hejduk, Louis Kahn, Vera Molnár. Each is shown in its real place on the works page (a
+capture, 1440 × 900, with the sketch lifted out), then large. Keys 1–6 or ←/→ change it, R draws it again.
+
+- **Light** (Ando): the room is hatched dark; the assistant is the paper left bare.
+- **Monument** (Oldenburg, Kahn): the assistant's panel as big as a building, in a city of bar charts.
+- **Window** (Dufy): colour first, and the line ignores it. The report is on the table; the answer is the view.
+- **Two buildings** (Hejduk): a report on stilts, and a tower that holds out an ear. Its doors are the answer's four bars.
+- **Plan** (Kahn, Molnár): every square is a report, turned to face one round room.
+
+**Not taken (same day).** Too free: they left what is on the cover, so the rub had nothing to land on. Yankun's rule since:
+the main content is what is on the cover, and a cover may change only if the new one is made from the case study's own
+screens. The second round is below.
+
+## The AI Assistant's cover, drawn five ways (2026-12-25)
+
+`chai-cover-five/index.html`. The same six artists, but only for how it is drawn. What is drawn is the cover: every shape
+is measured off `chai-v6.png` (`AT`, 1 unit = 10 px of it), so the site's own rub (`sketchSheet.ts`, ported as it is) finds
+each thing where it was drawn. Point at any of them to see it. Keys 1-7 or ←/→ change the one on the works page, R draws it again.
+
+- **Light** (Ando): only the dark is drawn. The report is hatched, darkest at the panel's edge; the assistant is bare paper.
+- **Slab** (Oldenburg, Kahn): each thing is one stroke, as wide as it is. The panel has a thickness and throws a shadow.
+- **Colour first** (Dufy): the cover's colours in wide patches, a little off their places, then one quick line.
+- **Brush** (Hejduk): one thick brush. The assistant is one dark shape, and what it says is left open in it.
+- **Boxes** (Molnár): every box on the cover drawn again inside itself, loosely in the report, exactly in the assistant.
+- **New cover**: a crop of `images/chai/staged/floating.png`, the screen the case study opens on, drawn as Light.
+
+Yankun picked **Brush** to try on all six (below).
+
+## All six covers with the brush (2026-12-25)
+
+`brush-six/index.html`. The real works page with all six sketches redrawn, and each one large under it. Keys 1 (Now), 2 (Brush) and 3 (Lighter), R draws them again.
+
+The rule, the same for all six: one thing on each cover is one dark shape, and what it says is left open in it. The rest is a few
+strokes of the same brush. One colour, taken from the cover, only where the cover has it. Every shape is measured off its cover.
+
+| Cover | The dark shape | The colour |
+|---|---|---|
+| Workflows | the top sheet, with the assistant's plan | blue, the chart's bars |
+| AI Assistant | the assistant | teal, the answer's bars |
+| ZAO | the drawing of the parts | stone, the two cards in it |
+| Ebb | the phone with the pause | the wash, two strokes behind the phones |
+| SAP Fieldglass | the homepage in front | violet, the banner on all four (on the cover each banner has its own colour) |
+| Playground | the last card, the button being held | blueprint blue, the speaker's card |
+
+Not shown: the row opening, the eraser on close, and the Playground's cards being dealt (its cover is a still here).
+
+**Lighter** (Yankun asked for less weight, 2026-12-25). The same drawings, with the filled shape in thinned ink: the bigger the shape, the
+thinner the ink (strength goes down with the square root of its area), so the smallest, the top sheet of Workflows, is the darkest. The strokes
+around it stay at full strength. The two biggest shapes are also opened up: the assistant's chart sits on its own card, and the sheet ZAO's
+parts stand on is paper. Measured, the six together carry 30% less ink, the assistant half, and the heaviest is now 1.7 times the lightest
+(it was 2.6). Tried and dropped: running the brush dry, which broke up what is left open in the shape.
+
+**Lighter was picked and built into the site on 2026-12-25** (`site/src/interactions/sketchBrush.ts`, `sketchShapes.ts`, `site/src/data/sketches.ts`).
+It replaced the pen and crayon sketches. This folder stays as the reference.

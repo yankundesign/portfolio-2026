@@ -67,6 +67,7 @@
 
 .pic { transform-origin: 0 0; }
 
+.pic [data-sheet],
 .pic canvas {
   position: absolute;
   display: block;
@@ -81,7 +82,7 @@
 
 /* Entrance. The two pages are made together. The left page lies under the
  * cover's lining until the cover is down (the engine marks the pages
- * `data-flat`); from that moment the pen draws all six and the names come in,
+ * `data-flat`); from that moment the brush draws all six and the names come in,
  * on both pages at once. Until then the right page is bare paper: the spread
  * marks itself `data-waiting` while the book is shut and while it opens.
  * Closing, both pages are unmade together too. */

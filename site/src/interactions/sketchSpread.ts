@@ -31,7 +31,7 @@ import { sketches } from '../data/sketches';
 import { CursorLabel } from './cursorLabel';
 import { clamp, lerp } from './motion';
 import type { NotebookState } from './notebookEngine';
-import { hash } from './sketchPen';
+import { hash } from './sketchBrush';
 import { makeSheet, type FrameLoop, type Sheet } from './sketchSheet';
 import { eraseSpread } from './sketchEraser';
 
@@ -62,6 +62,8 @@ const AHEAD = 90;
 const SETTLE = 40;
 const HELD = 180;
 const LEAVE = 110;
+/** The order a shut book's drawings are got ready in, the right page's first. */
+const IDLE = [3, 4, 5, 0, 1, 2];
 /** The hand of cards: PlateFan's numbers. */
 const STEP = 5.4;
 const PICK = 4.2;
@@ -191,6 +193,8 @@ export class SketchSpread {
   private wanted = false;
   /** The drawings are waiting for the cover to come down: both pages are made at that moment, together. */
   private waiting = false;
+  /** The row a board is flying home to, until its row is there to receive it. */
+  private coming = -1;
   private covers = new Map<number, [HTMLImageElement, number][]>();
   private watch: ResizeObserver;
   private flat: MutationObserver;
@@ -207,6 +211,8 @@ export class SketchSpread {
     this.watch = new ResizeObserver(() => {
       if (this.measured() === this.size) return;
       window.clearTimeout(this.again);
+      // the first size the book has: a board may be waiting to land here, so this one doesn't wait
+      if (!this.rows.length) { this.build(); return; }
       this.again = window.setTimeout(() => this.build(), 160);
     });
     this.watch.observe(root);
@@ -228,7 +234,7 @@ export class SketchSpread {
     this.unerase();
     this.s.off();
     this.label.destroy();
-    this.rows.forEach((r) => r.sheet?.canvas.remove());
+    this.rows.forEach((r) => r.sheet?.el.remove());
   }
 
   /** The book's state, as React has it. */
@@ -241,7 +247,11 @@ export class SketchSpread {
     if (state === 'open') { this.box = null; if (this.waiting) this.drawAll(); }
     if (state !== 'open') { this.say(-1); this.s.cancel(this.intent); this.set(-1); }
     // Shut again: the drawings wait to be made the next time the cover comes down.
-    if (state === 'closed' && was !== 'closed' && !this.still) { this.hold(true); this.rows.forEach((r) => r.sheet?.hold()); }
+    if (state === 'closed' && was !== 'closed' && !this.still) {
+      this.hold(true);
+      this.rows.forEach((r) => r.sheet?.hold());
+      this.s.later(() => this.makeIdle(IDLE), 900);
+    }
   }
 
   /** The covers may load now (the book has been asked for): the rub needs them, the drawings do not. */
@@ -272,8 +282,15 @@ export class SketchSpread {
    * rubbed back to the drawing.
    */
   landing(i: number): void {
-    const row = this.rows[i];
-    if (!row) return;
+    this.coming = i;
+    this.expect();
+  }
+
+  private expect() {
+    const row = this.rows[this.coming], i = this.coming;
+    if (!row) return; // the rows aren't laid out yet: the build comes back here
+    this.coming = -1;
+    if (!row.pic.hasAttribute('data-carried')) return;
     const seen = new MutationObserver(() => {
       if (row.pic.hasAttribute('data-carried')) return;
       seen.disconnect();
@@ -294,7 +311,7 @@ export class SketchSpread {
 
   private build() {
     const { root } = this;
-    this.rows.forEach((r) => r.sheet?.canvas.remove());
+    this.rows.forEach((r) => r.sheet?.el.remove());
     this.s.off();
     this.s = new Frames();
     const s = this.s;
@@ -362,11 +379,12 @@ export class SketchSpread {
       s.on(r.el, 'blur', () => this.leave());
     });
     this.lay(0); this.lay(1); this.aim();
+    this.expect();
 
     // The drawings. An open or opening book needs them now; a shut one makes them one at a time while the
     // page is idle, the right page's first, and never during the intro.
     if (this.state !== 'closed') this.makeAll();
-    else s.later(() => this.makeIdle([3, 4, 5, 0, 1, 2]), 2600);
+    else s.later(() => this.makeIdle(IDLE), 2600);
   }
 
   /** The notes' heights, and from them the one size an open row has wherever it is. */
@@ -387,13 +405,12 @@ export class SketchSpread {
 
   private make(i: number) {
     const row = this.rows[i], sketch = sketches[this.projects[i]?.slug];
-    if (!row || row.sheet || !sketch || !this.pw) return;
+    if (row?.sheet) { if (this.waiting) row.sheet.ready(); return; }
+    if (!row || !sketch || !this.pw) return;
     // A shut book's drawings are made when the cover comes down, the left page's and the right page's at once.
     const waits = this.waiting;
-    const sheet = makeSheet(this.s, sketch, this.pw, { settled: !waits, still: this.still });
-    if (waits) sheet.hold();
-    sheet.canvas.style.left = sheet.canvas.style.top = `${-sheet.margin}px`;
-    row.pic.prepend(sheet.canvas);
+    const sheet = makeSheet(this.s, sketch, this.pw, W0 / W1, { settled: !waits, still: this.still });
+    row.pic.prepend(sheet.el);
     row.sheet = sheet;
     this.covers.get(i)?.forEach(([img, rank]) => sheet.picture(img, rank));
   }
@@ -436,7 +453,7 @@ export class SketchSpread {
     this.root.toggleAttribute('data-waiting', on);
   }
 
-  /** The pen makes all six, a row of the spread at a time: each page's first, then its second, then its third. */
+  /** The brush makes all six, a row of the spread at a time: each page's first, then its second, then its third. */
   private drawAll() {
     if (!this.waiting) return;
     this.hold(false);

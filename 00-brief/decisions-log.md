@@ -4,6 +4,22 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-25 · Works: the six sketches are drawn with one thick brush
+
+**Decision:** The pen and crayon sketches on `/works` are replaced by brush drawings, after John Hejduk. One thing on each cover is one filled shape, and what it says is left open in it. The rest is a few strokes of the same brush, and one colour taken from the cover. The bigger the filled shape, the thinner its ink, so no drawing outweighs the others.
+
+**Still true:** a sketch draws what is on its cover, measured off it, so the rub from drawing to cover lands. The rows, the notes, the rub and the eraser are as they were.
+
+**How it was chosen:** Yankun picked six artists to learn from (Ando, Oldenburg, Dufy, Hejduk, Kahn, Molnár). Five free-form scenes for the AI Assistant were rejected, because the reveal had nothing to land on. Of five that kept to the cover, Yankun picked Brush, then asked for less weight in the dark shapes. That version, Lighter, carries about 30% less ink.
+
+**Rejected:** solid ink in every filled shape (the assistant and ZAO outweighed the rest); a dry brush (its speckle broke up the writing left open in the shapes).
+
+**Found on the way:** coming back from a case study, the board no longer flew home, because it looked for its row before the row had a size. It waits now.
+
+**Prototype:** `03-prototype-explore/works-sketchbook/brush-six/` (Lighter).
+
+---
+
 ## 2026-12-21 · Deploys go out in two steps
 
 **Decision:** `npm run deploy` (`site/scripts/deploy.ts`) replaces the build and Wrangler commands. It publishes the new files beside the old page, waits until every server has them, then publishes the new page.
