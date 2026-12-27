@@ -85,11 +85,11 @@ export default function Notebook({ engine, state, onClose, keyboardOpen, childre
         </div>
         <div className={styles.cast} ref={engine.ref('cast')} />
         <div className={styles.cover} ref={engine.ref('cover')} aria-hidden="true">
-          <div className={styles.front}>
+          <div className={styles.front} ref={engine.ref('front')}>
             <FieldCover active={state === 'closed'} />
             <div className={styles.frontShade} ref={engine.ref('frontShade')} />
           </div>
-          <div className={styles.back} style={{ backgroundImage: `url(${NOTEBOOK_ASSETS.spread})` }}>
+          <div className={styles.back} ref={engine.ref('back')} style={{ backgroundImage: `url(${NOTEBOOK_ASSETS.spread})` }}>
             <div className={styles.backShade} ref={engine.ref('backShade')} />
           </div>
           <div className={styles.edge} ref={engine.ref('edge')} />

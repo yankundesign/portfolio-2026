@@ -28,7 +28,10 @@ export type NotebookState = 'closed' | 'opening' | 'open' | 'closing';
  * this is that and a frame or two, so the lining never comes over ink that is still there.
  */
 const LEFT_PAGE_LEAVES = 400;
-export type NotebookPart = 'layer' | 'book' | 'pages' | 'cover' | 'frontShade' | 'backShade' | 'cast' | 'edge' | 'ribbon' | 'shadowL' | 'shadowR';
+/** How far the eye is from the page, in px: the layer's `perspective` in Notebook.module.css. */
+const EYE = 2200;
+
+export type NotebookPart = 'layer' | 'book' | 'pages' | 'cover' | 'front' | 'back' | 'frontShade' | 'backShade' | 'cast' | 'edge' | 'ribbon' | 'shadowL' | 'shadowR';
 
 export interface NotebookExtras {
   tiltX: number;
@@ -207,6 +210,30 @@ export class NotebookEngine {
       sh.style.setProperty('--ly', ly);
       sh.style.setProperty('--shadow-o', so);
     }
+    this.face();
+  }
+
+  /**
+   * Only the side of the cover that faces the eye is there. `backface-visibility`
+   * is not enough: Safari doesn't apply it to a canvas inside the face, so the
+   * front showed through, mirrored, once the cover was past edge-on. The turn is
+   * not at 90° either, unless the hinge is right in front of the eye, so it is
+   * worked out from where the cover stands.
+   */
+  private face() {
+    const { book, front, back } = this.el;
+    if (!book || !front || !back) return;
+    let away = false;
+    if (this.p > 0.25) {
+      const m = new DOMMatrix(book.style.transform), r = Math.PI * this.p, c = Math.cos(r), s = Math.sin(r), x = this.W / 2, y = this.H / 2;
+      // two lines on the board, from the hinge out and down it, and the way from the hinge to the eye
+      const ax = m.m11 * c + m.m31 * s, ay = m.m12 * c + m.m32 * s, az = m.m13 * c + m.m33 * s, bx = m.m21, by = m.m22, bz = m.m23;
+      const ex = window.innerWidth / 2 - (m.m11 * x + m.m21 * y + m.m41), ey = window.innerHeight / 2 - (m.m12 * x + m.m22 * y + m.m42), ez = EYE - (m.m13 * x + m.m23 * y + m.m43);
+      away = (ay * bz - az * by) * ex + (az * bx - ax * bz) * ey + (ax * by - ay * bx) * ez < 0;
+    }
+    // '' and not 'visible': with the book open, the whole cover is hidden
+    front.style.visibility = away ? 'hidden' : '';
+    back.style.visibility = away ? '' : 'hidden';
   }
 
   /** Cover angle and every light that depends on it. */

@@ -37,6 +37,7 @@ In `src/interactions/`:
   - While closed it cracks the cover on request (`peek`, a critically damped spring) and swings the ribbon tail as a damped pendulum.
   - The two pages of the works spread are made together. The left page lies under the cover's lining until the cover is down (k = 0.85 of the open); the engine then swaps the cover for the whole spread and marks the pages `data-flat`, and from that moment both pages' drawings and names come in while the camera finishes. The cover lifts off bare paper.
   - The back of the cover has no backing colour, and its shade is clipped to the board: either one past the board's edge shows as a pale panel while the cover swings.
+  - `face` hides the side of the cover that is turned away, and works out which that is from where the eye is. Don't leave it to `backface-visibility`: Safari doesn't apply it to the cover's canvas, and the front showed through the lining, mirrored, for the second half of every turn (fixed December 26, 2026).
   - API: `open()`, `close()`, `showOpen()` (instant, for direct `/works` visits), `aim()` for pointer extras, `peek()`, and `ref(part)` callbacks.
   - Nothing may show past the shut cover's outline while it is cracked open under the cursor. The board's thickness (`.edge`) stops where the corners start to round, and `halfSpread` holds the spine back (it stands a hair past the boards).
 - **The cover** (`WheatField`, via `FieldCover`). WebGL 2, no library. Three files:
