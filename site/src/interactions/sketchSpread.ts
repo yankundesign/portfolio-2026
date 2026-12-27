@@ -453,7 +453,7 @@ export class SketchSpread {
     this.root.toggleAttribute('data-waiting', on);
   }
 
-  /** The brush makes all six, a row of the spread at a time: each page's first, then its second, then its third. */
+  /** The hand makes all six, a row of the spread at a time: each page's first, then its second, then its third. */
   private drawAll() {
     if (!this.waiting) return;
     this.hold(false);

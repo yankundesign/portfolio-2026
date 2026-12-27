@@ -4,6 +4,24 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-26 · Works: the six sketches are in line and wash
+
+**Decision:** The brush drawings on `/works` are replaced by line and wash, so the open notebook is in the same hand as its new cover. A loose brush comes first: the shade on the one thing in front, the one colour, and the headings. Then a fine pen draws every edge exactly.
+
+- **The rule:** the brush is loose and the pen is exact, and the two don't meet. The shade lies the same small step to the right of its line and under it everywhere, so the light always comes from the top left.
+- **The shade has one strength on all six.** The brush drawings thinned it by size. Here the pen has to be read on top of it.
+- **Weight:** about a third less ink than the brush drawings.
+
+**Still true:** a sketch draws what is on its cover, measured off it, so the rub lands. The rows, the notes, the rub and the eraser are as they were.
+
+**How it was chosen:** Yankun wanted the sketches in the cover's visual family. Of three versions (Pen, Grain, Cloth) beside the brush drawings, they asked for the brush and the pen combined: the curve, the brush and the shade of one, the line of the other.
+
+**Rejected:** Grain (fields sown inside the shapes) and Cloth (the front thing cut from the cover's navy) were passed over; Pen alone had no body.
+
+**Prototype:** `03-prototype-explore/works-sketchbook/wheat-six/` (Line and wash).
+
+---
+
 ## 2026-12-26 · The notebook's cover is a field of wheat (Wheat and train replaces Field)
 
 **Decision:** The Field Notebook's cover is a field of wheat with a train behind the hill, after Raoul Dufy's *Champ de blé et train à vapeur*. It replaces Field, chosen earlier the same day and never put live. The type, the margins, the cloth and the way it moves are Field's.

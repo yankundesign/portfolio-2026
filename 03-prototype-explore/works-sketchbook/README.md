@@ -134,3 +134,50 @@ parts stand on is paper. Measured, the six together carry 30% less ink, the assi
 
 **Lighter was picked and built into the site on 2026-12-25** (`site/src/interactions/sketchBrush.ts`, `sketchShapes.ts`, `site/src/data/sketches.ts`).
 It replaced the pen and crayon sketches. This folder stays as the reference.
+
+## The six sketches in the cover's hand (2026-12-26)
+
+`wheat-six/index.html`. The notebook has a new cover (Wheat and train), and the thick brush no longer looks like it came from the same
+hand. Three ways to bring the sketches into its family, on the real works page: opening, pointing, the rub and the eraser are the site's
+own code. Keys 1 (Before, called Now below: the brush drawings that were on the site), 2 (Pen), 3 (Line and wash, below), 4 (Grain), 5 (Cloth) or ←/→; C puts the six beside the cover; R shuts the book and opens it again.
+`node build.mjs` in the folder builds it again.
+
+What the three share, taken from the cover's own rules:
+
+- **Two tools**: the cover's fine pen for edges, the cover's grain for everything else.
+- **As many grains as can be seen from there.** Small print is a row of single grains, a heading is an ear lying down, a bar in a chart is
+  an ear standing up.
+- **One breeze**: standing grain leans the way the cover's wheat leans.
+- **One colour, from the project's cover**, as before. Every shape is still measured off its cover, so the rub lands on it.
+
+What sets them apart is how the front thing on each cover is made (the same six things as in `brush-six`):
+
+| | The front thing | Ink on the page, beside Now |
+|---|---|---|
+| **Pen** | an outline, like everything else | about a quarter |
+| **Grain** | no outline: it is sown, dots at the far end and grains at the near one, like the hill | about a quarter |
+| **Cloth** | a piece of the notebook's own cloth (cut from its photograph), written on in paper | about a third more; the AI Assistant over twice |
+
+Tried and dropped: a field sown over the lower part of Cloth's pieces, as on the cover. The words could not be read through it.
+The Playground's cards being dealt is the site's, unchanged. The phone list shows no sketches, so nothing changes there.
+
+If one is built in: sowing Grain's fields takes about 150 ms in one go for all six, so sow them one at a time while the page is idle.
+
+### Line and wash (2026-12-26)
+
+**Built into the site the same day** (`site/src/interactions/sketchHand.ts`, `sketchPen.ts`; `site/src/data/sketches.ts`), pixel for pixel what is here.
+The drawings it replaced are kept in `src/now.ts` and `src/shapes.ts`, so this page can still be built.
+
+Yankun asked for Now and Pen in one: the curve, the brush and the shade of Now, with the line of Pen. The drawings are in `src/both.ts`:
+the site's own brush, and the pen over it, on one sheet. The rules, the same for all six:
+
+- **The brush comes first and is loose.** It gives the shade (thinned ink) to the one thing in front, the colour, and the headings,
+  each one stroke that runs dry.
+- **The pen comes second and is exact.** It draws every edge where the cover has it, so the rub still lands.
+- **The two don't meet.** The shade lies a little to the right of its line and under it, by the same step everywhere, so the light always
+  comes from the top left.
+- What can be read from here is a curve of the pen; small print is single grains, as on the cover.
+- One strength of shade for all six (0.5; the site's go by size), because the pen has to read on it. `?shade=0.6` in the address tries another.
+
+About a third less ink than the sketches on the site, and between twice and three times Pen's. It opens as smoothly as they do.
+Dropped on the way: bars filled one by one, whose short strokes broke up; one stroke now goes through all of them.

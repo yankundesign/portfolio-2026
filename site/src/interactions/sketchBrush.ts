@@ -1,6 +1,7 @@
 /**
- * sketchBrush — the works page's drawing tool: one thick brush on the
- * notebook's paper.
+ * sketchBrush — the works page's first drawing tool: one thick brush on the
+ * notebook's paper. The pen (sketchPen.ts) goes over it, and sketchHand.ts holds
+ * the two.
  *
  * A stroke leaves pressure in a buffer, and the paper's tooth decides what
  * shows of it. The brush comes in two ways. As a line (`ink`), its edge is the
@@ -100,7 +101,7 @@ export type Shape = Point[] | [x: number, y: number, rx: number, ry: number];
 /** Paper round the cover for the brush to run onto, in cover units. */
 export const PAPER = 14;
 
-/** What a stroke is laid in: `ink`, the line; `hue`, the cover's one colour; `fill`, the filled shape, in thinned ink. */
+/** What a stroke is laid in: `ink`, the line; `hue`, the cover's one colour; `fill`, the shade, in thinned ink. */
 type Pot = 'ink' | 'hue' | 'fill';
 
 export interface StrokeOptions {
@@ -186,7 +187,7 @@ export interface BrushOptions {
   ink: string;
   hue: string;
   fill: string;
-  /** How strong the colour and the filled shape are laid. */
+  /** How strong the colour and the shade are laid. */
   hueFull: number;
   fillFull: number;
 }

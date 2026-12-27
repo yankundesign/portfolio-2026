@@ -1,5 +1,5 @@
 /**
- * sketchSheet — one sketch on the works page: the brush's drawing, and the rub
+ * sketchSheet — one sketch on the works page: the drawing, and the rub
  * that brings the real cover.
  *
  * Point at the sketch and a crayon goes over it, row by row, out from the row
@@ -7,7 +7,7 @@
  * back to the drawing.
  *
  * The drawing and the rub have a canvas each. The drawing's is made for the
- * size it has at rest, so what the brush left on the paper is seen pixel for
+ * size it has at rest, so what the hand left on the paper is seen pixel for
  * pixel; the rub's is made for the open row, where the cover has to be sharp.
  * Only one of them shows at a time.
  *
@@ -16,9 +16,10 @@
  * again only while the crayon's front is on it. A sheet is made to measure, and
  * made again when the book changes size.
  */
-import { SKETCH_INK, SKETCH_THIN, strength, type Sketch } from '../data/sketches';
+import { SKETCH_INK, SKETCH_SHADE, SKETCH_SMALL, SKETCH_THIN, type Sketch } from '../data/sketches';
 import { clamp } from './motion';
-import { Brush, noise1, PAPER, smooth, tooth } from './sketchBrush';
+import { noise1, PAPER, smooth, tooth } from './sketchBrush';
+import { Hand } from './sketchHand';
 
 /** The hand's slope, and the crayon's width in cover units (192 × 120). */
 const ANGLE = -0.42;
@@ -28,7 +29,7 @@ const RUB_IN = 340;
 const RUB_OUT = 200;
 const FRONT = 2.4;
 const GRAINS = 3e5;
-/** The brush makes a drawing in this long. */
+/** The hand makes a drawing in this long. */
 const DRAW_MS = 1500;
 /** The drawing's canvas, in px to a cover unit: never coarser than the first, never finer than the second. */
 const COARSE = 2;
@@ -51,7 +52,7 @@ export interface Sheet {
   hold(): void;
   /** Have the strokes ready for the next `draw`. Best done while the page is idle; `draw` does it if nobody has. */
   ready(): void;
-  /** The brush makes it, after `wait` ms. */
+  /** The hand makes it, after `wait` ms. */
   draw(wait: number): void;
   /** A plate has landed here as the cover: show it whole, then rub it back to the drawing. */
   landed(): void;
@@ -79,19 +80,19 @@ export function makeSheet(frames: FrameLoop, sketch: Sketch, pw: number, rest: n
   // ─── the drawing ───
 
   const dw = (192 + PAPER * 2) * k, dh = (120 + PAPER * 2) * k;
-  /** The brush, while there is something left to draw; then only what it drew. */
-  let brush: Brush | null = null, drawn: HTMLCanvasElement | null = null;
-  const load = (): Brush => {
-    if (brush) return brush;
-    const b = new Brush({
-      k: clamp(k * rest * dpr, COARSE, FINE), seed: i, ink: SKETCH_INK, hue: sketch.hue, fill: SKETCH_THIN, hueFull: sketch.full, fillFull: strength(sketch),
+  /** The hand, while there is something left to draw; then only what it drew. */
+  let hand: Hand | null = null, drawn: HTMLCanvasElement | null = null;
+  const load = (): Hand => {
+    if (hand) return hand;
+    const h = new Hand({
+      k: clamp(k * rest * dpr, COARSE, FINE), seed: i, ink: SKETCH_INK, thin: SKETCH_SMALL, hue: sketch.hue, fill: SKETCH_THIN, hueFull: sketch.full, fillFull: SKETCH_SHADE,
     });
-    sketch.draw(b);
+    sketch.draw(h);
     drawn?.remove();
-    drawn = b.canvas;
+    drawn = h.canvas;
     drawn.style.cssText = `left:${out}px;top:${out}px;width:${dw}px;height:${dh}px`;
     el.prepend(drawn);
-    return (brush = b);
+    return (hand = h);
   };
 
   // ─── the rub ───
@@ -174,7 +175,7 @@ export function makeSheet(frames: FrameLoop, sketch: Sketch, pw: number, rest: n
       return;
     }
     g.clearRect(0, 0, w2, h2);
-    // what the brush left outside the screen goes last
+    // what the hand left outside the screen goes last
     const fade = clamp((st.t - 0.7) / 0.3);
     if (fade < 1 && drawn && !held) { g.globalAlpha = 1 - fade; g.drawImage(drawn, out, out, dw, dh); g.globalAlpha = 1; }
     had = true;
@@ -185,19 +186,19 @@ export function makeSheet(frames: FrameLoop, sketch: Sketch, pw: number, rest: n
 
   let t0 = 0, waitMs = 0;
   const step = (t: number, dt: number) => {
-    if (brush && !held) {
+    if (hand && !held) {
       if (!t0) t0 = t;
       const a = clamp((t - t0 - waitMs) / DRAW_MS);
-      if (!brush.draw(1 - (1 - a) ** 1.5)) brush = null;
+      if (!hand.draw(1 - (1 - a) ** 1.5)) hand = null;
       if (st.t) st.dirty = true;
     }
-    // the rub waits for its picture, the brush does not
+    // the rub waits for its picture, the drawing does not
     if (st.t !== st.want && (ready || !st.want)) {
       st.t = still ? st.want : clamp(st.t + (st.want ? dt / RUB_IN : -dt / RUB_OUT));
       st.dirty = true;
     }
     if (st.dirty) { paint(); st.dirty = false; }
-    return (!!brush && !held) || (st.t !== st.want && (ready || !st.want));
+    return (!!hand && !held) || (st.t !== st.want && (ready || !st.want));
   };
   const run = () => frames.loop(step);
 
@@ -226,7 +227,7 @@ export function makeSheet(frames: FrameLoop, sketch: Sketch, pw: number, rest: n
   };
 
   const first = load();
-  if (settled) { first.draw(); brush = null; }
+  if (settled) { first.draw(); hand = null; }
   run();
 
   return {
@@ -242,7 +243,7 @@ export function makeSheet(frames: FrameLoop, sketch: Sketch, pw: number, rest: n
     },
     hold() {
       held = true;
-      brush = null;
+      hand = null;
       st.dirty = true;
       run();
     },

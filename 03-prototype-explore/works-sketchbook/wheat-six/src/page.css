@@ -1,0 +1,8 @@
+@font-face { font-family: 'Geist'; src: url('/fonts/geist-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+.beside { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: #e8e3d8; display: grid; grid-template-columns: minmax(220px, 23vw) minmax(0, 1fr); gap: 4.5vw; padding: 48px 60px 110px; align-items: center; }
+.beside .cover { position: relative; aspect-ratio: 100 / 135.2; filter: drop-shadow(0 14px 18px rgba(22, 38, 94, 0.26)); }
+.beside .six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 48px; }
+.beside figure { margin: 0; }
+.beside .drawing { position: relative; aspect-ratio: 192 / 120; }
+.beside figcaption { margin-top: 10px; font: 400 13px/1.4 'Geist', sans-serif; color: var(--ink-soft); }
+@media (max-width: 900px) { .beside { grid-template-columns: 1fr; padding: 24px 24px 110px; } .beside .cover { max-width: 300px; } .beside .six { gap: 24px; } }

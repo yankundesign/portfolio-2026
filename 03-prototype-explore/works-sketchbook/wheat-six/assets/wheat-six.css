@@ -1,0 +1,1843 @@
+:root {
+  /* Color */
+  --ink: #16265e;
+  --ink-soft: #2a3a7a;
+  --ink-muted: rgba(22, 38, 94, 0.2);
+  --ink-faint: rgba(22, 38, 94, 0.08);
+  --ink-wash: rgba(22, 38, 94, 0.11);   /* hand-drawn diagram washes: ink, thinned */
+  --paper: #f4f1ea;
+  --paper-soft: #ebe6d9;
+  --paper-shadow: #ddd6c2;
+  --sticky: #f1e6b8;
+  /* Ink's own hue (227°) at a lighter weight, for the labels that sit on the navy
+   * cloth: “Open →”, the Close tab, “Close ×”. An ink pill vanished on the cover
+   * (#101c3b). Paper type on it is 7.0:1. Not a third colour: the same ink, lifted. */
+  --ink-lift: #3049a6;
+  /* The notebook's navy cloth, as a surface for dark product screens (the
+   * case-study boards, ClothBoard). Not a third colour: the cover's ink in
+   * cloth. --cloth is its base tone, --cloth-shade darkens the photographed
+   * weave to the cover's depth, --cloth-stamp is paper pigment pressed into
+   * it (paper-soft at 82%, as on the cover). */
+  --cloth: #14224f;
+  --cloth-shade: rgba(13, 21, 50, 0.6);
+  --cloth-stamp: rgba(235, 230, 217, 0.82);
+  --cloth-weave: url('../../../../site/public/notebook/cloth-navy.webp');
+  /* Two more grounds for the case-study boards, one per case study (2026-11-16).
+   * Both are lit by the homepage's lamp, at the top left.
+   * Vellum (CHAI): ink mixed into paper at 15% in OKLab. It holds dark and
+   * light screens alike.
+   * Haze (Workflows): ink's own hue (268° in OKLCH; ink is 0.29 / 0.10 / 268)
+   * at lighter weights, from --haze-lamp under the lamp down to --haze-deep in
+   * the far corner. The same ink, lifted, as --ink-lift is. */
+  --vellum: #ced0d5;
+  --haze-lamp: #bccaec;   /* L 0.84 */
+  --haze-light: #7e96d7;  /* L 0.68 */
+  --haze-mid: #455eaa;    /* L 0.50 */
+  --haze: #3d5398;        /* L 0.46, the ground's base */
+  --haze-deep: #192967;   /* L 0.31 */
+  /* Neutral film grain, laid over a ground with `overlay`. */
+  --grain-film: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  /* Typography */
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Fraunces', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  /* Reading face: the case studies' running prose (2026-12-06). Geist, to one
+   * spec: weight 330 at 16px on 28.5px; the case studies set it on 24px
+   * (NotebookCase.module.css). Fraunces keeps every title, claim and
+   * quote there, and on the About page; the homepage and CV keep Fraunces for
+   * body too. The
+   * works page sets an open row's summary and its captions in it.
+   * --measure-reading caps a line at about 70 characters (Geist averages
+   * 0.45em a character). Asides are margin notes and other short-line text:
+   * a narrow column takes tighter leading and a little more weight. */
+  --font-reading: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  --text-reading: 1rem;            /* 16px */
+  --leading-reading: 1.78125;      /* 28.5px */
+  --weight-reading: 330;
+  --measure-reading: 33rem;        /* 528px */
+  --text-reading-lead: 1.125rem;   /* 18px, an opening paragraph */
+  --leading-reading-lead: 1.6667;  /* 30px */
+  --text-aside: 0.9375rem;         /* 15px */
+  --leading-aside: 1.6;            /* 24px */
+  --weight-aside: 350;
+  /* A line set in Geist: a claim, a section's title, a tile's name. Where a page
+   * keeps Fraunces for what is set large (data-face='geist' on a case study,
+   * and the playground). 24px on a desktop, 22px on a phone; a case study has
+   * its own, 22px at 360. */
+  --text-line: clamp(1.375rem, 1.125rem + 0.5vw, 1.5rem);
+  --weight-line: 400;
+  /* Small words in Geist: a drawing's labels, the names under its steps. */
+  --weight-word: 400;
+  /* Mono labels and captions in the case studies' shared pieces. The case
+   * studies set these lighter and tighter, and their lines smaller, in one
+   * place: `.article[data-face='geist']` in NotebookCase.module.css. */
+  --weight-label: 400;
+  --leading-caption: 1.55;
+  /* --font-hand (Caveat) removed in v0.4 — handwriting is not part of the
+   * Swiss editorial plate register. */
+
+  /* Type scale */
+  --text-display-xl: 6rem;       /* 96px — cover name */
+  --text-display-l: 3.75rem;     /* 60px — project titles */
+  --text-display-m: 2.25rem;     /* 36px — section heads */
+  --text-body-lg: 1.375rem;      /* 22px — essay lead */
+  --text-body: 1.125rem;         /* 18px — essay */
+  --text-caption: 0.6875rem;     /* 11px — captions/metadata */
+
+  /* Spacing (8px base) */
+  --space-1: 0.5rem;   /* 8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px — gutter */
+  --space-4: 2rem;     /* 32px */
+  --space-5: 2.5rem;   /* 40px */
+  --space-6: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px — margin desktop */
+  --space-10: 5rem;    /* 80px */
+
+  /* Grid — 12 col plate at 1280px max, 24px gutter, 60px margin.
+   * Computed column width at full container: (1280 - 120 - 11*24) / 12 ≈ 74.67px */
+  --grid-max: 1280px;
+  --grid-columns: 12;
+  --grid-gutter: 1.5rem;  /* 24px */
+  --grid-margin: 3.75rem; /* 60px */
+
+  /* Reading measure — single source of truth for the case-study reading
+   * column. Used by ChaiProject's body grid track, the editorial plate
+   * default width, project header, prose blocks, stub layouts, and any
+   * surface that needs to lock to the same measure. Change it once here. */
+  --reading-measure: 52em;
+
+  /* Column-rulings — very faint vertical lines that mark the 12-col grid on
+   * canvas pages. Visible enough to register as "ruled page," quiet enough
+   * to never compete with the plates. Replaces the old graph-paper texture
+   * (canvas v0.7). */
+  --rule-column: rgba(22, 38, 94, 0.05);
+
+  /* Motion — general */
+  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-page: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-unfold: cubic-bezier(0.34, 1.2, 0.64, 1);
+  /* Settle — the site's motion curve. The cover's line is a damped spring,
+   * e^(−4.4u)·cos(2π·3.2u); interface motion uses the same family, gentled to one
+   * overshoot of about 10%: 1 − e^(−6.5u)·cos(2π·1.25u), sampled at 41 points. */
+  --ease-settle: linear(0, 0.1663, 0.3325, 0.4893, 0.6309, 0.7535, 0.8557, 0.9375, 1, 1.0452, 1.0754, 1.093, 1.1006, 1.1006, 1.095, 1.0857, 1.0743, 1.0619, 1.0496, 1.0379, 1.0274, 1.0183, 1.0107, 1.0046, 1, 0.9966, 0.9944, 0.9931, 0.9925, 0.9925, 0.9929, 0.9936, 0.9945, 0.9954, 0.9963, 0.9972, 0.998, 0.9986, 0.9992, 0.9997, 1);
+  --duration-hover: 160ms;
+  --duration-reveal: 240ms;
+  --duration-transition: 480ms;
+  --duration-turn: 600ms;
+  --duration-cover: 800ms;
+
+  /* Composing / ambient motion tokens removed in v0.4. The Swiss plate is
+   * still — no staggered drops, no ambient breathing, no cursor-reactive
+   * parallax. The only motion tokens that survive are the general
+   * --duration-* / --ease-* set above. */
+
+  /* Notebook transition (desk → canvas signature moment).
+   *
+   * Open: ~1100ms total — slowed from the PRD's 800ms after the v1 review
+   * called out "too fast, too rough." A real hardcover takes time to open;
+   * 800ms felt like a flicker, 1100ms feels weighted.
+   * Close: ~850ms total — also slowed from 600ms. Asymmetric: closing is
+   * dismissal, but it still needs the soft-landing beat to feel crafted.
+   *
+   * Easings were re-tuned in v1.1 — the original paper-ease curve had a
+   * micro-overshoot that read as jitter at this scale. Replaced with
+   * ease-out-expo (confident decel, no overshoot) for the morph + cover
+   * rotation, and ease-in-out-paper for the gentle lift gesture.
+   *
+   * Perspective is set on the overlay wrapper for the cover's rotateY hinge.
+   */
+  --transition-duration-open: 1100ms;
+  --transition-duration-close: 850ms;
+  --transition-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-ease-paper: cubic-bezier(0.42, 0, 0.32, 1);
+  --transition-perspective: 260svh;
+
+  /* Editorial plate chrome (v0.4 — Swiss register) */
+  --rule-plate: rgba(22, 38, 94, 0.16);        /* bleed frame, column ruling, hairlines */
+  --rule-plate-strong: rgba(22, 38, 94, 0.32); /* register marks, stronger chrome */
+  --chrome-tracking: 0.14em;                   /* mono label tracking */
+  --chrome-tracking-tight: 0.08em;             /* mono data tracking (dates, emails) */
+  --chrome-opacity: 0.72;                      /* plate meta text opacity against ink-soft */
+  --plate-margin: 40px;                        /* chrome inset from viewport on desktop */
+  --plate-margin-tablet: 24px;
+  --plate-margin-mobile: 16px;
+}
+
+/* A phone's line is about 45 characters, and a short line takes less leading:
+ * 27px in place of 28.5px. */
+
+@media (max-width: 719px) {
+  :root { --leading-reading: 1.6875; }
+}
+
+/* Browsers without linear() easing get the nearest curve without the overshoot. */
+
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root { --ease-settle: cubic-bezier(0.16, 1, 0.3, 1); }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  line-height: 1.55;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/*
+ * Self-hosted faces (public/fonts/). The files and their unicode ranges are
+ * the ones Google Fonts served for this site: Fraunces with all four axes
+ * (opsz, wght, SOFT, WONK), roman and italic, and JetBrains Mono (wght).
+ * Latin first; Latin Extended loads only if a page uses it. The two Latin
+ * Fraunces files and the Latin mono are preloaded in index.html.
+ */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../../../../site/public/fonts/fraunces-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../../../../site/public/fonts/fraunces-latin-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../../../../site/public/fonts/fraunces-italic-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../../../../site/public/fonts/fraunces-italic-latin-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../../../../site/public/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../../../../site/public/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/*
+ * Geist: the case studies' reading face (--font-reading). Variable weight,
+ * roman and italic, Latin only, from Vercel's geist package (1.9.2, OFL).
+ * It is not preloaded with the homepage's faces; index.html asks for it
+ * early on /works/ pages only. Until it arrives the text sets in a local
+ * sans scaled to Geist's width (0.450em a character against Arial's
+ * 0.434em), so lines break where they will.
+ */
+
+@font-face {
+  font-family: 'Geist';
+  src: url('../../../../site/public/fonts/geist-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('../../../../site/public/fonts/geist-italic-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 103.7%;
+  ascent-override: 96.9%;
+  descent-override: 28.4%;
+  line-gap-override: 0%;
+}
+
+/* Caveat @font-face block removed in v0.4 — handwriting is no longer
+ * part of the Swiss editorial plate register. */
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 0.95;
+  font-weight: 400;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: 0.1em;
+}
+
+/* .hand utility removed in v0.4 — Caveat is no longer part of the system. */
+
+/* ─── Global @keyframes ───────────────────────────────────────────────────
+ *
+ * Kept OUTSIDE any *.module.css file because Vite's CSS Modules will scope
+ * @keyframes names to local hashes (e.g. _ink-drift-mist_1hp4n_1) but does
+ * NOT rewrite animation-name references that live inside `var()` fallbacks.
+ * The mismatch would silently kill the animation — the animation property
+ * resolves to a name that has no matching keyframe rule, so the element
+ * sits frozen on the `from` frame.
+ *
+ * The WatercolorWash component sets `--wash-anim-{layer}` (or falls back
+ * to a literal animation shorthand) referencing these names; the
+ * WashTunePanel writes the same names from JS. Both paths use the
+ * unscoped global name → matches → animation runs.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+/* Mist — atmospheric outer halo. Bold amplitude (1.5× of original
+ * baseline) for visible drift in a brief hover window. */
+
+@keyframes ink-drift-mist {
+  0% {
+    transform: scale(1) rotate(0deg) translate(0, 0);
+  }
+  25% {
+    transform: scale(1.15) rotate(-7.5deg) translate(6%, -3%);
+  }
+  50% {
+    transform: scale(1.09) rotate(6deg) translate(-4.5%, 4.5%);
+  }
+  75% {
+    transform: scale(1.18) rotate(-3deg) translate(3%, 1.5%);
+  }
+  100% {
+    transform: scale(1) rotate(0deg) translate(0, 0);
+  }
+}
+
+/* Primary — body of the wash. Medium amplitude. */
+
+@keyframes ink-drift-primary {
+  0% {
+    transform: scale(1) rotate(0deg) translate(0, 0);
+  }
+  25% {
+    transform: scale(1.06) rotate(3deg) translate(-2%, 2%);
+  }
+  50% {
+    transform: scale(1.08) rotate(-4deg) translate(3%, -1%);
+  }
+  75% {
+    transform: scale(1.04) rotate(2deg) translate(-1%, 2%);
+  }
+  100% {
+    transform: scale(1) rotate(0deg) translate(0, 0);
+  }
+}
+
+/* Core — concentrated dense pool. Subtle amplitude — the focal point holds
+ * relatively still while the mist breathes around it. */
+
+@keyframes ink-drift-core {
+  0% {
+    transform: scale(1) rotate(0deg) translate(0, 0);
+  }
+  25% {
+    transform: scale(1.04) rotate(-1deg) translate(0.5%, -0.5%);
+  }
+  50% {
+    transform: scale(0.96) rotate(1.5deg) translate(-1%, 0.5%);
+  }
+  75% {
+    transform: scale(1.03) rotate(0.5deg) translate(0.5%, 0.5%);
+  }
+  100% {
+    transform: scale(1) rotate(0deg) translate(0, 0);
+  }
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+}
+/*
+ * FieldCover — the type is paper-coloured paint on navy cloth (#ebe6d9 ≈ 12.4:1
+ * on #142350). The canvas (WheatField) draws the cloth, the type and the field;
+ * the photograph and the words below are what stands there until it does. Sizes
+ * are in the board's own width, and match WORDS in wheatField.ts, and LEFT and
+ * RIGHT in wheatDrawing.ts.
+ */
+
+._board_zvkxl_9 {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  color: #ebe6d9;
+}
+
+._photo_zvkxl_16,
+._board_zvkxl_9 canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+._photo_zvkxl_16 {
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+._title_zvkxl_31,
+._years_zvkxl_32 {
+  position: absolute;
+  top: 16.4cqw;
+  font-family: var(--font-reading);
+  line-height: 0;
+  white-space: nowrap;
+}
+
+._title_zvkxl_31 {
+  left: 15.1cqw;
+  font-size: 5.3cqw;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  transform: translateY(-0.34em);
+}
+
+._years_zvkxl_32 {
+  right: 7.8cqw;
+  font-size: 3.6cqw;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  transform: translateY(-0.34em);
+}
+
+/* The canvas has all of it now. Left under the canvas, the photograph also makes
+ * the browser blend the two and scale the result, and the drawing goes soft. */
+._board_zvkxl_9[data-drawn] ._photo_zvkxl_16,
+._board_zvkxl_9[data-drawn] ._title_zvkxl_31,
+._board_zvkxl_9[data-drawn] ._years_zvkxl_32 {
+  visibility: hidden;
+}
+/*
+ * Notebook — geometry follows the open spread (canvas v2 asset): the book
+ * box is the spread, the cover is its right half hinged at the spine, the
+ * front face is the right-hand board (top 3.15%, height 96.25%), and the back
+ * of the cover is the spread's left half (the lining paper).
+ */
+
+._layer_6h95z_8 {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  perspective: 2200px;
+  will-change: transform;
+}
+
+._backdrop_6h95z_17 {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+._layer_6h95z_8[data-state='open'] ._backdrop_6h95z_17 {
+  pointer-events: auto;
+}
+
+._book_6h95z_28 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Contact shadows: blurred ink plates under each half. One blur radius: lifting
+ * changes only their offset and opacity (composited), never the blur (re-raster). */
+._shadow_6h95z_39 {
+  position: absolute;
+  top: 3.4%;
+  height: 95.5%;
+  width: 48%;
+  border-radius: 2% / 1.4%;
+  background: rgba(22, 38, 94, 0.34);
+  filter: blur(24px);
+  opacity: var(--shadow-o, 0.55);
+  transform: translate(var(--lx, 0px), var(--ly, 14px));
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+._shadowRight_6h95z_53 { left: 50.6%; }
+
+._shadowLeft_6h95z_55 {
+  left: 1.4%;
+  transform-origin: 100% 50%;
+  transform: translate(var(--lx, 0px), var(--ly, 14px)) scaleX(var(--left-shadow, 0));
+}
+
+/* The ribbon tail hangs from between the pages of the closed book. */
+._ribbon_6h95z_62 {
+  position: absolute;
+  left: 53.4%;
+  top: 97.2%;
+  width: 1.25%;
+  height: auto;
+  transform-origin: 50% 0;
+  transform: rotate(3deg); /* the engine swings it as a damped pendulum */
+  user-select: none;
+  pointer-events: none;
+}
+
+._pages_6h95z_74 {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+  opacity: 0;
+}
+
+._spread_6h95z_81 {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+._inside_6h95z_90 {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+._inside_6h95z_90:focus {
+  outline: none;
+}
+
+._layer_6h95z_8[data-state='open'] ._inside_6h95z_90 {
+  pointer-events: auto;
+}
+
+/* The cover's shadow falling across the right page as it lifts. */
+._cast_6h95z_106 {
+  position: absolute;
+  left: 50%;
+  top: 2.5%;
+  width: 48%;
+  height: 95%;
+  background: linear-gradient(90deg, rgba(22, 38, 94, 0.55), rgba(22, 38, 94, 0) 70%);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 50%;
+}
+
+._cover_6h95z_118 {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+._front_6h95z_129,
+._back_6h95z_17 {
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+._front_6h95z_129 {
+  left: 0;
+  top: 3.15%;
+  width: 99.2%;
+  height: 96.25%;
+}
+
+._frontShade_6h95z_143 {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  mix-blend-mode: multiply;
+  border-radius: 0 2.6% 2.6% 0 / 0 1.9% 1.9% 0;
+  opacity: 0;
+}
+
+/* No backing colour: the spread is transparent outside the board, and a
+ * backing there showed as a pale panel past the cover's edge, over its shadow. */
+._back_6h95z_17 {
+  inset: 0;
+  transform: rotateY(180deg);
+  overflow: hidden;
+  background-position: 0 0;
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+}
+
+/* The shade falls on the board only: the front face's box, mirrored. */
+._backShade_6h95z_164 {
+  position: absolute;
+  inset: 3.15% 0 0.6% 0.8%;
+  border-radius: 2.6% 0 0 2.6% / 1.9% 0 0 1.9%;
+  background: linear-gradient(90deg, var(--ink), transparent 70%);
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+
+/* Board thickness, seen only while the cover turns (the engine fades it in).
+ * It is the straight run of the fore-edge and tapers into the rounded corners:
+ * any longer and its ends show past them as two hairlines. */
+._edge_6h95z_176 {
+  position: absolute;
+  left: 99.2%;
+  top: 5.2%;
+  width: 1.4%;
+  height: 92.15%;
+  border-radius: 50% / 1.8%;
+  margin-left: -0.7%;
+  background: linear-gradient(90deg, #0f1c46, #1f2f66 60%, #0f1c46);
+  transform: rotateY(90deg);
+  opacity: 0;
+}
+
+/* Close tab: slides out from under the fore-edge once the book is open. */
+._tab_6h95z_190 {
+  position: absolute;
+  left: 99.1%;
+  top: 9%;
+  height: 15%;
+  width: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 7px 7px 0;
+  background: var(--ink-lift);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 2px 3px 8px rgba(22, 38, 94, 0.24);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-26px);
+  pointer-events: none;
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 460ms var(--transition-ease-out-expo),
+    background var(--duration-hover) var(--ease-out);
+}
+
+._tab_6h95z_190 span { writing-mode: vertical-rl; }
+._tab_6h95z_190 i { font-style: normal; font-size: 14px; letter-spacing: 0; line-height: 1; }
+
+._layer_6h95z_8[data-state='open'] ._tab_6h95z_190 {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 220ms, 220ms, 0s;
+}
+
+._layer_6h95z_8[data-state='open'] ._tab_6h95z_190:hover,
+._layer_6h95z_8[data-state='open'] ._tab_6h95z_190:focus-visible {
+  transform: translateX(5px);
+  background: var(--ink); /* pressed in */
+  transition-delay: 0s;
+}
+
+._tab_6h95z_190:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* “Close ×” is the cursor over the paper around the open book. */
+/* Position in `translate` (CursorLabel, inline), size in `transform: scale()` about
+ * origin 0 0 (the pointer), centring on the inner span. Kept on separate
+ * elements and properties on purpose: a minifier folds `scale` into `transform`
+ * when both sit on one rule, which broke the size change in production. */
+._cursor_6h95z_248 {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: scale(0.35);
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 150ms cubic-bezier(0.4, 0, 1, 1), transform 190ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+._cursor_6h95z_248 > span {
+  display: block;
+  padding: 7px 10px 6px;
+  border-radius: 999px;
+  background: var(--ink-lift);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(8, 14, 34, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+._cursor_6h95z_248[data-on='true'] {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 120ms var(--ease-out), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+._cursor_6h95z_248[data-on='true'][data-press='true'] { transform: scale(0.9); transition-duration: 120ms, 120ms; }
+
+._layer_6h95z_8:not([data-state='open']) ._cursor_6h95z_248 { opacity: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  ._layer_6h95z_8[data-state='open'] ._backdrop_6h95z_17 { cursor: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ._cursor_6h95z_248 { transform: scale(1); }
+}
+/*
+ * The playground's six cards: one mark each, in one of three materials.
+ * Paper is the default; blueprint and steel are the two others. The marks are
+ * ink (currentColor), or paper on blueprint.
+ */
+._pc_1qox2_6 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 60 / 95;
+  border-radius: 6.8% / 4.3%;
+  overflow: hidden;
+  color: var(--ink);
+  background: #f8f6f0;
+  will-change: transform;
+}
+
+._pc_1qox2_6 svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+._pc_1qox2_6 svg * { vector-effect: non-scaling-stroke; }
+
+._s_1qox2_28 {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+._f_1qox2_36 { fill: currentColor; }
+
+._soft_1qox2_38 { background: var(--paper-soft); }
+
+._blue_1qox2_40 {
+  color: var(--paper);
+  background:
+    linear-gradient(rgba(244, 241, 234, 0.12) 1px, transparent 1px) 0 0 / 100% 12.5%,
+    linear-gradient(90deg, rgba(244, 241, 234, 0.12) 1px, transparent 1px) 0 0 / 20% 100%,
+    #24398a;
+}
+
+._steel_1qox2_48 {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 1px, rgba(22, 38, 94, 0.06) 1px 2px),
+    linear-gradient(180deg, #e6e9ef, #bcc3d2 60%, #d6dae3);
+}
+
+/* ─── The plate: the cards as a fan on the cover's cloth ───
+ * Laid out in the plate's own units (it is a size container), so the same fan
+ * serves the phone list. Card i is turned
+ * (i − 2.5) · 5.4° about one point below the plate; the numbers are PlateFan's. */
+._plate_1qox2_58 {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+
+._ground_1qox2_65 {
+  position: absolute;
+  inset: 0;
+  background: var(--cloth) var(--cloth-weave) 50% 50% / cover;
+}
+
+._fan_1qox2_71 {
+  --cw: 26.2cqw;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+._fan_1qox2_71 ._pc_1qox2_6 {
+  left: calc((100cqw - var(--cw)) / 2);
+  top: 14cqh;
+  width: var(--cw);
+  transform-origin: 50% calc(var(--cw) * 95 / 60 + 126cqw);
+  transform: rotate(calc((var(--i) - 2.5) * 5.4deg)) translateY(calc(var(--up, 0) * -1px));
+  box-shadow: 0 0.6cqw 1.5cqw rgba(3, 8, 26, 0.35), 0 2.7cqw 5.4cqw rgba(3, 8, 26, 0.38);
+}
+/*
+ * NotebookSketches — the works page's six sketches.
+ *
+ * SketchSpread places every part once, in px, for the book's size, and then
+ * only moves, scales and fades it. So nothing here is sized by layout: a row
+ * has no height, and its parts sit at its corner until they are moved.
+ * Type scales with the book through two numbers the spread sets on the root:
+ * --sk-type for the names, --sk-nz for an open row's notes. Mono never drops
+ * below 11px.
+ */
+
+._sk_svlvv_12 {
+  position: absolute;
+  inset: 0;
+  /* the sheet of paper under an open row: a little lighter than the page it lies on */
+  --sheet: #faf8f2;
+  --sk-type: 1;
+  --sk-nz: 1;
+}
+
+/* The page keeps its heading for a screen reader; the drawings do without the word. */
+._unseen_svlvv_22 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+._list_svlvv_32 {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+._list_svlvv_32 li { display: contents; }
+
+._row_svlvv_40 {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  height: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+._row_svlvv_40:focus-visible { outline: none; }
+._row_svlvv_40:focus-visible ._hit_svlvv_50 { outline: 1.5px solid currentColor; outline-offset: -3px; }
+
+/* What can be clicked: put where the row is going, at once. */
+._hit_svlvv_50 { position: absolute; }
+
+/* Placed once at the row's corner, then only moved, scaled and faded. */
+._leaf_svlvv_56,
+._pic_svlvv_57,
+._name_svlvv_58,
+._small_svlvv_59,
+._notes_svlvv_60 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+._pic_svlvv_57 { transform-origin: 0 0; }
+
+._pic_svlvv_57 [data-sheet],
+._pic_svlvv_57 canvas {
+  position: absolute;
+  display: block;
+  user-select: none;
+}
+
+/* A case study's opening board is on its way home to this picture (PlateCarry). */
+._pic_svlvv_57[data-carried] { visibility: hidden; }
+
+._small_svlvv_59,
+._notes_svlvv_60 { opacity: 0; }
+
+/* Entrance. The two pages are made together. The left page lies under the
+ * cover's lining until the cover is down (the engine marks the pages
+ * `data-flat`); from that moment the brush draws all six and the names come in,
+ * on both pages at once. Until then the right page is bare paper: the spread
+ * marks itself `data-waiting` while the book is shut and while it opens.
+ * Closing, both pages are unmade together too. */
+/* Leaving, an eraser goes over all six at once (sketchEraser.ts, 360 ms): the
+ * rows stay as they are under its canvas (`data-erasing`) and are gone on its
+ * last frame (`data-erased`). The engine holds the cover down for
+ * LEFT_PAGE_LEAVES (400 ms) while it works, and then closes on bare paper.
+ * Keep the two in step, or the cover's lining cuts the left page short.
+ * With reduced motion there is no eraser: the ink fades, as below. */
+._row_svlvv_40 {
+  opacity: 0;
+  transition: opacity 280ms var(--ease-page);
+}
+
+._sk_svlvv_12[data-erasing] ._row_svlvv_40 { opacity: 1; transition: none; }
+._sk_svlvv_12[data-erased] ._row_svlvv_40 { opacity: 0; transition: none; }
+
+/* The eraser's paper: clean page wherever the eraser has been. */
+._sk_svlvv_12 > canvas[data-eraser] {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+._sk_svlvv_12[data-waiting] ._row_svlvv_40[data-page='1'] {
+  opacity: 0;
+  transition: none;
+}
+
+[data-flat] ._row_svlvv_40,
+[data-shown='true'] ._row_svlvv_40 {
+  opacity: 1;
+  transition: opacity 420ms var(--ease-out);
+}
+
+/* ─── A work's name ─── */
+
+._words_svlvv_126 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  transform: translateY(-50%);
+}
+
+._t_svlvv_89 {
+  display: block;
+  font-family: var(--font-display);
+  font-size: calc(22px * var(--sk-type));
+  font-weight: 370;
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+._c_svlvv_144 {
+  display: block;
+  margin-top: calc(5px * var(--sk-type));
+  font-family: var(--font-reading);
+  font-size: calc(13.5px * var(--sk-type));
+  font-weight: 350;
+  line-height: 1.42;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+._small_svlvv_59 ._t_svlvv_89 { font-size: calc(20px * var(--sk-type)); }
+._small_svlvv_59 ._c_svlvv_144 { margin-top: calc(3px * var(--sk-type)); }
+
+/* ─── An open row's notes: a title, a summary, a line of facts ─── */
+
+._notesIn_svlvv_160 { display: block; }
+
+._top_svlvv_162 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+._h_svlvv_50 {
+  font-family: var(--font-display);
+  font-size: calc(25px * var(--sk-nz));
+  font-weight: 350;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+._go_svlvv_177,
+._facts_svlvv_178 {
+  font-family: var(--font-mono);
+  font-size: max(11px, calc(11.5px * var(--sk-nz)));
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The notes say “Read →” only to a keyboard, which has no cursor to say it. */
+._go_svlvv_177 {
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+._row_svlvv_40:focus-visible ._go_svlvv_177 { visibility: visible; }
+
+._sum_svlvv_195 {
+  display: block;
+  max-width: 36em;
+  margin-top: calc(6px * var(--sk-nz));
+  font-family: var(--font-reading);
+  font-size: calc(14px * var(--sk-nz));
+  font-weight: 350;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+._facts_svlvv_178 {
+  display: block;
+  margin-top: calc(12px * var(--sk-nz));
+}
+
+._facts_svlvv_178 span { white-space: nowrap; }
+
+/* ─── The sheet of paper under the open row ───
+ * The drawings are on the notebook's own page; the open row alone gets a
+ * sheet under it. Its edge is cut by hand (the spread sets the outline). */
+._leaf_svlvv_56 {
+  transform-origin: 0 0;
+  opacity: 0;
+  filter: drop-shadow(0 1px 1.5px rgba(22, 30, 70, 0.14));
+}
+
+._leaf_svlvv_56 i {
+  position: absolute;
+  inset: 0;
+  background: var(--sheet);
+}
+
+/* ─── The Playground's cards, on the cover's cloth ─── */
+
+._fan_svlvv_230 {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+._fan_svlvv_230 > span {
+  opacity: 0;
+  will-change: transform, opacity;
+  box-shadow: 0 3px 8px rgba(3, 8, 26, 0.35), 0 14px 28px rgba(3, 8, 26, 0.38);
+}
+
+/* A 1px line, set in the card's own units (--sw, from the spread): asking the
+ * browser to keep it 1px lays the marks out again on every frame the row moves. */
+._pic_svlvv_57 ._fan_svlvv_230 svg * {
+  vector-effect: none;
+  stroke-width: var(--sw, 1);
+}
+
+/* ─── The cursor is the label ───
+ * As “Open →” is on the closed notebook. Position in `translate`
+ * (CursorLabel, inline), size in `transform: scale()` about the pointer,
+ * centring on the inner span. Kept on separate elements and properties on
+ * purpose: a minifier folds `scale` into `transform` when both sit on one rule. */
+._cursor_svlvv_256 {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: scale(0.35);
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 150ms cubic-bezier(0.4, 0, 1, 1), transform 190ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+._cursor_svlvv_256 > span {
+  display: block;
+  padding: 7px 10px 6px;
+  border-radius: 999px;
+  background: var(--ink-lift);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(8, 14, 34, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+._cursor_svlvv_256[data-on='true'] {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 120ms var(--ease-out), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+._cursor_svlvv_256[data-on='true'][data-press='true'] { transform: scale(0.9); transition-duration: 120ms, 120ms; }
+
+@media (hover: hover) and (pointer: fine) {
+  ._sk_svlvv_12[data-cursor],
+  ._sk_svlvv_12[data-cursor] * { cursor: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ._cursor_svlvv_256 { transform: scale(1); }
+  ._row_svlvv_40[data-page='0'],
+  ._row_svlvv_40[data-page='1'] { transition: none; }
+}
+._page_146mt_1 {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow-y: auto;
+  background: var(--paper);
+  padding: 20px var(--plate-margin-mobile) 48px;
+  animation: _paperIn_146mt_1 240ms var(--ease-out) both;
+}
+
+@keyframes _paperIn_146mt_1 {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+._head_146mt_16 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink-muted);
+}
+
+._kicker_146mt_24,
+._close_146mt_25,
+._meta_146mt_26,
+._foot_146mt_27 {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+._kicker_146mt_24 { margin: 0; }
+
+._close_146mt_25 {
+  padding: 8px 12px 7px;
+  border: 1px solid var(--ink-muted);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+._close_146mt_25:focus-visible,
+._entry_146mt_47:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+._title_146mt_52 {
+  margin: 28px 0 20px;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 1;
+}
+
+._list_146mt_64 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 36px;
+}
+
+._entry_146mt_47 {
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+._frame_146mt_79 {
+  position: relative; /* the Playground's plate fills it */
+  display: block;
+  aspect-ratio: 1920 / 1200;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  margin-bottom: 4px;
+}
+
+._frame_146mt_79 img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+._name_146mt_96 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 350;
+  line-height: 1.15;
+}
+
+._sub_146mt_103 {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+._foot_146mt_27 {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink-muted);
+}
+._grain_1s9wa_1 {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.086  0 0 0 0 0.149  0 0 0 0 0.369  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+}
+/*
+ * HomeRoute — 01 · Monograph.
+ * One object, one name. Proportion does the work: the name at poster scale,
+ * everything else at 11px mono, nothing in between.
+ */
+
+._home_158xu_7 {
+  --m: clamp(24px, 4.2vw, 60px);
+  --name: min(17.5vw, 31vh);
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* The cursor is a lamp: a soft light on the paper under it. A fixed-size light
+ * moved by transform (MonographPointer): the GPU moves it, nothing repaints. */
+._lamp_158xu_18 {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 48vmax;
+  height: 48vmax;
+  margin: -24vmax 0 0 -24vmax;
+  pointer-events: none;
+  background: radial-gradient(circle closest-side, rgba(255, 252, 243, 0.75), rgba(255, 252, 243, 0));
+  mix-blend-mode: soft-light;
+  transform: translate3d(50vw, 40vh, 0);
+  will-change: transform;
+  transition: opacity 600ms var(--ease-page);
+}
+
+._frame_158xu_34 {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+._top_158xu_40 {
+  position: absolute;
+  left: var(--m);
+  right: var(--m);
+  top: 0;
+  height: 64px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--grid-gutter);
+  align-items: end;
+  padding-bottom: 14px;
+  border-bottom: 1px solid transparent; /* drawn by .rule, which can ring */
+}
+
+/* The top bar's hairline as a line: it rings where the cursor crosses it, with
+ * the cover line's spring, and draws itself in at the start of a visit. */
+._rule_158xu_51 {
+  position: fixed;
+  left: var(--m);
+  top: 48.5px;
+  z-index: 2;
+  width: calc(100vw - 2 * var(--m));
+  height: 30px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+._rule_158xu_51 path {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+._clock_158xu_74 { font-variant-numeric: tabular-nums; }
+._clock_158xu_74 b { font-weight: inherit; animation: _breathe_158xu_1 2s steps(1) infinite; }
+
+@keyframes _breathe_158xu_1 {
+  50% { opacity: 0.25; }
+}
+
+._top_158xu_40,
+._n_158xu_82,
+._arrow_158xu_83 {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+._c1_158xu_91 { grid-column: 1 / 5; }
+._c2_158xu_92 { grid-column: 5 / 9; text-align: center; }
+._c3_158xu_93 { grid-column: 9 / 13; text-align: right; }
+
+/* The name: Fraunces at optical size 144, WONK on; weight follows the cursor. */
+._name_158xu_96 {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-weight: 300;
+}
+
+._line_158xu_106 {
+  position: absolute;
+  display: block;
+  white-space: nowrap;
+  font-size: var(--name);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
+  clip-path: inset(-0.1em -0.2em -0.3em -0.2em);
+  transition: transform 1000ms var(--ease-page), opacity 700ms var(--ease-page);
+  contain: layout style; /* a weight change re-lays out this line only */
+}
+
+._l1_158xu_119 { left: calc(var(--m) - 0.05em); top: calc(64px + 2.2vh); }
+._l2_158xu_120 { right: calc(var(--m) - 0.02em); bottom: calc(18px + 2.2vh); font-style: italic; }
+
+/* Letters rise out of their line on a homepage visit. They wait 140% below it:
+ * the line's clip reaches 0.3em under it (for the g), so at 110% their tops
+ * showed. Each letter keeps its own layer, so a weight change re-rasterises
+ * one letter, not the page. */
+._ch_158xu_126 {
+  display: inline-block;
+  will-change: transform;
+  transition: transform 1000ms var(--transition-ease-out-expo);
+  transition-delay: calc(200ms + var(--i) * 45ms + var(--line) * 120ms);
+}
+
+._home_158xu_7[data-intro='wait'] ._ch_158xu_126 { transform: translate3d(0, 140%, 0); }
+
+._slot_158xu_135 {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 4px);
+  z-index: 3;
+  height: min(54vh, 62vw);
+  aspect-ratio: 0.7395;
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+._slot_158xu_135:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 6px;
+}
+
+/* The point of view, in the cover title's italic, set against the right
+ * margin: two sentences, each on its own line where the page is wide enough. */
+._aside_158xu_157 {
+  position: absolute;
+  right: var(--m);
+  top: calc(64px + 4.2vh);
+  z-index: 3;
+  width: max-content;
+  max-width: 34vw;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.0625rem, 0.6rem + 0.85vw, 1.3125rem);
+  line-height: 1.28;
+  letter-spacing: -0.005em;
+  font-variation-settings: 'opsz' 36, 'SOFT' 50;
+  text-align: right;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+._aside_158xu_157 span { display: block; }
+
+/* Four rows. The Playground's hand has the paper below them. */
+._index_158xu_180 {
+  position: absolute;
+  left: var(--m);
+  top: calc(50% + 2vh);
+  top: round(calc(50% + 2vh), 1px); /* whole pixels, so the drawn rules stay crisp */
+  z-index: 3;
+  width: min(25vw, 360px);
+}
+
+._index_158xu_180 ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid transparent; /* drawn by .strings */
+}
+
+._index_158xu_180 li {
+  position: relative;
+  border-bottom: 1px solid transparent; /* drawn by .strings */
+}
+
+/* The index's rules, drawn as strings (MonographIndex): plucked where the cursor
+ * crosses them, inked under the row pointed at. */
+._strings_158xu_193 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+._strings_158xu_193 path {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+}
+
+._strings_158xu_193 ._ink_158xu_218 {
+  stroke: var(--ink);
+  stroke-dasharray: 0 2;
+  transition: opacity var(--duration-hover) var(--ease-out);
+}
+
+._index_158xu_180 li:hover ._n_158xu_82,
+._index_158xu_180 li:focus-within ._n_158xu_82 { color: var(--ink); }
+
+._index_158xu_180 a,
+._index_158xu_180 button {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: baseline;
+  width: 100%;
+  /* 56px rows: the label's line, 11px above it and 14.5px below */
+  padding: 11px 0 14.5px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+._index_158xu_180 a:focus-visible,
+._index_158xu_180 button:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+._n_158xu_82 { color: var(--ink-soft); transition: color var(--duration-hover) var(--ease-out); }
+
+/* The label's cell sets the type, so its line gives the row its baseline: the
+ * number and the arrow sit on the label's baseline. */
+._lblCell_158xu_253 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 350;
+  letter-spacing: -0.005em;
+  font-variation-settings: 'opsz' 24, 'SOFT' 0;
+}
+
+/* The label's letters carry their own weight and softness (MonographIndex). A
+ * weight change re-lays out this label only. A contained box has no baseline
+ * of its own (the number and arrow used to hang from its bottom edge), so it
+ * fills the cell's line from the top and the cell's line carries the baseline. */
+._lbl_158xu_253 {
+  display: inline-block;
+  vertical-align: top;
+  contain: layout style;
+}
+
+/* Each arrow moves the way it points: → to the right, ↗ up and to the right. */
+._go_158xu_272 {
+  display: inline-block;
+  transition: transform 520ms var(--ease-settle);
+}
+
+._index_158xu_180 li:hover ._go_158xu_272,
+._index_158xu_180 li:focus-within ._go_158xu_272 { transform: translateX(7px); }
+
+._index_158xu_180 li:hover ._go_158xu_272[data-dir='ne'],
+._index_158xu_180 li:focus-within ._go_158xu_272[data-dir='ne'] { transform: translate(4px, -4px); }
+
+/* Playground's arrow points down, at where its cards land. */
+._index_158xu_180 li:hover ._go_158xu_272[data-dir='s'],
+._index_158xu_180 li:focus-within ._go_158xu_272[data-dir='s'] { transform: translateY(5px); }
+
+/* The hand: the playground's six cards on one arc, about a point below them
+ * (HomeHand). It lies under the index and under the notebook, and is nothing
+ * until the Playground row is pointed at. */
+._hand_158xu_290 {
+  --ch: min(12.5vh, 124px);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 20px);
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: calc(var(--ch) * 1.14);
+  pointer-events: none;
+}
+
+._hand_158xu_290[data-out] { pointer-events: auto; cursor: pointer; }
+
+._hand_158xu_290 > span {
+  width: calc(var(--ch) * 60 / 95);
+  opacity: 0;
+  box-shadow: 0 0 0 1px rgba(22, 38, 94, 0.1), 0 1px 2px rgba(22, 38, 94, 0.16), 0 8px 18px rgba(22, 38, 94, 0.16);
+}
+
+/* About: a photo trails the cursor while the link is hovered. */
+._peek_158xu_311 {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  width: 190px;
+  padding: 8px 8px 30px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 18px 30px rgba(22, 38, 94, 0.18);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+._peek_158xu_311 img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+._peek_158xu_311 span {
+  position: absolute;
+  left: 10px;
+  bottom: 9px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+._peek_158xu_311[data-on='true'] { opacity: 1; }
+
+/* The notebook is set down a beat after the name: opaque within ~40 ms (a slow
+ * fade of navy over paper reads as a grey ghost), coming down 28px on the settle
+ * curve. The transform goes on the book's own fixed layer: on this wrapper it
+ * would re-anchor that fixed layer to the wrapper. */
+._bookFade_158xu_349 {
+  /* its own layer, above the name and labels (frame z 1, lamp z 2) */
+  position: relative;
+  z-index: 10;
+  transition: opacity 140ms cubic-bezier(0.2, 0, 0, 1) 520ms;
+}
+
+._bookFade_158xu_349 > * { transition: transform 1100ms var(--ease-settle) 520ms; }
+
+._home_158xu_7[data-intro='wait'] ._bookFade_158xu_349 { opacity: 0; }
+._home_158xu_7[data-intro='wait'] ._bookFade_158xu_349 > * { transform: translate3d(0, -28px, 0); }
+
+/* The rest of the page: the top bar with the rule, the index and aside last. */
+._home_158xu_7[data-intro='wait'] ._top_158xu_40,
+._home_158xu_7[data-intro='wait'] ._aside_158xu_157,
+._home_158xu_7[data-intro='wait'] ._index_158xu_180 { opacity: 0; }
+._home_158xu_7[data-intro='run'] ._aside_158xu_157,
+._home_158xu_7[data-intro='run'] ._index_158xu_180 { transition: opacity 500ms var(--ease-page) 950ms; }
+
+/* Over the closed notebook, “Open →” is the cursor (CursorLabel): it grows out
+ * of the pointer and shrinks back into it, never flying in from elsewhere. */
+/* Position in `translate` (CursorLabel, inline), size in `transform: scale()` about
+ * origin 0 0 (the pointer), centring on the inner span. Kept on separate
+ * elements and properties on purpose: a minifier folds `scale` into `transform`
+ * when both sit on one rule, which broke the size change in production. */
+._openLabel_158xu_374 {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: scale(0.35);
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 150ms cubic-bezier(0.4, 0, 1, 1), transform 190ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+._openLabel_158xu_374 > span {
+  display: block;
+  padding: 7px 10px 6px;
+  border-radius: 999px;
+  background: var(--ink-lift);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(8, 14, 34, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+._openLabel_158xu_374[data-on='true'] {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 120ms var(--ease-out), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+._openLabel_158xu_374[data-on='true'][data-press='true'] { transform: scale(0.9); transition-duration: 120ms, 120ms; }
+
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  ._home_158xu_7[data-book='closed'] ._slot_158xu_135 { cursor: none; }
+}
+
+/* ─── While the book is open (or opening/closing), the page steps aside ─── */
+._top_158xu_40,
+._rule_158xu_51,
+._aside_158xu_157,
+._index_158xu_180 { transition: opacity 360ms var(--ease-page); }
+
+._home_158xu_7:not([data-book='closed']) ._top_158xu_40,
+._home_158xu_7:not([data-book='closed']) ._rule_158xu_51,
+._home_158xu_7:not([data-book='closed']) ._aside_158xu_157,
+._home_158xu_7:not([data-book='closed']) ._index_158xu_180 { opacity: 0; pointer-events: none; }
+
+._home_158xu_7:not([data-book='closed']) ._l1_158xu_119 { transform: translateX(-38vw); opacity: 0; }
+._home_158xu_7:not([data-book='closed']) ._l2_158xu_120 { transform: translateX(38vw); opacity: 0; }
+._home_158xu_7:not([data-book='closed']) ._lamp_158xu_18 { opacity: 0; }
+
+/* ─── A plate is carried off to its case study (PlateCarry): the notebook
+ * lets go of it and fades, done before the page changes (180 ms). ─── */
+._home_158xu_7[data-leaving] ._bookFade_158xu_349 { opacity: 0; transition: opacity 170ms var(--ease-page); }
+
+/* And carried back: the notebook comes in under the board as it flies home. */
+@keyframes _returned_158xu_1 {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+._home_158xu_7[data-returning] ._bookFade_158xu_349 { animation: _returned_158xu_1 320ms var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  ._ch_158xu_126 { transition: none; }
+  ._home_158xu_7:not([data-book='closed']) ._l1_158xu_119,
+  ._home_158xu_7:not([data-book='closed']) ._l2_158xu_120 { transform: none; }
+  ._lamp_158xu_18 { display: none; }
+  ._clock_158xu_74 b { animation: none; }
+  ._openLabel_158xu_374 { transform: scale(1); }
+  ._index_158xu_180 li ._go_158xu_272 { transform: none; }
+}
+
+/* ─── Narrow screens: the composition stacks; the page scrolls ─── */
+@media (max-width: 900px) {
+  ._home_158xu_7 {
+    --m: var(--plate-margin-mobile);
+    --name: 21vw;
+    overflow-y: auto;
+  }
+
+  ._lamp_158xu_18,
+  ._peek_158xu_311,
+  ._rule_158xu_51,
+  ._strings_158xu_193,
+  ._hand_158xu_290,
+  ._openLabel_158xu_374 { display: none; }
+
+  ._frame_158xu_34 {
+    position: relative;
+    inset: auto;
+    min-height: 100%;
+    display: grid;
+    /* one column, the width of the page between its margins: an auto column
+       grew to its widest unbroken line and pushed everything to the right edge */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto;
+    padding: 0 var(--m) 40px;
+  }
+
+  ._top_158xu_40 {
+    position: relative;
+    left: auto;
+    right: auto;
+    height: auto;
+    border-bottom-color: var(--ink-muted);
+    padding: 18px 0 12px;
+    /* the place and time take their own width, so they end on the margin */
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 4px;
+  }
+
+  ._c1_158xu_91 { grid-column: 1; }
+  ._c2_158xu_92 { grid-column: 1 / -1; text-align: left; grid-row: 2; }
+  ._c3_158xu_93 { grid-column: 2; grid-row: 1; }
+
+  ._name_158xu_96 {
+    position: relative;
+    inset: auto;
+    display: grid;
+    margin-top: 16px;
+  }
+
+  ._line_158xu_106,
+  ._l1_158xu_119,
+  ._l2_158xu_120 {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+
+  ._l2_158xu_120 { justify-self: end; margin-top: -0.12em; }
+
+  ._aside_158xu_157 {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: auto;
+    max-width: 19em;
+    margin-top: 18px;
+    font-size: 1.125rem;
+    text-align: left;
+  }
+
+  ._slot_158xu_135 {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    justify-self: center;
+    height: auto;
+    width: min(64vw, 300px);
+    margin: 28px 0 32px;
+  }
+
+  ._index_158xu_180 {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+  }
+
+  ._index_158xu_180 ul { border-top-color: var(--ink-muted); }
+  ._index_158xu_180 li { border-bottom-color: var(--ink-muted); }
+}
+@font-face { font-family: 'Geist'; src: url('../../../../site/public/fonts/geist-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+.beside { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: #e8e3d8; display: grid; grid-template-columns: minmax(220px, 23vw) minmax(0, 1fr); gap: 4.5vw; padding: 48px 60px 110px; align-items: center; }
+.beside .cover { position: relative; aspect-ratio: 100 / 135.2; filter: drop-shadow(0 14px 18px rgba(22, 38, 94, 0.26)); }
+.beside .six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 48px; }
+.beside figure { margin: 0; }
+.beside .drawing { position: relative; aspect-ratio: 192 / 120; }
+.beside figcaption { margin-top: 10px; font: 400 13px/1.4 'Geist', sans-serif; color: var(--ink-soft); }
+@media (max-width: 900px) { .beside { grid-template-columns: 1fr; padding: 24px 24px 110px; } .beside .cover { max-width: 300px; } .beside .six { gap: 24px; } }
+/*$vite$:1*/
