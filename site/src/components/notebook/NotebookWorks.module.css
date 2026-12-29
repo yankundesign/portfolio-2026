@@ -1,0 +1,11 @@
+.page { height: 100%; }
+
+/* The page's name, for a screen reader: the open book shows what it is. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

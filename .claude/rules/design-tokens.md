@@ -28,7 +28,11 @@ Only two colors (ink + paper). No grays, no accent colors. If a third color feel
 | Body (essay) | Fraunces | 300, 400i | 18px / 1.55 |
 | Case-study reading text | Geist (`--font-reading`) | 330 | 16px / 24px, max 33rem (`--measure-reading`) |
 | Case-study credits, the next project's line | Geist | 330 | 16px / 24px (15px on a phone) |
-| Asides (margin notes, About's captions) | Geist | 350 (`--weight-aside`) | 15px / 24px |
+| Asides (margin notes, About's captions, the homepage's introduction) | Geist | 350 (`--weight-aside`) | 15px / 24px |
+| Homepage: the name | Fraunces | 340, 340i (to 640 under the cursor) | 32px, lh 1.25, tracking -0.015em |
+| Homepage: the line under the name | Geist Mono (`--font-mono-geist`) | 400 | 14px / 24px |
+| The notebook's cover: title, years | Geist | 400, 300 | 4.24% and 2.88% of the cover's width (18px and 12px at 1440 × 900); 1.25 times that at 900px and under (`--type` in `FieldCover.module.css`), tracking -0.015em and 0.01em |
+| Homepage: the index | Fraunces | 350 | 16px; its marks Geist Mono, 11px, tracked 0.12em |
 | Case-study chapter word, next project | Fraunces | 300i, 300 | 60px (40px on a phone), tracking -0.025em |
 | Case-study poster line | Fraunces | 300i | 100px (56px on a phone), lh 0.95, tracking -0.04em |
 | Case-study title's line | Fraunces | 300i | 24px, lh 1.15 |
@@ -36,11 +40,8 @@ Only two colors (ink + paper). No grays, no accent colors. If a third color feel
 | Case studies: a quote | Geist | 360i | 22px (`--text-line`), lh 1.26, tracking -0.02em |
 | Playground: an opened tile's title | Geist | 400 | 24px (22px on a phone), lh 1.22, tracking -0.022em |
 | Case studies and playground: small words (steps, drawing labels, tile names) | Geist | 400 (`--weight-word`; 540 for the scene that is playing) | 16px |
-| Works page, a row's title | Fraunces | 370 | 22px × the book's scale (`--sk-type`), lh 1.14 |
-| Works page, a row's caption | Geist | 350 | 13.5px × `--sk-type`, lh 1.42 |
-| Works page, open row: title | Fraunces | 350 | 25px × `--sk-nz`, lh 1.1 |
-| Works page, open row: summary | Geist | 350 | 14px × `--sk-nz`, lh 1.5 |
-| Works page, open row: facts | JetBrains Mono | 400 | 11.5px × `--sk-nz`, never under 11px, tracked 0.08em |
+| Works page: a cover's name | Geist | 500 | 1.13% of the spread, 12.5–15.5px (14px on a phone), lh 1.36, tracking -0.01em |
+| Works page: its second line, and the label beside the name | Geist | 350 | 1.02% of the spread, 11.5–14px (12.5px on a phone), lh 1.36 |
 | Caption / metadata | JetBrains Mono | 300, 400 | 11–12px, tracked 0.1em |
 | Caption / metadata on case studies | JetBrains Mono | 300 (`--weight-label`) | 12px, tracked 0.08em (captions 0.04em, lh 1.5) |
 | Marginalia (v1) | Caveat | 400, 500 | 2–6 words max |

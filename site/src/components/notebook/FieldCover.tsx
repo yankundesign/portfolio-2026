@@ -9,11 +9,12 @@ export interface FieldCoverProps {
   active: boolean;
 }
 
-const TITLE = 'Field Notebook', YEARS = '2024–2026';
+const TITLE = 'Fieldwork', YEARS = '2024–2026';
 
 /**
  * FieldCover — the Field Notebook's front board: a field of wheat on navy
  * cloth, under two lines of type (WheatField, in interactions/wheatField.ts).
+ * The object is the Field Notebook; its title is “Fieldwork”.
  * The photograph and the words are here in HTML until the field is drawn over them.
  */
 export default function FieldCover({ active }: FieldCoverProps) {

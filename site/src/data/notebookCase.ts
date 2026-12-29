@@ -120,7 +120,7 @@ export interface Glance {
 }
 
 /**
- * The opener: the title set like the homepage's name, the facts, the board,
+ * The opener: the title set roman over italic, the facts, the board,
  * the glance. A one-word title (Ebb) is the italic line alone: `roman` is ''.
  */
 export interface CaseHeader {

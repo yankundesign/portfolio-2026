@@ -2,9 +2,9 @@ import { PluckedLine, type StringFeel } from './pluckedLine';
 
 /**
  * RuleStrings — the case studies' full-measure rules are strings, like the
- * homepage's top rule and index rules (PluckedLine).
+ * homepage's index rules (PluckedLine).
  *
- * One construction rule, the homepage's:
+ * One construction rule:
  *  - A rule draws itself in from the left the first time it comes on screen.
  *  - The cursor crossing it plucks it where it crosses, harder the faster it
  *    crossed, and it rings with the cover line's spring.
@@ -14,7 +14,7 @@ import { PluckedLine, type StringFeel } from './pluckedLine';
  * Touch and reduced motion get the rule drawn, and nothing more.
  */
 
-/** The top rule's feel on the homepage (monographPointer). */
+/** A rule as wide as the page rings wider and slower to show than the index's short ones. */
 const FEEL: StringFeel = { spread: 90, gain: 8, min: 2.5, max: 12, step: 4 };
 /** The line's y inside its svg: room above and below for the ring. */
 export const RULE_Y = 15;

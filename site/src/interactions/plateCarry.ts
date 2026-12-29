@@ -1,22 +1,25 @@
 import { openingStill } from '../data/caseOpeners';
-import { mockupThumb, projects } from '../data/projects';
 import { ease, lerp, tween, type Tween } from './motion';
 
 /**
- * PlateCarry — the works page's plate, carried into its case study and back.
+ * PlateCarry — a cover from the works page, carried into its case study and back.
  *
- * One rule, the works page's own: the frame moves, the picture changes inside
- * it. On the works page the frame is an open row's picture (SketchSpread); a
- * click carries the same frame on, across the change of page, to the case
- * study's opening board. "← Works" carries it home to its row.
+ * One rule: the frame moves, the picture changes inside it. On the works page
+ * the frame is the project's cover (WorkCover); a click carries it on, across
+ * the change of page, to the case study's opening board. "← Works" carries the
+ * board home to the cover.
+ *
+ * What is carried is a copy of the cover itself, as it was when it was clicked.
+ * A cover measures itself by its own width, so the copy is laid out by the
+ * carrier's box and stays the same picture at any size.
  *
  * Out, from the works page:
- *   take   the plate is picked up: a copy of its frame (the carrier, which
- *          lives outside the pages) takes its exact place and comes up a
- *          little; the notebook lets go of it and fades. Then the page changes.
+ *   take   the cover is picked up: its copy (in the carrier, which lives
+ *          outside the pages) takes its exact place and comes up a little;
+ *          the notebook fades. Then the page changes.
  *   land   the case study has its opening board in place. The board starts
  *          at the carrier's box and both fly to where the board belongs, the
- *          carrier by its box in px (its hairline stays 1px), the board under
+ *          carrier by its box in px, the board under
  *          it by transform. One frame loop writes both, so they can't drift
  *          apart (a compositor animation runs ahead of a layout one whenever
  *          the page is busy, and a page that has just mounted is). On the way
@@ -27,9 +30,8 @@ import { ease, lerp, tween, type Tween } from './motion';
  *   bring  the board is picked up: the carrier takes its place holding a copy
  *          of the board, and the page fades. Then the page changes.
  *   home   the open notebook is back, nothing selected. The carrier flies to
- *          the project's row on the works page while the plate's picture
- *          comes back over the board's; the row's own picture takes over in
- *          the frame it lands, and is rubbed back to its drawing.
+ *          the project's cover while a copy of it comes in over the board;
+ *          the cover itself takes over in the frame it lands.
  *
  * Interruptions: a resize, a scroll or the wheel sets everything down at once.
  * If nothing comes for the carrier, it fades. Reduced motion, phones and case
@@ -37,25 +39,24 @@ import { ease, lerp, tween, type Tween } from './motion';
  */
 interface Box { left: number; top: number; width: number; height: number }
 
-export interface PlateSource {
-  /** Where the plate's frame is on screen right now. */
-  from: Box;
-  /** The preview loop, if it is playing in the plate: its current frame is carried. */
-  loop: HTMLVideoElement | null;
-}
-
+/** A cover's corner, in px (WorkCovers.module.css). */
+const CORNER = 2;
 /** Picked up: how long, and how much larger (about its centre). */
 const LIFT_MS = 180;
 const LIFT = 0.025;
 /** The flight: the notebook's camera curve. It leaves from rest and lands softly. */
 const FLY_MS = 780;
 const FLY_EASE = ease.push;
-/** The picture starts to change this far into the flight, and takes this long. */
-const TURN_AT = 0.34;
-const TURN_MS = 340;
-/** Flying home is a shorter trip to a small target: the picture changes sooner. */
+/** Flying home is a shorter trip to a small target. */
 const HOME_MS = 680;
-const HOME_TURN_AT = 0.16;
+/** The picture changes on the way, and takes this long. */
+const TURN_MS = 340;
+/**
+ * How far into the flight it starts to: sooner the more the frame grows, so a
+ * small cover is never seen as large as the board. A large cover's board is 2.6
+ * times its width (0.35), a small one's 5.3 times (0.17).
+ */
+const turnAt = (cover: Box, board: Box) => 0.9 / (board.width / cover.width);
 /** How long the carrier waits for somewhere to land, and for a board's picture. */
 const LOST_MS = 900;
 /** On the way home, the frames to wait for the works page to be laid out before giving up. */
@@ -63,6 +64,10 @@ const HOME_LOOKS = 12;
 const PICTURE_MS = 1400;
 /** To be carried back, the board's top edge must be on screen, at least this far above the window's foot. */
 const SEEN_PX = 120;
+
+/** The frames a carrier stands in its place unseen before it is shown, and the longest it may take over them. */
+const READY_FRAMES = 3;
+const READY_MS = 160;
 
 const wait = (ms: number) => new Promise<void>((r) => { window.setTimeout(r, ms); });
 const boxOf = (r: DOMRect): Box => ({ left: r.left, top: r.top, width: r.width, height: r.height });
@@ -73,6 +78,18 @@ const mix = (a: Box, b: Box, e: number): Box => ({
   width: lerp(a.width, b.width, e),
   height: lerp(a.height, b.height, e),
 });
+/**
+ * A board in a frame of another shape: it fills the frame, whole in one
+ * direction and cropped evenly in the other. It is never squeezed. `x` and `y`
+ * are what is cut off each side, in the board's own px.
+ */
+const fill = (frame: Box, board: { width: number; height: number }) => {
+  const scale = Math.max(frame.width / board.width, frame.height / board.height);
+  return { scale, x: (board.width - frame.width / scale) / 2, y: (board.height - frame.height / scale) / 2 };
+};
+/** What lands and is carried: the board, or on a bare one (a slide with a ground of its own) the slide, at its top left. */
+const faceOf = (board: HTMLElement) => board.querySelector<HTMLElement>('[data-face]') ?? board;
+const cornerOf = (board: HTMLElement) => parseFloat(getComputedStyle(board.querySelector('[data-face] img') ?? board).borderTopLeftRadius) || 0;
 const lifted = (b: Box): Box => ({
   left: b.left - (b.width * LIFT) / 2,
   top: b.top - (b.height * LIFT) / 2,
@@ -85,9 +102,11 @@ class PlateCarry {
   /** The project being carried, and which way. */
   private slug: string | null = null;
   private way: 'out' | 'back' = 'out';
-  /** Where it lands: the case study's board (out) or the sheet's thumbnail frame (back). */
+  /** Where it lands: the case study's board (out) or the project's cover (back). */
   private target: HTMLElement | null = null;
   private gone = false;
+  /** The size the board was picked up at, on the way back: its copy is laid out at that size. */
+  private size = { width: 0, height: 0 };
   private anims: Animation[] = [];
   private flight: Tween | null = null;
   private lost = 0;
@@ -112,7 +131,7 @@ class PlateCarry {
   /** The project whose board is on its way back to the works page, if one is. */
   get returning(): string | null { return this.way === 'back' ? this.slug : null; }
 
-  /** A title is pointed at: fetch its case study's opening still, so the board is ready to land on. */
+  /** A cover is pointed at: fetch its case study's opening still, so the board is ready to land on. */
   expect(slug: string): void {
     const src = openingStill[slug];
     if (!src || this.fetched.has(src)) return;
@@ -123,11 +142,10 @@ class PlateCarry {
   // ─── out: works page → case study ───
 
   /**
-   * Pick the plate up. `onUp` runs when the carrier has taken the plate's
-   * place (the page may let go of it); the promise resolves when the page may
-   * change.
+   * Pick the cover up. `onUp` runs when the carrier has taken its place (the
+   * page may let go of it); the promise resolves when the page may change.
    */
-  async take(slug: string, plate: PlateSource, onUp: () => void): Promise<void> {
+  async take(slug: string, cover: HTMLElement, onUp: () => void): Promise<void> {
     const el = this.el;
     if (!el) return;
     this.clear();
@@ -135,22 +153,29 @@ class PlateCarry {
     this.slug = slug;
     this.way = 'out';
 
-    await this.fill(slug, plate.loop);
+    const settle = this.print(cover);
+    Object.assign(el.style, px(boxOf(cover.getBoundingClientRect())));
+    el.style.borderRadius = `${CORNER}px`;
+    await this.painted(el);
     if (run !== this.run) return;
-    Object.assign(el.style, px(plate.from));
+    settle();
+    const from = boxOf(cover.getBoundingClientRect());
+    Object.assign(el.style, px(from));
     el.dataset.on = 'plate';
     onUp();
-    await this.lift(plate.from);
+    await this.lift(from);
     if (run !== this.run) return;
     // If no board comes for it, the plate fades where it is.
     this.lost = window.setTimeout(() => this.fade(), LOST_MS);
   }
 
   /** The case study's opening board is in place: fly the plate onto it. */
-  land(board: HTMLElement): void {
+  land(opening: HTMLElement): void {
+    const board = faceOf(opening);
     if (this.target === board) { this.gone = false; return; }
     const el = this.el;
-    if (!el || this.way !== 'out' || !this.slug || !el.dataset.on) return;
+    const plate = el?.querySelector<HTMLElement>('[data-plate]');
+    if (!el || !plate || this.way !== 'out' || !this.slug || !el.dataset.on) return;
     window.clearTimeout(this.lost);
     const run = this.run;
     this.target = board;
@@ -159,18 +184,18 @@ class PlateCarry {
     const from = boxOf(el.getBoundingClientRect()); // read before the lift is let go
     const to = boxOf(board.getBoundingClientRect());
     if (!to.width || !to.height) { this.clear(); return; }
-    const radius = parseFloat(getComputedStyle(board).borderTopLeftRadius) || 0;
+    const radius = cornerOf(opening);
 
-    // The carrier's box and the board's transform, from one number.
+    // The carrier's box, and the board's transform and crop, from one number.
     const write = (k: number) => {
       const e = FLY_EASE(k);
-      const box = mix(from, to, e);
+      const box = mix(from, to, e), corner = lerp(CORNER, radius, e);
       Object.assign(el.style, px(box));
-      el.style.borderRadius = `${(radius * e).toFixed(2)}px`;
+      el.style.borderRadius = `${corner.toFixed(2)}px`;
+      const { scale, x, y } = fill(box, to);
       board.style.transformOrigin = '0 0';
-      board.style.transform = k >= 1
-        ? ''
-        : `translate(${box.left - to.left}px, ${box.top - to.top}px) scale(${box.width / to.width}, ${box.height / to.height})`;
+      board.style.transform = k >= 1 ? '' : `translate(${box.left - to.left - x * scale}px, ${box.top - to.top - y * scale}px) scale(${scale})`;
+      board.style.clipPath = k >= 1 ? '' : `inset(${y}px ${x}px round ${corner / scale}px)`;
     };
     this.anims.forEach((a) => a.cancel());
     this.anims = [];
@@ -179,10 +204,11 @@ class PlateCarry {
     this.flight = flight;
     this.listen(true, true);
 
-    // The picture changes once the board has one to show, and not before the flight is under way.
-    const turned = Promise.all([wait(FLY_MS * TURN_AT), Promise.race([this.picture(board), wait(PICTURE_MS)])]).then(() => {
+    // The picture changes once the board has one to show, and not before the flight is under way. The carrier stays,
+    // empty, to cast the board's shadow: the board's own is cropped until it lands.
+    const turned = Promise.all([wait(FLY_MS * turnAt(from, to)), Promise.race([this.picture(board), wait(PICTURE_MS)])]).then(() => {
       if (run !== this.run) return;
-      const turn = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: TURN_MS, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'forwards' });
+      const turn = plate.animate([{ opacity: 1 }, { opacity: 0 }], { duration: TURN_MS, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'forwards' });
       this.anims.push(turn);
       return turn.finished;
     });
@@ -197,7 +223,7 @@ class PlateCarry {
    * wide screen, with motion allowed.
    */
   canBring(slug: string, page: HTMLElement, under: number): boolean {
-    if (this.carrying || !this.el || !this.mockup(slug)) return false;
+    if (this.carrying || !this.el || !this.lands(slug)) return false;
     if (!window.matchMedia('(min-width: 901px)').matches) return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     const board = page.querySelector<HTMLElement>('[data-opening-board]');
@@ -220,12 +246,13 @@ class PlateCarry {
     this.slug = slug;
     this.way = 'back';
 
-    const from = boxOf(board.getBoundingClientRect());
-    this.copy(board, holder, from);
-    await this.fill(slug, null);
-    if (run !== this.run) return;
+    const from = boxOf(faceOf(board).getBoundingClientRect());
+    this.copy(board, holder);
     Object.assign(el.style, px(from));
-    el.style.borderRadius = getComputedStyle(board).borderTopLeftRadius;
+    el.style.borderRadius = `${cornerOf(board)}px`;
+    this.size = { width: from.width, height: from.height };
+    await this.painted(el);
+    if (run !== this.run) return;
     el.dataset.on = 'board';
     page.dataset.leaving = 'true';
     await this.lift(from);
@@ -233,60 +260,64 @@ class PlateCarry {
     this.lost = window.setTimeout(() => this.fade(), LOST_MS);
   }
 
-  /** The open notebook is back: fly the board home to this thumbnail's frame. */
-  home(frame: HTMLElement): void {
-    if (this.target === frame) { this.gone = false; return; }
+  /** The open notebook is back: fly the board home to this cover. */
+  home(cover: HTMLElement): void {
+    if (this.target === cover) { this.gone = false; return; }
     const el = this.el;
     const plate = el?.querySelector<HTMLElement>('[data-plate]');
     const holder = el?.querySelector<HTMLElement>('[data-copy]');
     if (!el || !plate || !holder || this.way !== 'back' || !this.slug || !el.dataset.on) return;
     window.clearTimeout(this.lost);
     const run = this.run;
-    this.target = frame;
+    this.target = cover;
     this.gone = false;
-    // The thumbnail's own frame waits, hidden, for the carrier to land on it.
-    frame.dataset.carried = 'true';
+    // Its copy rides over the board's; the cover itself waits, hidden, for the carrier to land on it.
+    this.print(cover);
+    cover.dataset.carried = 'true';
     // The works page doesn't scroll, and the page that just left may still report one: only a resize counts.
     this.listen(true, false);
 
-    // The notebook is placed by the page's own effects, after this call, and the spread lays its rows out once the
-    // book has a size: measure on the next frame, or on the first after it that has something to measure.
+    // The notebook is placed by the page's own effects, after this call: measure on the next frame, or on the first
+    // after it that has something to measure.
     let looks = 0;
     const fly = () => {
       if (run !== this.run) return;
       const from = boxOf(el.getBoundingClientRect());
-      const to = boxOf(frame.getBoundingClientRect());
+      const to = boxOf(cover.getBoundingClientRect());
       if (!to.width || !to.height) {
         if (++looks < HOME_LOOKS) requestAnimationFrame(fly); else this.clear();
         return;
       }
       const radius = parseFloat(el.style.borderRadius) || 0;
-      const w = parseFloat(holder.style.width) || from.width;
-      const h = parseFloat(holder.style.height) || from.height;
+      const board = this.size;
       const write = (k: number) => {
         const e = FLY_EASE(k);
         const box = mix(from, to, e);
         Object.assign(el.style, px(box));
-        el.style.borderRadius = `${(radius * (1 - e)).toFixed(2)}px`;
-        holder.style.transform = `scale(${box.width / w}, ${box.height / h})`;
+        el.style.borderRadius = `${lerp(radius, CORNER, e).toFixed(2)}px`;
+        const { scale, x, y } = fill(box, board);
+        holder.style.transform = `translate(${-x * scale}px, ${-y * scale}px) scale(${scale})`;
       };
       this.anims.forEach((a) => a.cancel());
       this.anims = [];
       write(0);
       const flight = tween(HOME_MS, write);
       this.flight = flight;
-      // The plate's picture comes back over the board's as it shrinks.
-      const turn = plate.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: TURN_MS, delay: HOME_MS * HOME_TURN_AT, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'both',
+      // The cover comes in over the board as it shrinks: the way out, played backwards.
+      const turned = wait(HOME_MS * (1 - turnAt(to, from)) - TURN_MS).then(() => {
+        if (run !== this.run) return;
+        const turn = plate.animate([{ opacity: 0 }, { opacity: 1 }], { duration: TURN_MS, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'both' });
+        this.anims.push(turn);
+        return turn.finished;
       });
-      this.anims.push(turn);
-      Promise.all([flight.promise, turn.finished]).then(() => { if (run === this.run) this.clear(); }, () => undefined);
+      Promise.all([flight.promise, turned]).then(() => { if (run === this.run) this.clear(); }, () => undefined);
     };
     requestAnimationFrame(fly);
   }
 
   /** Where the carrier was going went away. If it isn't back by the next frame, set everything down. */
-  leave(target: HTMLElement): void {
+  leave(left: HTMLElement): void {
+    const target = faceOf(left);
     if (this.target !== target) return;
     this.gone = true;
     requestAnimationFrame(() => { if (this.gone && this.target === target) this.clear(); });
@@ -294,91 +325,93 @@ class PlateCarry {
 
   // ─── internals ───
 
-  private mockup(slug: string): string | undefined {
-    return projects.find((p) => p.slug === slug)?.mockup;
+  /**
+   * A copy of a cover, put in the carrier. It fills the carrier's box, and a
+   * cover's parts are measured by its width, so it is the same picture at any
+   * size. What the cover shows more of while it is pointed at may still be
+   * moving: the function it returns puts the copy's parts where the cover's
+   * are at that moment.
+   */
+  private print(cover: HTMLElement): () => void {
+    const plate = this.el?.querySelector<HTMLElement>('[data-plate]');
+    if (!plate) return () => undefined;
+    const clone = this.still(cover);
+    delete clone.dataset.carried;
+    plate.replaceChildren(clone);
+    return () => {
+      const parts = clone.querySelectorAll<HTMLElement>('*');
+      const unit = cover.offsetWidth / 100;
+      cover.querySelectorAll<HTMLElement>('*').forEach((part, i) => {
+        const at = getComputedStyle(part).transform, copy = parts[i];
+        if (!copy || at === 'none') return;
+        // in the cover's own units, so it keeps its place as the copy grows
+        const m = new DOMMatrix(at);
+        copy.style.transition = 'none';
+        copy.style.transform = `translate(${(m.m41 / unit).toFixed(3)}cqw, ${(m.m42 / unit).toFixed(3)}cqw)`;
+      });
+    };
   }
 
   /**
-   * The plate's picture: its light copy, the full PNG over it, and the preview
-   * loop's frame if the loop was playing (so the plate doesn't jump back to
-   * its still). Both copies are in the cache; resolves when they can paint, so
-   * the hand-over can't blink.
+   * The carrier stands in its place and is painted there, unseen, so its
+   * pictures are ready when it is shown. Don't call decode() on a copy's
+   * pictures instead: Safari shares a decoded picture between the copy and the
+   * original, and the original goes blank for a frame.
    */
-  private async fill(slug: string, loop: HTMLVideoElement | null): Promise<void> {
-    const el = this.el;
-    const mockup = this.mockup(slug);
-    if (!el) return;
-    const sources = mockup ? [mockupThumb(mockup), mockup] : [];
-    const imgs = Array.from(el.querySelectorAll<HTMLImageElement>('[data-plate] img'));
-    imgs.forEach((img, i) => {
-      const src = sources[i];
-      if (src) img.src = src;
-      else img.removeAttribute('src');
-    });
-    const canvas = el.querySelector<HTMLCanvasElement>('[data-plate] canvas');
-    if (canvas) {
-      delete canvas.dataset.on;
-      if (loop && loop.videoWidth && loop.readyState >= 2) {
-        try {
-          canvas.width = loop.videoWidth;
-          canvas.height = loop.videoHeight;
-          canvas.getContext('2d')?.drawImage(loop, 0, 0);
-          canvas.dataset.on = 'true';
-        } catch {
-          delete canvas.dataset.on;
-        }
-      }
-    }
-    await Promise.race([
-      Promise.all(imgs.filter((img) => img.getAttribute('src')).map((img) => img.decode().catch(() => undefined))),
-      wait(160),
-    ]);
+  private async painted(el: HTMLElement): Promise<void> {
+    el.dataset.on = 'ready';
+    const frame = () => new Promise<void>((r) => { requestAnimationFrame(() => r()); });
+    const frames = (async () => { for (let i = 0; i < READY_FRAMES; i++) await frame(); })();
+    await Promise.race([frames, wait(READY_MS)]);
   }
 
-  /**
-   * A copy of the board, at the board's own size, for the carrier to hold. A
-   * recording is copied as the frame it is showing (or its poster), never as a
-   * second player.
-   */
-  private copy(board: HTMLElement, holder: HTMLElement, box: Box) {
-    const clone = board.cloneNode(true) as HTMLElement;
+  /** A copy of the board, at the board's own size, for the carrier to hold. */
+  private copy(board: HTMLElement, holder: HTMLElement) {
+    const clone = this.still(board);
     clone.removeAttribute('data-opening-board');
     clone.style.transform = '';
     clone.style.transformOrigin = '';
-    const playing = board.querySelector('video');
-    const copied = clone.querySelector('video');
-    if (playing && copied) {
+    clone.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; });
+    holder.replaceChildren(clone);
+    holder.style.width = `${board.offsetWidth}px`;
+    holder.style.height = `${board.offsetHeight}px`;
+    holder.style.transform = '';
+  }
+
+  /**
+   * An element's copy. A recording in it is copied as the frame it is showing
+   * (or its poster), never as a second player.
+   */
+  private still(el: HTMLElement): HTMLElement {
+    const clone = el.cloneNode(true) as HTMLElement;
+    const copies = clone.querySelectorAll('video');
+    el.querySelectorAll('video').forEach((video, i) => {
+      const copied = copies[i];
       let still: HTMLElement | null = null;
-      if (playing.videoWidth && playing.readyState >= 2) {
+      if (video.videoWidth && video.readyState >= 2) {
         try {
           const canvas = document.createElement('canvas');
-          canvas.width = playing.videoWidth;
-          canvas.height = playing.videoHeight;
-          canvas.getContext('2d')?.drawImage(playing, 0, 0);
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          canvas.getContext('2d')?.drawImage(video, 0, 0);
           still = canvas;
         } catch {
           still = null;
         }
       }
-      if (!still && playing.poster) {
+      if (!still && video.poster) {
         const img = new Image();
-        img.src = playing.poster;
-        img.width = playing.width;
-        img.height = playing.height;
+        img.src = video.poster;
+        img.width = video.width;
+        img.height = video.height;
         still = img;
       }
-      if (still) {
-        still.className = copied.className;
-        copied.replaceWith(still);
-      } else {
-        copied.remove();
-      }
-    }
-    clone.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; });
-    holder.replaceChildren(clone);
-    holder.style.width = `${box.width}px`;
-    holder.style.height = `${box.height}px`;
-    holder.style.transform = '';
+      if (!still) still = document.createElement('span'); // a cover's recording that never played: the picture under it shows
+      still.className = copied.className;
+      Object.assign(still.dataset, copied.dataset);
+      copied.replaceWith(still);
+    });
+    return clone;
   }
 
   /** Picked up: it comes a little toward the reader. */
@@ -419,7 +452,7 @@ class PlateCarry {
     out.finished.then(() => { if (run === this.run) this.clear(); }, () => undefined);
   }
 
-  /** Everything is set down: the board and the thumbnail are themselves, the carrier is put away. */
+  /** Everything is set down: the board and the cover are themselves, the carrier is put away. */
   private clear = () => {
     this.run += 1;
     window.clearTimeout(this.lost);
@@ -431,6 +464,7 @@ class PlateCarry {
     if (this.target) {
       this.target.style.transform = '';
       this.target.style.transformOrigin = '';
+      this.target.style.clipPath = '';
       delete this.target.dataset.carried;
     }
     this.slug = null;
@@ -441,8 +475,7 @@ class PlateCarry {
     if (!el) return;
     delete el.dataset.on;
     el.style.borderRadius = '';
-    const canvas = el.querySelector<HTMLCanvasElement>('[data-plate] canvas');
-    if (canvas) { delete canvas.dataset.on; canvas.width = 0; canvas.height = 0; }
+    el.querySelector<HTMLElement>('[data-plate]')?.replaceChildren();
     const holder = el.querySelector<HTMLElement>('[data-copy]');
     if (holder) { holder.replaceChildren(); holder.style.transform = ''; }
   };

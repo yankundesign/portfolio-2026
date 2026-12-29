@@ -2,7 +2,6 @@ import { CursorLabel } from './cursorLabel';
 import { clamp } from './motion';
 import { MonographIndex } from './monographIndex';
 import type { NotebookEngine } from './notebookEngine';
-import { PluckedLine, type StringFeel } from './pluckedLine';
 
 /**
  * MonographPointer — the homepage's response to the cursor, in one frame loop.
@@ -14,24 +13,26 @@ import { PluckedLine, type StringFeel } from './pluckedLine';
  *    switching at its edge.
  *  - “Open →”: over the notebook the label is the cursor (CursorLabel); the
  *    cover cracks a few degrees.
- *  - The name: each letter's weight and softness swell under the cursor. Letter
- *    centres are measured once (after the intro, on resize), never inside the
- *    write loop: reading a box after writing a weight forced ~9 layouts a frame.
- *    Off until the intro has landed and the real pointer has moved; then it
- *    fades in over 400 ms.
- *  - The rule under the top bar rings where the cursor crosses it, with the
- *    cover line's own spring, played in time: e^(−4.4t)·cos(2π·3.2t)
- *    (PluckedLine).
- *  - The index (MonographIndex): its rules are strings too, its labels swell
- *    like the name, and pointing at Works cracks the cover as the book does.
+ *  - The name: each letter's weight and softness swell under the cursor, in a
+ *    Gaussian field sized to the type, so at 32px it still picks out letters
+ *    and not the whole name. The optical size is left to the browser: a cut
+ *    made for a poster has hairlines too thin for this size. Letter centres are
+ *    measured once (after the intro, on resize), never inside the write loop:
+ *    reading a box after writing a weight forced ~9 layouts a frame. Off until
+ *    the intro has landed and the real pointer has moved.
+ *  - The index (MonographIndex): its rules are strings, its labels swell like
+ *    the name, and pointing at Works cracks the cover as the book does.
  *
  * Every part writes only when its value changes; idle frames do nothing.
- * Reduced motion: no lamp, tilt, name or rule; the label still replaces the cursor.
+ * Reduced motion: no lamp, tilt or name; the label still replaces the cursor.
  */
 
-const RULE_LINE_Y = 15; // the top rule's y inside its svg (the svg sits at 48.5px: the 64px bar's border row)
-const RULE_FEEL: StringFeel = { spread: 90, gain: 8, min: 2.5, max: 12, step: 4 };
 const PEEK = 0.026;
+
+/** The name's field: weight at rest (.name in HomeRoute.module.css), what the cursor adds, and its radius in em of the name. */
+const NAME_REST = 340;
+const NAME_SWELL = 300;
+const NAME_REACH = 1.75;
 
 interface Letter { el: HTMLElement; w: number; soft: number; ww: number; ws: number; cx: number; cy: number }
 
@@ -39,7 +40,6 @@ export interface MonographParts {
   slot: HTMLElement;
   name: HTMLElement;
   lamp: HTMLElement;
-  rule: SVGSVGElement;
   openLabel: HTMLElement;
   index: HTMLElement;
 }
@@ -61,17 +61,16 @@ export class MonographPointer {
   private lastT = 0;
   private dirty = true;
   private seen = false;
+  /** No cursor on the page: it has left the window, or it is a finger. */
+  private away = false;
   private inside = false;
   private hover = 0;
-  private nameGain = 0;
   private peeking = 0;
 
   private slotBox: DOMRect | null = null;
-  private ruleBox: DOMRect | null = null;
-  private rulePath: SVGPathElement | null = null;
-  private rule: PluckedLine | null = null;
   private index: MonographIndex | null = null;
   private letters: Letter[] = [];
+  private reach = 1;
   private resizeT = 0;
 
   constructor(engine: NotebookEngine) {
@@ -84,12 +83,10 @@ export class MonographPointer {
     this.my = window.innerHeight * 0.4;
     this.lastX = this.mx;
     this.lastY = this.my;
-    this.rulePath = parts.rule.querySelector('path');
-    this.rule = this.rulePath ? new PluckedLine([this.rulePath], RULE_FEEL) : null;
     this.index = new MonographIndex(parts.index);
     this.index.configure({ reducedMotion: this.reduced });
     this.letters = Array.from(parts.name.querySelectorAll<HTMLElement>('[data-letter]')).map((el) => ({
-      el, w: 300, soft: 0, ww: 300, ws: 0, cx: 0, cy: 0,
+      el, w: NAME_REST, soft: 0, ww: NAME_REST, ws: 0, cx: 0, cy: 0,
     }));
     this.label = new CursorLabel(parts.openLabel);
     this.measure();
@@ -129,12 +126,17 @@ export class MonographPointer {
       // back from the open book under a pointer that may not move: re-check where it is
       this.measure();
       this.dirty = true;
-      // (only a real pointer: the default position, the screen's centre, is on the book)
+      // (only a real pointer: the default position, the screen's centre, may be on the book)
       if (this.seen) {
         this.setInside(this.pointInSlot(this.mx, this.my));
         this.index?.locate(this.mx, this.my);
       }
     }
+  }
+
+  /** The faces are in, and the page has its real size. */
+  ready(): void {
+    this.measure();
   }
 
   /** The intro has landed: measure the letters at rest and let the name respond. */
@@ -143,54 +145,23 @@ export class MonographPointer {
     this.measure();
   }
 
-  /** H3: the rule draws itself across, then rings once from the middle. */
-  drawRule(ms: number): void {
-    this.measure(); // the faces are in now: the index has its real height
-    const path = this.rulePath, box = this.ruleBox, rule = this.rule;
-    if (!path || !box || !rule || this.reduced) return;
-    rule.hold = true;
-    path.setAttribute('d', `M0 ${RULE_LINE_Y} L${box.width.toFixed(1)} ${RULE_LINE_Y}`);
-    path.setAttribute('pathLength', '1');
-    const draw = path.animate(
-      [{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }],
-      { duration: ms, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
-    );
-    const done = () => {
-      path.removeAttribute('pathLength');
-      rule.hold = false;
-    };
-    draw.finished.then(() => {
-      done();
-      rule.pluck(box.width / 2, 5);
-    }, done);
-  }
-
   // ─── measurement (never inside the frame loop's writes) ───
 
   private measure() {
     const parts = this.parts;
     if (!parts) return;
     this.slotBox = parts.slot.getBoundingClientRect();
-    const box = (this.ruleBox = parts.rule.getBoundingClientRect());
-    this.rule?.place(box.left, box.top + RULE_LINE_Y, box.width, RULE_LINE_Y);
     this.index?.measure();
-    if (this.landed) this.measureLetters();
+    if (this.landed) this.measureLetters(parts.name);
   }
 
-  /**
-   * Letter centres at rest, from layout offsets: they ignore transforms, so the
-   * letters can be measured mid-rise or while their line is slid aside for the
-   * open book. (.frame is fixed at 0,0; .name and .line are positioned.)
-   */
-  private measureLetters() {
-    this.letters.forEach((L) => {
-      const line = L.el.offsetParent as HTMLElement | null;
-      const name = line?.offsetParent as HTMLElement | null;
-      const ox = (name?.offsetLeft ?? 0) + (line?.offsetLeft ?? 0);
-      const oy = (name?.offsetTop ?? 0) + (line?.offsetTop ?? 0);
-      L.cx = ox + L.el.offsetLeft + L.el.offsetWidth / 2;
-      L.cy = oy + L.el.offsetTop + L.el.offsetHeight * 0.55;
-    });
+  private measureLetters(name: HTMLElement) {
+    this.reach = NAME_REACH * parseFloat(getComputedStyle(name).fontSize);
+    for (const L of this.letters) {
+      const r = L.el.getBoundingClientRect();
+      L.cx = r.left + r.width / 2;
+      L.cy = r.top + r.height * 0.55;
+    }
   }
 
   private onResize = () => {
@@ -208,15 +179,14 @@ export class MonographPointer {
   private onMove = (e: PointerEvent) => {
     const now = performance.now(), x = e.clientX, y = e.clientY;
     if (this.active && !this.reduced && this.seen) {
-      // every rule the pointer crossed since the last event is plucked where it crossed
-      const ms = now - this.lastT;
-      this.rule?.cross(this.lastX, this.lastY, x, y, ms, now);
-      this.index?.cross(this.lastX, this.lastY, x, y, ms, now);
+      // every string the pointer crossed since the last event is plucked where it crossed
+      this.index?.cross(this.lastX, this.lastY, x, y, now - this.lastT, now);
     }
     this.mx = x; this.my = y;
     this.lastX = x; this.lastY = y; this.lastT = now;
     this.dirty = true;
     this.seen = true;
+    this.away = e.pointerType === 'touch';
     if (this.active) {
       this.setInside(this.pointInSlot(x, y));
       this.index?.locate(x, y);
@@ -225,6 +195,7 @@ export class MonographPointer {
 
   private onDown = () => { if (this.inside) this.label?.press(true); };
   private onLeaveWindow = () => {
+    this.away = true;
     this.setInside(false);
     this.index?.locate(-1, -1);
   };
@@ -275,25 +246,26 @@ export class MonographPointer {
       });
     }
 
-    if (live && this.landed && this.seen) {
-      this.nameGain = Math.min(1, this.nameGain + dt / 0.4);
-      const R = window.innerWidth * 0.2, k = 1 - Math.pow(1 - 0.14, dt * 60);
-      for (const L of this.letters) {
-        const f = Math.exp(-((Math.hypot(this.mx - L.cx, this.my - L.cy) / R) ** 2)) * this.nameGain;
-        L.w += (300 + 330 * f - L.w) * k;
-        L.soft += (100 * f - L.soft) * k;
-        if (Math.abs(L.w - L.ww) > 0.5 || Math.abs(L.soft - L.ws) > 0.5) {
-          L.ww = L.w; L.ws = L.soft;
-          L.el.style.fontWeight = L.w.toFixed(0);
-          L.el.style.fontVariationSettings = `'opsz' 144, 'SOFT' ${L.soft.toFixed(0)}, 'WONK' 1`;
-        }
-      }
-    }
+    if (live && this.landed && this.seen) this.swell(dt);
 
-    this.rule?.step(now);
     this.index?.frame(now, dt, this.mx, this.my, live && this.seen);
     this.syncPeek();
     this.dirty = false;
     this.raf = requestAnimationFrame(this.frame);
   };
+
+  /** The name's letters, eased toward the field around the cursor. */
+  private swell(dt: number) {
+    const k = 1 - Math.pow(1 - 0.16, dt * 60);
+    for (const L of this.letters) {
+      const f = this.away ? 0 : Math.exp(-((Math.hypot(this.mx - L.cx, this.my - L.cy) / this.reach) ** 2));
+      L.w += (NAME_REST + NAME_SWELL * f - L.w) * k;
+      L.soft += (100 * f - L.soft) * k;
+      if (Math.abs(L.w - L.ww) > 0.5 || Math.abs(L.soft - L.ws) > 0.5) {
+        L.ww = L.w; L.ws = L.soft;
+        L.el.style.fontWeight = L.w.toFixed(0);
+        L.el.style.fontVariationSettings = `'SOFT' ${L.soft.toFixed(0)}, 'WONK' 1`;
+      }
+    }
+  }
 }

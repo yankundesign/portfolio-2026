@@ -11,8 +11,13 @@ export interface NotebookProps {
   onClose: () => void;
   /** True when the last interaction was the keyboard: focus the first entry on open. */
   keyboardOpen: boolean;
-  /** The open spread's contents (sized in container units of the spread). */
+  /** What is on the two pages (sized in container units of the spread). */
   children: ReactNode;
+  /**
+   * What is on the left page, again: it is printed on the cover's lining, which
+   * is the left page until the cover is down, and turns with it.
+   */
+  lining?: ReactNode;
 }
 
 /**
@@ -25,7 +30,7 @@ export interface NotebookProps {
  * Closing lives on the book: a tab slides out from under the fore-edge, the
  * paper around the book closes it (there the cursor becomes “Close ×”), and Esc.
  */
-export default function Notebook({ engine, state, onClose, keyboardOpen, children }: NotebookProps) {
+export default function Notebook({ engine, state, onClose, keyboardOpen, children, lining }: NotebookProps) {
   const insideRef = useRef<HTMLDivElement>(null);
   const { labelRef, onPointerMove, onPointerLeave, onPointerDown, hide } = useFollowLabel();
   const open = state === 'open';
@@ -33,19 +38,23 @@ export default function Notebook({ engine, state, onClose, keyboardOpen, childre
   // The label belongs to the open book only.
   useEffect(() => { if (!open) hide(); }, [open, hide]);
 
-  // Land focus inside the book when it opens: on the first title for
-  // keyboard readers, on the contents (nothing highlighted) for pointers.
+  // How it was opened, not what was pressed last: a key pressed later must not move the focus.
+  const byKey = useRef(keyboardOpen);
+  useEffect(() => { if (!open) byKey.current = keyboardOpen; }, [open, keyboardOpen]);
+
+  // Land focus inside the book when it opens: on the first work for
+  // keyboard readers, on the pages (nothing highlighted) for pointers.
   useEffect(() => {
     if (!open) return;
     const id = window.setTimeout(() => {
       const inside = insideRef.current;
       if (!inside) return;
-      const first = inside.querySelector<HTMLElement>('[data-toc-link]');
-      if (keyboardOpen && first) first.focus({ preventScroll: true });
+      const first = inside.querySelector<HTMLElement>('a');
+      if (byKey.current && first) first.focus({ preventScroll: true });
       else inside.focus({ preventScroll: true });
-    }, 450);
+    }, 300);
     return () => window.clearTimeout(id);
-  }, [open, keyboardOpen]);
+  }, [open]);
 
   return (
     <div className={styles.layer} ref={engine.ref('layer')} data-state={state}>
@@ -78,7 +87,6 @@ export default function Notebook({ engine, state, onClose, keyboardOpen, childre
             className={styles.inside}
             tabIndex={-1}
             inert={!open}
-            data-shown={open}
           >
             {children}
           </div>
@@ -90,6 +98,7 @@ export default function Notebook({ engine, state, onClose, keyboardOpen, childre
             <div className={styles.frontShade} ref={engine.ref('frontShade')} />
           </div>
           <div className={styles.back} ref={engine.ref('back')} style={{ backgroundImage: `url(${NOTEBOOK_ASSETS.spread})` }}>
+            <div className={`${styles.inside} ${styles.lining}`} inert>{lining}</div>
             <div className={styles.backShade} ref={engine.ref('backShade')} />
           </div>
           <div className={styles.edge} ref={engine.ref('edge')} />

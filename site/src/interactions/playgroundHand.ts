@@ -4,13 +4,11 @@ import type { Box } from './playgroundWindow';
 /**
  * The playground's six cards, as a hand.
  *
- * One construction rule for both places they appear: card i is turned
- * (i − 2.5) · STEP degrees about one point below the hand, and the cursor's
- * own angle about that point picks a card. The card it picks rises along its
+ * One construction rule: card i is turned (i − 2.5) · STEP degrees about one
+ * point below the hand, and the cursor's own angle about that point picks a card. The card it picks rises along its
  * length by a Gaussian of how far its angle is from the cursor's, on a spring.
  */
 const STEP = 5.4;          // degrees between cards
-const AR = 95 / 60;        // a card's height over its width
 const PICK = 4.2;          // the Gaussian's width, in degrees
 const LIFT = 0.17;         // how far a card rises, of its height
 
@@ -19,68 +17,6 @@ const small = () => matchMedia('(max-width: 900px)').matches;
 /** A card shows its left part (the next one lies over its right), so the part under the cursor is about 2° left of its middle; the top card shows whole. */
 const aim = (i: number, n: number) => (i - (n - 1) / 2) * STEP - (i < n - 1 ? 2 : 0);
 const pick = (phi: number, i: number, n: number, ch: number) => ch * LIFT * Math.exp(-(((phi - aim(i, n)) / PICK) ** 2));
-
-/**
- * PlateFan — the hand on the works page's sixth plate. The cards are placed by
- * CSS (PlaygroundCards.module.css, in the plate's own units); this writes only
- * how far each has risen, `--up`, in the plate's pixels.
- */
-export class PlateFan {
-  private els: HTMLElement[];
-  private st: { up: number; vu: number }[];
-  private raf = 0;
-  private inside = false;
-  private mx = 0;
-  private my = 0;
-  private off = new AbortController();
-  private fan: HTMLElement;
-  // The stylesheet's numbers: a card's width and the pivot's depth (of the plate's width), the cards' top (of its height).
-  private CW = 0.262;
-  private RHO = 1.26;
-  private TOP = 0.14;
-
-  /** `link` is what is pointed at; `fan` holds the cards. */
-  constructor(link: HTMLElement, fan: HTMLElement) {
-    this.fan = fan;
-    this.els = [...fan.querySelectorAll<HTMLElement>('[data-card]')];
-    this.st = this.els.map(() => ({ up: 0, vu: 0 }));
-    const signal = this.off.signal;
-    const at = (e: PointerEvent) => { this.mx = e.clientX; this.my = e.clientY; };
-    link.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'touch' || still() || small()) return;
-      at(e); this.inside = true; this.kick();
-    }, { signal });
-    link.addEventListener('pointermove', (e) => { at(e); if (this.inside) this.kick(); }, { signal });
-    link.addEventListener('pointerleave', () => { this.inside = false; this.kick(); }, { signal });
-  }
-
-  destroy(): void {
-    this.off.abort();
-    cancelAnimationFrame(this.raf);
-    this.els.forEach((el) => el.style.removeProperty('--up'));
-  }
-
-  private kick(): void { if (!this.raf) this.raf = requestAnimationFrame(this.step); }
-
-  private step = (): void => {
-    this.raf = 0;
-    const { fan, st } = this, n = st.length;
-    const W = fan.clientWidth, H = fan.clientHeight, r = fan.getBoundingClientRect();
-    if (!W || !r.width) return;
-    // The book may be drawn larger or smaller than it is laid out: measure the cursor in the plate's own pixels.
-    const k = W / r.width, cx = (this.mx - r.left) * k, cy = (this.my - r.top) * k;
-    const ch = W * this.CW * AR, py = H * this.TOP + ch + W * this.RHO;
-    const phi = (Math.atan2(cx - W / 2, py - cy) * 180) / Math.PI;
-    let busy = false;
-    st.forEach((s, i) => {
-      const target = this.inside ? pick(phi, i, n, ch) : 0;
-      s.vu += (target - s.up) * 0.2; s.vu *= 0.7; s.up += s.vu;
-      if (Math.abs(s.vu) > 0.01 || Math.abs(target - s.up) > 0.02) busy = true; else s.up = target;
-      this.els[i].style.setProperty('--up', s.up.toFixed(2));
-    });
-    if (busy) this.kick();
-  };
-}
 
 export interface HomeHandParts {
   /** The hand: it holds the six cards, under the index. */
@@ -99,7 +35,7 @@ export interface HomeHandParts {
  * One number per card, d: 0 is tucked under the notebook's lower left corner,
  * 1 is its place in the hand. Pointing at the Playground row (or at the hand)
  * deals them, first card first, each on a spring; leaving gathers them, last
- * card first. In the hand, the card under the cursor rises, as on the plate.
+ * card first. In the hand, the card under the cursor rises.
  * At rest there is nothing on the page.
  */
 export class HomeHand {

@@ -11,21 +11,23 @@ This is the Vite + React SPA for the portfolio. Interaction model: Monograph hom
 
 ## Component organization
 
-- **`routes/HomeRoute.tsx`**: the homepage and the works page in one component, mounted for both `/` and `/works`. It holds the name, the index, the About photo, and the URL-to-book sync.
+- **`routes/HomeRoute.tsx`**: the homepage and the works page in one component, mounted for both `/` and `/works`. It holds the name, the line under it, the introduction, the index, the About photo, and the URL-to-book sync.
 - **`components/notebook/`**: the Field Notebook.
   - `Notebook`: the 3D book.
   - `FieldCover`: the front board (`WheatField` draws it).
-  - `NotebookSketches`: the works spread, six sketches (markup only; `SketchSpread` moves it).
-  - `MobileContents`: the works list on phones.
+  - `NotebookWorks`: the works spread: `WorksList` on the two pages, and what flies from it.
+  - `WorksList`: the six works as a list. It is used three times: on the pages, on the cover's lining (`left`, the left page's two), and on the phone (`phone`).
+  - `WorkCovers`: the six covers.
+  - `MobileContents`: the works page on phones.
 - **`components/project/`**: project detail, vertical scroll (plate and reading layouts, metrics).
-- **`components/shared/`**: reusable pieces (`Grain`, `FigCaption`, ink filters, the wash tuner).
+- **`components/shared/`**: reusable pieces (`Grain`, `FigCaption`, `CompanyMark`, ink filters, the wash tuner).
 
 ## CSS Module conventions
 
 - One `.module.css` per component, same directory
 - Reference tokens via `var(--token-name)` — never hardcode values
 - Global styles (`reset.css`, `typography.css`) imported once in `main.tsx`
-- The notebook's spread is a size container: the works page's type scales with the book through `--sk-type` and `--sk-nz`, set by `SketchSpread`; mono labels stay ≥ 11px via `max()`
+- The notebook's spread is a size container: the works page is laid out in `cqw` of it, and its type is `clamp()`ed. A cover is a size container of its own; mono labels stay ≥ 11px via `max()`
 
 ## Interaction code
 
@@ -35,7 +37,9 @@ In `src/interactions/`:
   - Two numbers drive the book: camera `t` (from the slot on the homepage to the centred spread) and cover `p` (closed to flat).
   - It writes transforms and lighting straight to the DOM, with no React render per frame. Lighting variables go on the two shadows that read them, never on the book (that restyled the whole book every frame). The shadows keep one blur radius.
   - While closed it cracks the cover on request (`peek`, a critically damped spring) and swings the ribbon tail as a damped pendulum.
-  - The two pages of the works spread are made together. The left page lies under the cover's lining until the cover is down (k = 0.85 of the open); the engine then swaps the cover for the whole spread and marks the pages `data-flat`, and from that moment both pages' drawings and names come in while the camera finishes. The cover lifts off bare paper.
+  - The covers are printed on the pages, so nothing on them comes in or goes out with the book. The left page lies under the cover until the cover is down, so the cover's lining has the same print (`lining` on `Notebook`, inert). When the cover lies flat (k = 0.85 of the open) the engine shows the whole spread and puts the cover away; nothing changes in that frame, as long as the two prints match. Keep them the one component, with the one `at` (the work pointed at).
+  - While the book is shut the pages are at opacity 0.001 (`UNSEEN`), not 0, and whole. At 0 Chrome doesn't decode the pictures on them until the book opens, and the first opening drops frames twice (70 ms at the click, 60 ms as the lining comes round).
+  - The book is placed before the first paint (`useLayoutEffect` in `useNotebook` and in `HomeRoute`'s URL sync). A frame earlier it has no size, and its Close tab shows in the window's corner.
   - The back of the cover has no backing colour, and its shade is clipped to the board: either one past the board's edge shows as a pale panel while the cover swings.
   - `face` hides the side of the cover that is turned away, and works out which that is from where the eye is. Don't leave it to `backface-visibility`: Safari doesn't apply it to the cover's canvas, and the front showed through the lining, mirrored, for the second half of every turn (fixed December 26, 2026).
   - API: `open()`, `close()`, `showOpen()` (instant, for direct `/works` visits), `aim()` for pointer extras, `peek()`, and `ref(part)` callbacks.
@@ -51,33 +55,35 @@ In `src/interactions/`:
 - **`monographPointer.ts`** (`MonographPointer`, via `useMonographPointer`): the homepage's one frame loop.
   - The lamp, moved by transform.
   - The book's tilt and shadow, with an eased hover amount.
-  - The name's per-letter weight and SOFT. Letter centres are measured once, never inside the write loop.
-  - The top rule that rings where the cursor crosses it.
+  - The name's per-letter weight and SOFT, in a field sized to the type (1.75em), from 340 to 640. The optical size is left to the browser. Letter centres are measured once, never inside the write loop.
   - “Open →” as the cursor over the book.
   - The index (`MonographIndex`), and the cover's crack while Works is pointed at or focused.
   - Each part writes only when its value changes.
-- **`pluckedLine.ts`** (`PluckedLine`): a hairline that is a string. Crossing it plucks it where the cursor crossed, harder the faster it crossed. It rings with a damped spring, e^(−4.4t)·cos(2π·3.2t), falls off as a Gaussian around the pluck, and is pinned at both ends. Plucks add up, so a sweep across several lines strums them. Used for the top rule and the index's five rules.
+- **`roleGlitch.ts`** (`RoleGlitch`, via `useRoleGlitch`): the line under the homepage's name. "Product designer" and "Design engineer" take turns, one change every 2.5 seconds.
+  - The line is a grid: mono letters are the columns, three bands the rows. A tear shows only the two titles, each band whole and slipped by a cell or half of one, with a paler copy out of register and one solid bar. `SCORE` is the eight beats, 50 ms each, in hard steps; the way back reads it mirrored.
+  - The bands are cut for a 24px line (`EDGES`), clear of the letters' own horizontals. Change `.role`'s line height and the cuts must move with it.
+  - It waits while the mouse is on the line, the tab is hidden, the book is open or the playground lies over the page. Reduced motion fades between the two. A screen reader gets one sentence with both titles, and the line itself is `aria-hidden`.
+- **`pluckedLine.ts`** (`PluckedLine`): a hairline that is a string. Crossing it plucks it where the cursor crossed, harder the faster it crossed. It rings with a damped spring, e^(−4.4t)·cos(2π·3.2t), falls off as a Gaussian around the pluck, and is pinned at both ends. Plucks add up, so a sweep across several lines strums them. Used for the index's five rules and the case studies' chapter rules.
 - **`monographIndex.ts`** (`MonographIndex`): the homepage index, run from `MonographPointer`'s loop.
   - Its rules are `PluckedLine`s drawn in one SVG over the list (the `li` borders stay, transparent, for layout). A click pushes the row's own rule down.
   - Each label is one span per letter (`data-glyph`). Weight and SOFT swell under the cursor in a Gaussian field about two letters wide and one row tall; the row pointed at also gets a little heavier as a whole. Keyboard focus counts as a gentle field along the whole word.
   - The row's rule inks outward from where the cursor came in and gathers back to where it left: a dash pattern on the line's own path (`pathLength="1"`), so the ink rings with the string. By keyboard it draws from the left and runs out to the right. It eases but never slower than 1.4 rule lengths a second, so no ink is left behind after a fast sweep.
-  - Letter centres and rule positions are measured with the page (intro, land, resize), never in the write loop. The index's top is rounded to whole pixels so the drawn rules stay crisp.
+  - Letter centres and rule positions are measured with the page (intro, land, resize), never in the write loop. The column's top, the notebook's height and the rows are rounded to whole pixels (`round()` in `HomeRoute.module.css`) so the drawn rules stay crisp.
 - **`cursorLabel.ts`** (`CursorLabel`): a label that is the cursor over one surface (“Open →”, and “Close ×” via `useFollowLabel`). Position goes in `translate`, size in `transform: scale()` about the pointer, and centring on an inner span. Don't put `scale` and `transform` on one rule: the CSS minifier merges them.
-- **The works page's sketches** (`NotebookSketches`, via `useSketchSpread`; data in `data/sketches.ts`, ported from `03-prototype-explore/works-sketchbook/`):
-  - `sketchBrush.ts` (`Brush`): the brush, the first of the two tools. Strokes are queued (`line`, `ring`, `within` / `off` for what the brush keeps inside or off), then laid a little at a time by `draw(t)`, so a drawing can be made in front of you. A stroke leaves pressure in a buffer; the paper's `tooth()` decides what shows. Two ways of laying it: a line (`ink`) and a flat wash (`hue`, `fill`), whose bristles land and lift on their own. The per-pixel loop is the cost: noise is looked up, and a flat stroke's box is cut to the band it really covers. Keep both.
-  - `sketchPen.ts` (`Pen`): the pen, over the brush. Lines whose width breathes, and grains (small print is grains in a row, a word at a time). Marks are queued and each grows from its foot; finished ones are kept on a canvas of their own, so only what is growing is drawn again.
-  - `sketchHand.ts` (`Hand`): the two on one sheet, and the rules for them, written at its top. `shade` (the brush over a shape, a step off its line), `sweep` (one stroke through several small shapes: one by one, strokes that short break up), `heading` (one stroke that runs dry), `writing` (a wave of the pen). `draw(t)` runs the brush over the first 62% and the pen from 30% on.
-  - `sketchShapes.ts`: what the drawings are cut from (`rect`, `round`, `cut`, `shift`) and the brush's three ways of lying on the paper.
-  - The six drawings are functions in `data/sketches.ts`. The brush's strokes and the pen's marks are each seeded in the order they are queued, so moving one changes the hand of every one after it. The shade has one strength on all six (`SKETCH_SHADE`): the pen has to read on it.
-  - `sketchSheet.ts` (`makeSheet`): one drawing and its rub, on a canvas each, only one showing at a time. The drawing's canvas is made for the size it has at rest, so the brush is seen pixel for pixel; the rub's is made for the open row. Pointed at: a crayon is rubbed across row by row until the cover is there. The crayon is worked pixel by pixel on a budget (`GRAINS`), so its mask is coarser than the screen on a large window; the cover is kept at the screen's own pixels and the mask is scaled up to it. Don't copy the cover at the mask's size: it goes soft. `hold()` blanks it under the shut cover, `ready()` queues the strokes for the next opening (on idle time), `draw()` has the brush make it from nothing, `landed()` rubs a cover back to the drawing.
-  - `sketchEraser.ts` (`eraseSpread`): the drawings rubbed out as the book closes. Prototype: `03-prototype-explore/works-sketchbook/close-eraser.html` (Worked).
-  - `sketchSpread.ts` (`SketchSpread`): the six rows. It works in book units (1435 × 1000) and writes px once per size, then only transforms and opacity, from one spring per page. The row under the pointer is found from a cached rect of the spread, never per-element hit tests. The label that is the cursor is portaled to `body`: inside the book's transform a fixed element is not fixed.
-  - All six sheets are drawn as the cover comes down (`data-flat` while `opening`), a row of the spread at a time on both pages at once. Until then the spread is `data-waiting`, which keeps the right page's names off the paper; the left page's are hidden until `data-flat`. Closing, an eraser goes over all six at once (`sketchEraser.ts`, `ERASE_MS` 360 ms) while the engine holds the cover down for `LEFT_PAGE_LEAVES` (400 ms); the two numbers go together. The cover then closes on bare paper. The eraser starts when the engine takes `data-flat` away, and works in three goes: every other band lightly, the bands between, then one wider wipe. What it has passed is the notebook's own paper, drawn through its path on one canvas over the spread; the rows stay as they are under it (`data-erasing`) and are hidden on its last frame (`data-erased`). A timer finishes it if frames stall. Reduced motion has no eraser: the rows fade (280 ms in CSS). A direct `/works` visit, a return from a case study and reduced motion get them already drawn. Sheets are built when the book is asked for, or on idle time after 2.6 s.
-  - A click carries the row's picture into its case study (`plateCarry.take` from the `[data-pic]` rect); coming back, `plateCarry.home` flies to that picture. The rows have no size until the book has one, so `home` waits a few frames for something to measure, and `landing` waits for the build. The carry clears its target's transform when it lets go, and here that transform is the picture's place: the spread lays the page out again on landing. Don't remove that.
+- **The works page's covers** (`WorkCovers`, `WorksList`, `NotebookWorks`; data in `data/works.ts`; prototype in `03-prototype-explore/works-grid/`):
+  - Everything in a cover is placed in `cqw` of that cover, so a copy of it is the same picture at any size. `PlateCarry` depends on this.
+  - Pointed at (`data-on`), a cover moves its parts by `transform`; only Ebb (a recording) and the Playground (six states, 900 ms each) do more. `at` lives in `HomeRoute` and is cleared when the book isn't open.
+  - `still` (phones) loads only the frame seen at rest, lazily, and no recording.
+  - On a desktop the pictures are asked for a second after the intro, at the next idle moment, or as soon as the notebook or the Works row is pointed at or focused (`printed` in `HomeRoute`).
+  - The words are one line each and never cut: a small cover may have a shorter second line (`say`), and a small book shorter ones still (`brief`, `short`).
+  - The Playground's cover registers with `playgroundWindow` as what the page opens from.
   - The Playground's row registers its picture with `playgroundWindow` as what the page opens from. Its cards' strokes are sized by `--sw`, not `vector-effect`, which lays the marks out again every frame the row moves.
-- **`plateCarry.ts`** (`plateCarry`, one for the app; `PlateCarrier` in `components/shared/`, mounted in `App.tsx` outside the routes; `usePlateLanding`): the plate carried between the works page and a case study that opens on a board (`data/caseOpeners.ts`). One rule: the frame moves, the picture changes inside it.
-  - Out: a click on a row picks its picture up. The carrier takes the picture's exact place, comes up 2.5%, and the notebook fades (`data-leaving`); the page changes after 180 ms. The case study's opener lands it (`usePlateLanding`, before first paint): the opening board starts at the carrier's box and both fly to the board's place while the carrier's picture gives way to the board. The opener's type inks in around it (`data-arriving`).
-  - Back: “← Works”, while the opening board's top edge is still on screen under the running head. The carrier takes the board's place with a copy of it, the page fades, and on the works page the carrier flies to the project's row (its picture hidden meanwhile by `data-carried`) as the plate's picture comes back. Nothing is selected when it lands; the cover is rubbed back to the drawing. Further down the page, the link is a plain link.
+- **`plateCarry.ts`** (`plateCarry`, one for the app; `PlateCarrier` in `components/shared/`, mounted in `App.tsx` outside the routes; `usePlateLanding`): a cover carried between the works page and its case study's opening board (all four, `data/caseOpeners.ts`). One rule: the frame moves, the picture changes inside it.
+  - Out: a click on a cover picks it up. The carrier takes its exact place with a copy of it, as it was at that moment (a recording is copied as a still), comes up 2.5%, and the notebook fades (`data-leaving`); the page changes after 180 ms. The case study's opener lands it (`usePlateLanding`, before first paint): the opening board starts at the carrier's box and both fly to the board's place while the copy gives way to the board. The opener's type inks in around it (`data-arriving`).
+  - Back: “← Works”, while the opening board's top edge is still on screen under the running head. The carrier takes the board's place with a copy of it, the page fades, and on the works page the carrier flies to the project's cover (hidden meanwhile by `data-carried`) as the cover's copy comes in. Nothing is selected when it lands. Further down the page, the link is a plain link.
+  - The two pictures have different shapes, so the board fills the frame and is cropped (`fill`), never squeezed. The change starts sooner the more the frame grows (`turnAt`): a small cover is never seen as large as the board.
+  - On a bare board (SAP Fieldglass) what lands and is carried is the slide (`data-face` in `ClothBoard`), not the empty board round it.
+  - The carrier stands in its place unseen for three frames before it is shown (`painted`). Don't use `decode()` on a copy's pictures for this: Safari shares the decoded picture with the original, and the original goes blank for a frame.
   - The carrier's box and the board's transform are written by one frame loop. Don't split them into a layout animation and a compositor one: the compositor runs ahead whenever the page is busy, and the two frames come apart.
   - A resize, a scroll or the wheel sets everything down at once; so does the page going away. If nothing comes for the carrier within 900 ms, it fades.
   - Reduced motion, phones and case studies without an opening board never start a carry.
@@ -93,11 +99,11 @@ In `src/interactions/`:
   - `useBoardVideo`: a recording on a board plays, silent, while 40% of its board is on screen. It needs a poster: that is what reduced motion and a failed load show. A pause the reader chose holds. Reduced motion never starts it.
   - `useBoardSequence` (`SequenceBoard`, Workflows): a board whose picture changes over a strip of its steps. It plays while 40% of the stage is on screen, each picture up for `dwell` ms; pointing at, focusing or clicking a step holds it, and leaving the strip lets it go on. A click on the stage enlarges the picture that is up. Reduced motion never plays it.
   - `screenView.ts` (`ScreenView`, via `ScreenInspector` and `useInspect`): a still on a board, enlarged. It grows out of its place to twice its size on the page, never past its capture's pixels and never smaller than the window allows. Where that is larger than the window, the pointer's place in the window is the reader's place on the screen; on touch it scrolls. A click, Esc, the wheel or the page scrolling sends it back. The field is the board's own material, and over it the cursor is “Close ×”. Reduced motion cross-fades.
-  - `ruleStrings.ts` (`RuleStrings`, via `StringRule`): the full-measure chapter rules are `PluckedLine`s with the homepage top rule's feel. One pointer listener and one frame loop for the page; the loop runs only while a string rings, and off-screen rules are never measured. Each rule draws in from the left when it first comes on screen. Touch and reduced motion get the drawn rule only.
+  - `ruleStrings.ts` (`RuleStrings`, via `StringRule`): the full-measure chapter rules are `PluckedLine`s, with a wider ring than the homepage index's. One pointer listener and one frame loop for the page; the loop runs only while a string rings, and off-screen rules are never measured. Each rule draws in from the left when it first comes on screen. Touch and reduced motion get the drawn rule only.
   - `SpringRule`: a damped spring (the notebook's old cover line), y = e^(−4.4u)·cos(2π·3.2u), then flat across the measure, as the case study's closing rule. It draws in on view.
   - `RevealOnScroll` variants: `set` (boards: set down, settling with the cover's spring), `ink` (quotes: fade in place), `rise` (the default, used by the older layouts).
 - **About (`AboutRoute`, `components/about/`):**
-  - `letterField.ts` (`LetterField`): the title's letters swell under the cursor, by the homepage name's rule (a Gaussian field a fifth of the window wide, eased each frame). Letter centres are measured from the title's own corner once the title has risen in, and on resize; the loop runs only while a letter is moving. The page's scroller is `body`, so nothing here reads `window.scrollY`.
+  - `letterField.ts` (`LetterField`): the title's letters swell under the cursor, by the homepage name's rule at poster size (a Gaussian field a fifth of the window wide, eased each frame). Letter centres are measured from the title's own corner once the title has risen in, and on resize; the loop runs only while a letter is moving. The page's scroller is `body`, so nothing here reads `window.scrollY`.
   - `SitePlan`: a plan perspective on a 2D canvas, in three files. `planPen.ts` is the projection and the solids: what is on the cut (`CUT`, 2.1 m) is at true scale and never moves, and everything under it is drawn toward the eye, so level things keep their shape and only upright ones lean. `planHouse.ts` is what is in the house, in metres; each room is clipped to its opening in the cut, and its things are drawn far side first, so within one thing write the parts from the floor up. `sitePlan.ts` moves the eye (cursor, scroll on a phone, keyboard focus), the doors and the lights; it draws nothing while nothing moves. Room names sit on the cut and stay put; “Front door” lies on the ground and moves with it (1080px and up). Under 720px the plan is turned a quarter (`turned`). Reduced motion: at full depth from the start, and the eye stays in the middle.
   - `standsUp.ts` (`StandsUp`, shaders in `standsUpShaders.ts`): the foot's model, in WebGL 2. The walls are instanced boxes on a grid of modules; their heights are also drawn from above into a small map, and each pixel walks that map toward the lamp for its shadow, softer with distance. Nothing is loaded or compiled until the foot is within 75% of a window, and frames run only while it is on screen. A slow machine drops the canvas's density (1.75 down to 1) before it drops frames. The class makes its own `<canvas>`: a context that was let go can't be had again from the same element (StrictMode mounts twice). The light evens out behind the foot's words (`open` in `MODEL_FRAG`); keep that, or the labels wash out when the lamp is over them. Boxes overlap by `LAP` so no cracks show. Reduced motion: it is already standing, and the roofline doesn't swell.
 - **Smaller helpers:**
@@ -108,8 +114,8 @@ In `src/interactions/`:
 
 Reduced motion:
 - The book's open and close become a short cross-fade.
-- The intro, name, lamp, tilt, rule, pendulum and peek are off.
-- The works page's drawings are there from the start, the cover and the drawing change places at once, and the Playground's cards don't rise.
+- The intro, name, lamp, tilt, pendulum and peek are off. The line under the name fades between its two titles.
+- A cover pointed at doesn't move or play, and nothing is carried to a case study: the page changes plainly.
 - The index's rules don't ring and its letters don't follow the cursor. The row's rule cross-fades to ink, its label gets a little heavier, and the arrows stay put.
 - The cursor labels still replace the cursor.
 
@@ -119,12 +125,12 @@ React Router v7 with client-side routing:
 
 | Path | Route |
 | --- | --- |
-| `/` and `/works` | `HomeRoute`, rendered directly in `App.tsx` so it stays mounted across the two. The URL decides whether the book is open. Opening pushes `/works` with `state.fromHome`; closing goes back if it can. A visit that starts on `/works` starts with the book's state `open`, so the name and index never show and slide away. |
+| `/` and `/works` | `HomeRoute`, rendered directly in `App.tsx` so it stays mounted across the two. The URL decides whether the book is open. Opening pushes `/works` with `state.fromHome`; closing goes back if it can. A visit that starts on `/works` starts with the book's state `open`, so the homepage's words never show and fade away. |
 | `/works/:slug` | `ProjectRoute` (case study). Its back link returns to `/works`, which shows the open spread without replaying the opening. |
 | `/cv` | `CvRoute` |
 | `/about` | `AboutRoute` |
 | `/radio` | `RadioRoute`: the playground's receiver (`RadioReceiver`) with a page to itself, on Vellum. Change the radio once and both change. `mountRadio` takes the element it stands on and the `Stage` that says when it may run; keep it scoped, because going back to the playground both radios are in the document for a moment. |
-| `/playground` | `PlaygroundRoute`. Opened from the homepage's fourth line or the works page's sixth sketch on a pointer's screen, it is rendered in `App.tsx` beside `HomeRoute` (`over`), which stays mounted and inert under it (`covered`); `location.state` is `{ from, over }` (`PlaygroundState`), and `over` must match this load of the app (`playgroundWindow.session`). Otherwise it is an ordinary route. `/works/build-with-ai` redirects here. |
+| `/playground` | `PlaygroundRoute`. Opened from the homepage's fourth line or the works page's sixth cover on a pointer's screen, it is rendered in `App.tsx` beside `HomeRoute` (`over`), which stays mounted and inert under it (`covered`); `location.state` is `{ from, over }` (`PlaygroundState`), and `over` must match this load of the app (`playgroundWindow.session`). Otherwise it is an ordinary route. `/works/build-with-ai` redirects here. |
 | `/journal/:slug` | `JournalRoute` |
 | `/colophon` | `ColophonRoute` |
 | `*` | `NotFoundRoute` |
@@ -134,10 +140,10 @@ Route components wire together layer components and data. Keep them thin.
 ## Image handling
 
 - **Notebook assets:** in `public/notebook/` (cover board, v2 spread, ribbon), as WebP at q85. Geometry is in `data/notebook.ts`. The cover's face is the spread's right-hand board, so nothing stretches when it opens.
-- **Project mockups:** in `public/canvas/mockups/` (PNG), each with a light copy in `public/canvas/thumbs/` (640px WebP). An open row on the works page shows the copy, then the PNG; both load once the book is first asked for. Case study screenshots are in `public/images/{slug}/`.
-- **Fonts:** self-hosted in `public/fonts/` (`@font-face` in `styles/typography.css`, three faces preloaded in `index.html`, and Geist where the page opens with it: the notebook, the case studies, the playground).
+- **Covers:** the works page's are built from the screens in `public/covers/` (WebP, and an MP4 for Ebb). The earlier ones, in `public/canvas/`, are no longer shown there. Case study screenshots are in `public/images/{slug}/`.
+- **Fonts:** self-hosted in `public/fonts/` (`@font-face` in `styles/typography.css`, three faces preloaded in `index.html`, Geist where the page opens with it: the homepage, the notebook, the case studies, the playground; and Geist Mono on the homepage, the one page that uses it).
 - **Tab titles:** `titleFor` in `App.tsx` sets one per route.
-- **Plate pattern:** 1px ink border, mono caption. The works page drops "fig." and uses `01 · Title`.
+- **Plate pattern:** 1px ink border, mono caption. The works page's covers have two lines in Geist instead.
 - **Hand-drawn marks:** inline SVG when small.
 - **Lazy-loading:** use `loading="lazy"` on `<img>` tags below the fold.
 

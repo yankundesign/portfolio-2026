@@ -22,25 +22,21 @@ export interface Project {
   role: string;
   subtitle: string;
   /**
-   * One line under the title on the works page (and in the phone
-   * list): what the project is, in one line (about 50 characters at most).
-   * Yankun's own lines, from the subtitle, impact or canvas context.
+   * What the project is, in one line (about 50 characters at most): under its
+   * name on the works page, and where a case study names the next project.
+   * Yankun's own lines, from the case study. A small cover may need a shorter
+   * one (`say` in works.ts).
    */
   caption: string;
   /**
-   * false: on the works page, but not a numbered row in the phone list's
-   * contents. Defaults to true.
+   * false: on the works page, but not one of the numbered case studies
+   * ("02 / 05"). Defaults to true.
    */
   inContents?: boolean;
-  /** What an open row says on the works page: its summary and facts. Omitted: the row shows its caption. */
+  /** Not shown since December 2026: a cover has two lines under it, and the case study says the rest. */
   notes?: PlateNotes;
   /** Where the project opens, when it is not a case study at /works/:slug. */
   path?: string;
-  /**
-   * 'cards': the plate is not a picture but the playground's six cards on the
-   * cover's cloth (PlaygroundPlate), and the page opens out of it.
-   */
-  plate?: 'cards';
   year: string;
   collaborators: string[];
   /** One-line impact for the project. Carried into stub case studies. */
@@ -63,16 +59,15 @@ export interface Project {
 
   // ─── v0.8.1 (open notebook canvas) additions ───
   /**
-   * Optional mockup image path for the canvas project plate. Renders a
-   * paper-shadow placeholder if missing. Place files under
-   * `site/public/canvas/mockups/`.
+   * Not shown since December 2026: the project's earlier cover, a PNG in
+   * `site/public/canvas/mockups/`. The works page's covers are built from real
+   * screens (WorkCovers).
    */
   mockup?: string;
   /** Opens the live project directly instead of a portfolio case study. */
   externalUrl?: string;
   /**
-   * Not shown since December 2026 (the works page's sketches show the still
-   * cover only). A preview loop for the cover (WebM first, MP4
+   * Not shown since December 2026. A preview loop for the cover (WebM first, MP4
    * fallback). Its first and last frames match `mockup`, so both the
    * cover-to-motion crossfade and the loop point are seamless.
    * Place files under `site/public/canvas/previews/`.
@@ -132,7 +127,7 @@ export const projects: Project[] = [
     role: 'agentic AI for control hub admins',
     subtitle:
       'Five prototypes, two pivots, and the one interaction that survived both',
-    caption: 'The agentic experience admins set up and control',
+    caption: 'Workflows admins build once, check, and run',
     notes: {
       // controlHubAgenticNotebook.ts: glance and outcome. Renamed from
       // Control Hub Agentic and moved first on 2026-11-12 (Yankun). The
@@ -312,11 +307,10 @@ export const projects: Project[] = [
     slug: 'playground',
     title: 'Playground',
     path: '/playground',
-    plate: 'cards',
     role: 'ai tools and team systems',
     subtitle:
       'A working shelf of AI builds.',
-    caption: 'A working shelf of AI tools, prompt systems, and team workflows',
+    caption: 'Side projects, tools and experiments, running',
     inContents: false,
     year: '2025–2026',
     collaborators: [],
@@ -336,16 +330,7 @@ export const projects: Project[] = [
   },
 ];
 
-/**
- * A mockup's light copy: a 640px-wide WebP (q85) in `public/canvas/thumbs/`,
- * named after the PNG. An open row on the works page shows it until the full
- * PNG is in; the phone list uses the PNG.
- * A new mockup needs its copy made too.
- */
-export const mockupThumb = (mockup: string): string =>
-  mockup.replace('/canvas/mockups/', '/canvas/thumbs/').replace(/\.png$/, '.webp');
-
-/** The phone list's numbered rows, in this order. The works page's six sketches are SKETCH_ORDER (data/sketches.ts). */
+/** The numbered case studies ("02 / 05"), in this order. The works page has its own order (works.ts). */
 export const contents: Project[] = projects.filter((p) => p.inContents !== false);
 
 /**

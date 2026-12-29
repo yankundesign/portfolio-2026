@@ -50,36 +50,3 @@
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 1px, rgba(22, 38, 94, 0.06) 1px 2px),
     linear-gradient(180deg, #e6e9ef, #bcc3d2 60%, #d6dae3);
 }
-
-/* ─── The plate: the cards as a fan on the cover's cloth ───
- * Laid out in the plate's own units (it is a size container), so the same fan
- * serves the phone list. Card i is turned
- * (i − 2.5) · 5.4° about one point below the plate; the numbers are PlateFan's. */
-.plate {
-  position: absolute;
-  inset: 0;
-  display: block;
-  overflow: hidden;
-}
-
-.ground {
-  position: absolute;
-  inset: 0;
-  background: var(--cloth) var(--cloth-weave) 50% 50% / cover;
-}
-
-.fan {
-  --cw: 26.2cqw;
-  position: absolute;
-  inset: 0;
-  container-type: size;
-}
-
-.fan .pc {
-  left: calc((100cqw - var(--cw)) / 2);
-  top: 14cqh;
-  width: var(--cw);
-  transform-origin: 50% calc(var(--cw) * 95 / 60 + 126cqw);
-  transform: rotate(calc((var(--i) - 2.5) * 5.4deg)) translateY(calc(var(--up, 0) * -1px));
-  box-shadow: 0 0.6cqw 1.5cqw rgba(3, 8, 26, 0.35), 0 2.7cqw 5.4cqw rgba(3, 8, 26, 0.38);
-}

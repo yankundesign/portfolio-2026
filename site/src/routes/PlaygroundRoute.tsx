@@ -21,7 +21,7 @@ import styles from '../components/playground/Playground.module.css';
 export interface PlaygroundRouteProps {
   /**
    * The page lies over the homepage or the works page, which stays mounted
-   * under it (see App): it opened from the plate, or the hand, as a window.
+   * under it (see App): it opened from its cover, or the hand, as a window.
    */
   over?: boolean;
 }
@@ -31,8 +31,8 @@ export interface PlaygroundRouteProps {
  * running. A wall, pictures first: a tile's caption is its name and one fact,
  * and everything else is one click in.
  *
- * It has two ways in, the works page's sixth plate and the homepage's fourth
- * line, and from either it opens as a window: the frame grows from the plate
+ * It has two ways in, the works page's sixth cover and the homepage's fourth
+ * line, and from either it opens as a window: the frame grows from the cover
  * to the page (PlaygroundPage). “← Works” and Esc close it back from the top
  * of the page. A direct visit, a phone and reduced motion get the page plainly.
  *
@@ -59,7 +59,7 @@ export default function PlaygroundRoute({ over = false }: PlaygroundRouteProps) 
   const leftRef = useRef(left);
   useEffect(() => { leftRef.current = left; }, [left]);
 
-  // Before the first paint: over another page, the window starts as the plate.
+  // Before the first paint: over another page, the window starts as what it opened from.
   useLayoutEffect(() => {
     const pg = pgRef.current, edge = edgeRef.current, back = backRef.current;
     if (!pg || !edge || !back) return;
@@ -149,7 +149,7 @@ export default function PlaygroundRoute({ over = false }: PlaygroundRouteProps) 
           </div>
 
           <SpringRule />
-          <p className="foot mono"><span>Field Notebook · Playground</span><span>Typeset in Fraunces, Geist &amp; JetBrains Mono</span></p>
+          <p className="foot mono"><span>Fieldwork · Playground</span><span>Typeset in Fraunces, Geist &amp; JetBrains Mono</span></p>
         </div>
       </main>
 

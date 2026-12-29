@@ -24,7 +24,7 @@ import TypeTuneMount from './components/shared/TypeTuneMount'
  * between them; every other path renders through Routes as before.
  *
  * The playground is the one page that can lie over that place: opened from the
- * homepage's fourth line or the works page's sixth plate, it is a window that
+ * homepage's fourth line or the works page's sixth cover, it is a window that
  * grows out of what was clicked, and the page it came from stays mounted under
  * it. A direct visit to /playground (and a phone, and reduced motion) gets it
  * as an ordinary route.
@@ -34,7 +34,7 @@ const SITE = 'Yankun Wang'
 /** The tab's title for a path: the page first, then the name. */
 function titleFor(pathname: string): string {
   const path = pathname.replace(/\/+$/, '') || '/'
-  if (path === '/') return `${SITE} — Senior product designer`
+  if (path === '/') return `${SITE} — Product designer`
   if (path === '/works') return `Works — ${SITE}`
   if (path === '/cv') return `Résumé — ${SITE}`
   if (path === '/about') return `About — ${SITE}`
@@ -95,7 +95,7 @@ export default function App() {
         {/* Global SVG filter defs — referenced by url(#…) from any element. */}
         <InkFilters />
         <AnimatedRoutes />
-        {/* The works page's plate, while it is carried into a case study. */}
+        {/* A cover from the works page, while it is carried into its case study. */}
         <PlateCarrier />
         {/* In-production tuning overlay. Mounts only when ?tune=wash is in the
          * URL on initial render, so production traffic pays no overhead. */}

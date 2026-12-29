@@ -152,13 +152,15 @@ export class WheatField {
   private lamp = { x: 22, y: -6, on: 0.55 };
   private ro: ResizeObserver;
   private resizeT = 0;
+  /** How large the words were last set (`--type` on the board: larger on a phone). */
+  private type = 0;
 
   constructor(options: WheatFieldOptions) {
     this.o = options;
     const n = this.drawing.marks.length, make = () => new Float32Array(n);
     this.lean = make(); this.leanV = make(); this.bow = make(); this.bowV = make(); this.lag = make(); this.lagV = make();
     this.pose = new Float32Array(n * POSE);
-    this.ro = new ResizeObserver(() => { window.clearTimeout(this.resizeT); this.resizeT = window.setTimeout(() => { if (this.gl && this.fit()) this.draw(); }, 120); });
+    this.ro = new ResizeObserver(this.onResize);
     void this.start();
   }
 
@@ -176,6 +178,7 @@ export class WheatField {
     window.clearTimeout(this.raiseT);
     this.still?.remove();
     this.ro.disconnect();
+    window.removeEventListener('resize', this.onResize);
     window.removeEventListener('pointermove', this.onMove);
     window.removeEventListener('pointerup', this.onLift);
     window.removeEventListener('pointercancel', this.onLift);
@@ -191,7 +194,7 @@ export class WheatField {
     const { cloth, reducedMotion } = this.o;
     try { await cloth.decode(); } catch { return; }
     // the title is part of the picture: wait for its face, but not for long
-    const faces = Promise.all(['500 40px Geist', '400 40px Geist'].map((f) => document.fonts.load(f)));
+    const faces = Promise.all(['400 40px Geist', '300 40px Geist'].map((f) => document.fonts.load(f)));
     const late = await Promise.race([faces.then(() => false, () => false), new Promise<boolean>((r) => window.setTimeout(() => r(true), 1500))]);
     if (this.dead) return;
     if (reducedMotion) { this.age = 60; this.drawing.settle(); }
@@ -199,6 +202,7 @@ export class WheatField {
     this.o.onReady();
     if (late) void faces.then(() => { if (!this.dead && this.gl) { this.letter(); this.draw(); } });
     this.ro.observe(this.o.host);
+    window.addEventListener('resize', this.onResize); // the words can change size when the board doesn't
     if (reducedMotion) return;
     window.addEventListener('pointermove', this.onMove, { passive: true });
     window.addEventListener('pointerup', this.onLift);
@@ -259,10 +263,22 @@ export class WheatField {
     return true;
   }
 
-  /** The canvas at the board's own size in screen pixels. True if it changed. */
+  private onResize = () => {
+    window.clearTimeout(this.resizeT);
+    this.resizeT = window.setTimeout(() => { if (this.gl && this.fit()) this.draw(); }, 120);
+  };
+
+  private typeSize(): number { return parseFloat(getComputedStyle(this.o.host).getPropertyValue('--type')) || 1; }
+
+  /** The canvas at the board's own size in screen pixels, and the words at theirs. True if either changed. */
   private fit(): boolean {
     const { gl, canvas } = this, k = Math.min(2, window.devicePixelRatio || 1), w = Math.max(320, Math.round(this.o.host.clientWidth * k)), h = Math.round((w * BH) / BW);
-    if (!gl || !canvas || (canvas.width === w && canvas.height === h)) return false;
+    if (!gl || !canvas) return false;
+    if (canvas.width === w && canvas.height === h) {
+      if (this.type === this.typeSize()) return false;
+      this.letter();
+      return true;
+    }
     canvas.width = w; canvas.height = h;
     gl.activeTexture(gl.TEXTURE1);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -288,13 +304,14 @@ export class WheatField {
   }
 
   private words(g: CanvasRenderingContext2D, ink: string) {
+    const k = this.type = this.typeSize();
     const set = (text: string, x: number, size: number, weight: number, track: number, align: CanvasTextAlign) => {
       g.save(); g.translate(x, WORDS); g.scale(size / 100, size / 100); // set large and scaled down: some browsers round small sizes
       g.font = `${weight} 100px Geist, sans-serif`; g.textAlign = align; g.fillStyle = ink; g.letterSpacing = `${track * 100}px`;
       g.fillText(text, 0, 0); g.restore();
     };
-    set(this.o.title, LEFT, 5.3, 500, -0.015, 'left');
-    set(this.o.years, RIGHT, 3.6, 400, 0.01, 'right');
+    set(this.o.title, LEFT, 4.24 * k, 400, -0.015, 'left');
+    set(this.o.years, RIGHT, 2.88 * k, 300, 0.01, 'right');
   }
 
   /** No WebGL 2: the drawing once, still, as plain strokes on the photograph. */

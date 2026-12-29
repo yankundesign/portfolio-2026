@@ -136,7 +136,7 @@
   color: var(--ink-soft);
 }
 
-/* ---- Running head (the homepage's top bar, kept as the reader scrolls) -- */
+/* ---- Running head (kept as the reader scrolls) -- */
 
 .head {
   position: sticky;
@@ -249,7 +249,7 @@
   padding-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-/* Set like the homepage's name: roman over italic at poster scale, the
+/* Roman over italic at poster scale, the
    italic line pushed to the right edge. The subtitle sits in the room the
    italic line leaves, on its baseline. */
 .titleBlock {

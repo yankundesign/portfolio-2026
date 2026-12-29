@@ -1,0 +1,126 @@
+/*
+ * Where the introduction stands, three ways. The parts and their manners are the
+ * site's (HomeRoute.module.css); this file only places them.
+ *
+ * Measured off Fraunces at this size, in em of the name: capitals start 0.163
+ * down the line and stand on 0.866; “Yankun” is 2.5 wide from the margin,
+ * “Wang” 1.78 to it.
+ */
+.home {
+  --g: 24px;
+  --col: calc((100vw - 2 * var(--m) - 11 * var(--g)) / 12);
+  --foot: calc(18px + 2.2vh + 0.134 * var(--name)); /* up from the bottom edge to the line Wang stands on */
+  --text: 23.5rem;
+}
+
+/* ─── a name and its mark ─── */
+.named { white-space: nowrap; }
+
+.mark {
+  position: relative;
+  display: inline-block; /* with nothing in its flow it stands on its bottom edge, so every mark takes one line */
+  width: 16px;
+  height: 16px;
+  margin: 0 5px 0 0;
+  vertical-align: -2.7px; /* centred on the capitals: (16 − 0.71 × 15) / 2 */
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.mark svg { position: absolute; left: 50%; top: 50%; height: auto; transform: translate(-50%, -50%); fill: currentColor; }
+:global(html[data-icons='colour']) .mark { background: var(--brand); color: #fff; }
+
+.bio a { text-decoration: none; }
+.bio a > span:last-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-plate-strong);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--duration-hover) var(--ease-out);
+}
+.bio a:hover > span:last-child { text-decoration-color: var(--ink); }
+
+/* The cards are dealt above the menu, and Playground's arrow points there. */
+.home .go[data-dir='n'] { transform: none; }
+
+@media (min-width: 901px) {
+  .home .index { top: auto; bottom: var(--foot); }
+  .home .hand { top: auto; bottom: calc(100% + 20px); }
+  .home .index li:hover .go[data-dir='n'],
+  .home .index li:focus-within .go[data-dir='n'] { transform: translateY(-5px); }
+
+  /* ─── 1 · Right. The name takes two corners, the words the other two: the
+   * introduction starts level with the capitals of Yankun, the menu ends on the
+   * line Wang stands on. ─── */
+  .home[data-layout='right'] .bio {
+    top: calc(64px + 2.2vh + 0.163 * var(--name) - 7px);
+    width: min(var(--text), calc(50vw - var(--m) - min(54vh, 62vw) * 0.37 - var(--g)));
+  }
+
+  /* ─── 2 · Left. Today's page: the name and the notebook stay where they are.
+   * The introduction stands on the menu, one column under Yankun, and the menu
+   * ends on the line Wang stands on. The rows give way in a short window, so
+   * the column never reaches the name. ─── */
+  .home[data-layout='left'] {
+    --row: clamp(36px, 5.5vh, 56px);
+    --above: clamp(24px, 4vh, 40px); /* from the introduction to the menu */
+    --read: min(var(--text), calc(50vw - var(--m) - min(54vh, 62vw) * 0.37 - var(--g)));
+  }
+  .home[data-layout='left'] .bio {
+    left: var(--m);
+    right: auto;
+    top: auto;
+    bottom: calc(var(--foot) + 4 * var(--row) + 1px + var(--above));
+    width: var(--read);
+  }
+  .home[data-layout='left'] .index { width: var(--read); }
+  .home[data-layout='left'] .index li > * { height: calc(var(--row) - 1px); padding-block: calc((var(--row) - 33px) / 2) 0; }
+  /* The cards come out from under the notebook, beside the row that asks for them, and stand on the menu's last line. */
+  .home[data-layout='left'] .hand { left: calc(100% + 28px); top: auto; bottom: 0; }
+  /* The gap between the two belongs to the cards while they are out, so a slow hand doesn't lose them on the way. */
+  .home[data-layout='left'] .hand::before { content: ''; position: absolute; left: -28px; bottom: 0; width: 28px; height: var(--row); }
+
+  /* ─── 3 · Centre. Two parts. Above, the name on its diagonal and the notebook
+   * in the middle of the page. Its top is where it is today, just under the tops
+   * of Yankun's small letters, so the name's last n still shows; its ribbon ends
+   * just above the lower part, and that gives its height. Below, on one line, three columns: the
+   * menu, the introduction under the notebook, and everywhere else. ─── */
+  .home[data-layout='centre'] {
+    --row: clamp(38px, 5.2vh, 50px);
+    --shelf: calc(100vh - 18px - 2.2vh - 4 * var(--row));                    /* where the lower part starts */
+    --top: calc(64px + 2.2vh + 0.5 * var(--name));                           /* the notebook's top edge: small letters start at 0.42 */
+    --stand: calc(var(--shelf) - clamp(18px, 2.6vh, 28px) - 0.254 * var(--name)); /* Wang's line: its g hangs 0.254 below it, clear of the lists */
+    --bh: min(calc((var(--shelf) - 14px - var(--top)) / 1.107), 42vw);        /* the ribbon hangs 0.107 of the cover below it */
+    --three: calc(3 * var(--col) + 2 * var(--g)); /* of the twelve */
+  }
+  .home[data-layout='centre'] .l2 { top: calc(var(--stand) - 0.866em); bottom: auto; }
+  .home[data-layout='centre'] .slot { top: calc((var(--top) + var(--shelf) - 14px - 0.107 * var(--bh)) / 2); height: var(--bh); }
+  .home[data-layout='centre'] .index,
+  .home[data-layout='centre'] .elsewhere { top: var(--shelf); top: round(var(--shelf), 1px); bottom: auto; width: var(--three); }
+  .home[data-layout='centre'] .elsewhere { left: auto; right: var(--m); }
+  .home[data-layout='centre'] li > * { height: calc(var(--row) - 1px); padding-block: calc((var(--row) - 33px) / 2) 0; }
+  /* Ranged like the top row: left, centred, right. */
+  .home[data-layout='centre'] .bio {
+    left: 50vw;
+    right: auto;
+    top: calc(var(--shelf) + (var(--row) - 24px) / 2);
+    width: min(var(--text), calc(100vw - 2 * (var(--m) + var(--three) + var(--g))));
+    translate: -50% 0;
+    text-align: center;
+  }
+}
+
+/* Everywhere else, in the menu's rows but a step quieter: the menu leads. */
+.cell,
+.place { font-family: var(--font-reading); font-size: var(--text-aside); font-weight: var(--weight-aside); line-height: 30px; }
+.cell .mark { margin: 0; } /* on the name's own line, as in the text */
+
+/* ─── one column on a phone ─── */
+@media (max-width: 900px) {
+  .home[data-layout='left'] .bio,
+  .home[data-layout='centre'] .bio { margin: 28px 0; } /* clear of the ribbon */
+  .home[data-layout='centre'] .elsewhere { margin-top: 28px; }
+  .frame { padding-bottom: 96px; } /* the picker */
+}

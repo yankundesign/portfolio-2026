@@ -1,10 +1,10 @@
 /**
  * PlaygroundWindow — what the playground opens from.
  *
- * The playground has two ways in: the sixth plate on the works page's contact
- * sheet, and the hand of cards under the homepage's fourth line. Opened from
- * either, the page lies over the page it came from, and its frame grows from
- * the plate (or the hand) to the window; closing sends it back. Each of the
+ * The playground has two ways in: its cover on the works page, the sixth, and
+ * the hand of cards under the homepage's fourth line. Opened from either, the
+ * page lies over the page it came from, and its frame grows from the cover (or
+ * the hand) to the window; closing sends it back. Each of the
  * two registers here while it is on the page, so the playground can ask where
  * it is now.
  *
@@ -39,7 +39,7 @@ class PlaygroundWindow {
   private armed = -Infinity;
   private pending: (() => void) | null = null;
 
-  /** The plate, or the hand, while it is on the page. Returns the way to take it away. */
+  /** The cover, or the hand, while it is on the page. Returns the way to take it away. */
   register(base: PlaygroundBase, opener: PlaygroundOpener): () => void {
     this.openers[base] = opener;
     return () => { if (this.openers[base] === opener) delete this.openers[base]; };

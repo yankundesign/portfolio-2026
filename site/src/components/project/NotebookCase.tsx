@@ -33,7 +33,7 @@ export interface RunningHeadProps {
   ofTotal: string;
 }
 
-/** The homepage's top bar, kept as the reader scrolls; its centre names the chapter. */
+/** The page's top bar, kept as the reader scrolls; its centre names the chapter. */
 export function RunningHead({ slug, backTo, chapterIds, chapters, title, ofTotal }: RunningHeadProps) {
   const active = useRunningHead(chapterIds);
   const current = chapters.find((c) => c.id === active) ?? null;
@@ -74,7 +74,7 @@ export interface CaseOpenerProps {
 }
 
 /**
- * The title set like the homepage's name, the facts as one mono line, the
+ * The title set roman over italic, the facts as one mono line, the
  * opening board, three short answers. Reached from the works page, the board
  * is that page's plate, carried here (usePlateLanding), and the type inks in
  * around it.

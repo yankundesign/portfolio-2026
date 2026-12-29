@@ -1,0 +1,305 @@
+/*
+ * Three pages without the poster name. The notebook is on the right in all
+ * three, and the words read down one column on the left, from the notebook's
+ * top edge to its bottom edge.
+ */
+/* Spine's name: the same Fraunces, stopped at 380. The letters still gain weight
+ * under the cursor, but on one line they must never reach each other. */
+@font-face { font-family: 'Fraunces Spine'; src: url('/fonts/fraunces-latin.woff2') format('woff2'); font-weight: 300 380; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fraunces Spine'; src: url('/fonts/fraunces-italic-latin.woff2') format('woff2'); font-weight: 300 380; font-style: italic; font-display: swap; }
+
+.home {
+  --thin: color-mix(in oklab, var(--ink) 80%, var(--paper)); /* the second voice: ink, thinned, and still over 4.5:1 with the lamp on it */
+  --book: 0.7395;                                            /* the cover's width over its height */
+}
+
+.small { display: none; }
+
+.home[data-layout='spine'] .name { font-family: 'Fraunces Spine', var(--font-display); }
+.home[data-layout='spine'] [data-letter] { font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 1 !important; } /* softness widens a letter too */
+
+@media (min-width: 901px) {
+  .home:is([data-layout='quiet'], [data-layout='serif']),
+  .home[data-layout='spine'],
+  .home[data-layout='contents'] {
+    --t: calc(64px + 4.4vh);              /* where the page starts: the notebook's top edge, the first line's capitals */
+    --bw: calc(var(--bh) * var(--book));
+  }
+
+  .column {
+    position: absolute;
+    left: var(--m);
+    top: var(--t);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    width: var(--read);
+    min-height: var(--bh);
+  }
+
+  .home .column > * { position: relative; inset: auto; width: auto; translate: none; }
+  .home .column > :last-child { margin-top: auto; }
+
+  .home:is([data-layout='quiet'], [data-layout='serif']) .slot,
+  .home[data-layout='spine'] .slot,
+  .home[data-layout='contents'] .slot {
+    left: auto;
+    right: var(--m);
+    top: var(--t);
+    height: var(--bh);
+    translate: none;
+  }
+
+  /* ─── 4 · Quiet. No display type: the name is the first line of the text, at
+   * the text's own size, and only tone and space set the order. The words and
+   * the notebook are one pair in the middle of the page, equally tall. ─── */
+  .home:is([data-layout='quiet'], [data-layout='serif']) {
+    --bh: max(min(64vh, 40vw), 24rem);
+    --read: min(27.5rem, 44vw);
+    --between: clamp(48px, 7vw, 112px);
+    --edge: calc((100vw - var(--read) - var(--between) - var(--bw)) / 2);
+    --t: calc((100vh - 1.05 * var(--bh)) / 2);
+  }
+  .home:is([data-layout='quiet'], [data-layout='serif']) .column > .rows { padding-top: 28px; }
+  .home:is([data-layout='quiet'], [data-layout='serif']) .column { left: var(--edge); margin-top: -7px; min-height: calc(var(--bh) + 14px); }
+  .home:is([data-layout='quiet'], [data-layout='serif']) .slot { right: var(--edge); }
+
+  /* ─── 5 · Spine. The name is the notebook's: it runs down beside the cover, as
+   * a title runs down a spine, from its top edge to its bottom edge. The
+   * notebook is as large as the page allows with its ribbon. ─── */
+  .home[data-layout='spine'] {
+    --bh: min(calc((100vh - var(--t) - 14px) / 1.107), 46vw);
+    --read: min(23.5rem, 36vw);
+    --name: calc(var(--bh) / 4.86);
+    --row: clamp(38px, 5.8vh, 56px);
+  }
+  .home[data-layout='spine'] .line {
+    left: auto;
+    right: calc(var(--m) + var(--bw) - 0.03em);
+    writing-mode: vertical-rl;
+    clip-path: inset(-0.2em -0.2em -0.2em -0.3em);
+  }
+  .home[data-layout='spine'] .l1 { top: var(--t); bottom: auto; }
+  .home[data-layout='spine'] .l2 { top: auto; bottom: calc(100vh - var(--t) - var(--bh) + 0.055em); }
+  .home[data-layout='spine'][data-intro='wait'] [data-letter] { transform: translate3d(-140%, 0, 0); }
+  .home[data-layout='spine']:not([data-book='closed']) .line { transform: translateX(-8vw); }
+  .home[data-layout='spine'] .column { margin-top: -7px; min-height: calc(var(--bh) + 7px); }
+  .home[data-layout='spine'] li > * { height: calc(var(--row) - 1px); padding-block: calc((var(--row) - 33px) / 2) 0; }
+
+  /* ─── 6 · Contents. The work first: the six by name, in the notebook's order.
+   * A print of each cover lies under the notebook; pointing at a name draws its
+   * print out, and at rest there is nothing there. ─── */
+  .home[data-layout='contents'] {
+    --bh: min(72vh, 44vw);
+    --read: min(23.5rem, 32vw);
+    --row: clamp(38px, 6vh, 56px);
+    --pw: calc(100vw - 2 * var(--m) - var(--bw) - var(--read) - 28px); /* a print: from the notebook to just short of the names */
+    --ph: calc(var(--pw) * 0.625);
+  }
+  .home[data-layout='contents'] .column { margin-top: -7px; min-height: calc(var(--bh) + 7px); gap: 28px; }
+  .home[data-layout='contents'] li > * { height: calc(var(--row) - 1px); padding-block: calc((var(--row) - 33px) / 2) 0; }
+}
+
+/* ─── 7 · Quiet serif. Quiet, with the name in the poster's hand and the menu
+ * on its strings again. The name leads at 32, twice the menu (16); the text is
+ * 15. Fraunces for what is a title or a way in, Geist for what is read, and one
+ * mono, Geist's own, for the line under the name and the marks in the menu. ─── */
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../fonts/geist-mono-latin.woff2') format('woff2'); /* Vercel's, OFL */
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.home .who .serif {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 340;          /* NameField's REST */
+  font-synthesis: none;
+  font-variation-settings: 'SOFT' 0, 'WONK' 1; /* the optical size is automatic: the 32px cut */
+  line-height: 1.25;         /* 40px */
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.serif > span { display: block; contain: layout style; }
+.serif em { font-style: italic; }
+.home[data-layout='serif'] .who { margin-bottom: 16px; } /* on top of the column's own gap: the name and its line are one thing, the introduction another */
+@media (min-width: 901px) and (max-height: 620px) { .home[data-layout='serif'] .who { margin-bottom: 8px; } } /* or the cards under the menu leave the window */
+.home .who .role {
+  position: relative;
+  margin-top: 4px;
+  font-family: 'Geist Mono', var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-synthesis: none;
+  font-variant-ligatures: none;
+  line-height: 24px;         /* RoleGlitch's bands are cut from a 24px line */
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.seen { display: block; }
+.title { position: relative; display: inline-block; white-space: pre; }
+.torn { position: absolute; inset: 0; color: var(--ink); pointer-events: none; user-select: none; }
+.torn[hidden], .torn [hidden] { display: none; }
+.torn > span { position: absolute; top: 0; left: 0; }
+.torn > .ghost { color: color-mix(in oklab, var(--ink) 34%, var(--paper)); }
+.torn > .barOf { height: 4px; background: currentColor; }
+.home[data-layout='serif'] .index li > * > :last-child { color: var(--thin); } /* capitals at 11px read as large as the label */
+.home[data-layout='serif'] .index li > * > :last-child { font-family: 'Geist Mono', var(--font-mono); }
+
+.home[data-layout='serif'] .index a,
+.home[data-layout='serif'] .index button { grid-template-columns: 1fr auto; }
+.home[data-layout='serif'] .index a > :first-child,
+.home[data-layout='serif'] .index button > :first-child { font-size: 1rem; font-weight: 350; letter-spacing: 0; }
+/* Its small-size cut, held: MonographIndex asks for the 24px one, whose thin strokes are too thin here. The letters still gain weight under the cursor. */
+.home[data-layout='serif'] .index [data-glyph] { font-variation-settings: 'opsz' 16, 'SOFT' 0 !important; }
+
+@media (min-width: 901px) {
+  .home[data-layout='serif'] { --row: clamp(38px, 4.8vh, 44px); }
+  /* From the capitals of the name, level with the notebook's top edge, to the menu's last rule on its bottom edge. */
+  .home[data-layout='serif'] .column { margin-top: -9px; min-height: calc(var(--bh) + 9px); }
+  .home[data-layout='serif'] .column > :nth-child(2) { margin-bottom: 28px; }
+  .home[data-layout='serif'] .index li > * { height: calc(var(--row) - 1px); padding-block: calc((var(--row) - 33px) / 2 + 4px) 0; } /* the labels, centred between the rules */
+  /* The cards land under the row that asks for them, as on the live site. */
+  .home[data-layout='serif'] .index .hand { --ch: min(10vh, 108px); top: calc(100% + 20px); bottom: auto; }
+  .home[data-layout='serif'] .index .hand::before { content: ''; position: absolute; left: 0; bottom: 100%; width: 100%; height: 20px; } /* a slow hand keeps them on the way down */
+}
+
+/* ─── Quiet's lines ─── */
+.who h1 { margin: 0; font: inherit; font-weight: 540; }
+.who p { color: var(--thin); }
+
+.home .rows ul,
+.home .rows li { border: 0; }
+.rows ul { pointer-events: none; } /* the space beside the words is the cards' */
+.rows li:not(:last-child),
+.rows li > * { pointer-events: auto; }
+.home .rows li > * {
+  display: block;
+  padding: 0;
+  font-family: var(--font-reading);
+  font-size: var(--text-aside);
+  font-weight: var(--weight-aside);
+  line-height: var(--leading-aside);
+}
+.home .rows li > * > * { display: block; }
+.home .rows li > * > :first-child { font-weight: 450; }
+.home .rows li > * > :last-child { color: var(--thin); }
+.home .rows li + li { padding-top: clamp(8px, 1.8vh, 14px); }
+
+@media (hover: hover) and (pointer: fine) {
+  /* The line pointed at stays; the others step back. */
+  .rows li { transition: opacity 200ms var(--ease-out); }
+  .rows ul:hover li:not(:hover) { opacity: 0.45; }
+}
+
+@media (min-width: 901px) {
+  .home:is([data-layout='quiet'], [data-layout='serif']) .top,
+  .home:is([data-layout='quiet'], [data-layout='serif']) .rule { visibility: hidden; }
+  .home:is([data-layout='quiet'], [data-layout='serif']) .column > :nth-child(2) { margin-top: 20px; }
+  /* The cards come out beside the line that asks for them, between the words and the notebook; the other lines are only as wide as their words. */
+  .home:is([data-layout='quiet'], [data-layout='serif']) .rows .hand { --ch: min(9.5vh, 88px); left: auto; right: calc(20px - var(--between)); top: auto; bottom: 0; width: calc(2.3 * var(--ch)); }
+  .home:is([data-layout='quiet'], [data-layout='serif']) .rows li:not(:last-child) { width: max-content; max-width: 100%; }
+  .home[data-layout='contents'] .list .hand { --ch: min(12.5vh, 124px); left: calc(100vw - 2 * var(--m) - var(--bw) - 2.55 * var(--ch)); top: auto; bottom: 0; width: calc(2.3 * var(--ch)); }
+  .home[data-layout='contents'] .list .hand::before { content: ''; position: absolute; right: 100%; bottom: 0; width: calc(100vw - 2 * var(--m) - var(--bw) - 2.55 * var(--ch) - var(--read)); height: var(--row); }
+}
+
+/* Spine: the cards come out beside the menu where there is room before the name; a narrower window deals them above it. */
+@media (min-width: 1180px) {
+  .home[data-layout='spine'] .hand { --ch: min(12.5vh, 104px); left: calc(100% + 28px); top: auto; bottom: 0; }
+  .home[data-layout='spine'] .hand::before { content: ''; position: absolute; left: -28px; bottom: 0; width: 28px; height: var(--row); }
+}
+
+/* ─── Contents' prints ─── */
+.prints {
+  position: absolute;
+  left: calc(100vw - 2 * var(--m) - var(--bw)); /* the notebook's left edge, from the list's */
+  top: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.prints img {
+  --level: min(calc((var(--i) + 0.5) * var(--row) - var(--ph) / 2), calc(6 * var(--row) - var(--ph))); /* centred on its name, never below the list */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--pw);
+  max-width: none;
+  height: var(--ph);
+  box-shadow: 0 0 0 1px rgba(22, 38, 94, 0.14), 0 2px 4px rgba(22, 38, 94, 0.12), 0 16px 32px rgba(22, 38, 94, 0.16);
+  visibility: hidden;
+  transform: translate3d(12px, var(--level), 0);
+  transition: transform 300ms var(--ease-page), visibility 0s 300ms;
+}
+
+.list:has(li:nth-child(1):is(:hover, :focus-within)) .prints img:nth-child(1),
+.list:has(li:nth-child(2):is(:hover, :focus-within)) .prints img:nth-child(2),
+.list:has(li:nth-child(3):is(:hover, :focus-within)) .prints img:nth-child(3),
+.list:has(li:nth-child(4):is(:hover, :focus-within)) .prints img:nth-child(4),
+.list:has(li:nth-child(5):is(:hover, :focus-within)) .prints img:nth-child(5) {
+  z-index: 1;
+  visibility: visible;
+  transform: translate3d(calc(-1 * var(--pw) + 14px), var(--level), 0);
+  transition: transform 560ms var(--ease-settle), visibility 0s;
+}
+
+.fact { margin-right: 6px; color: var(--thin); }
+
+/* ─── Contents' top bar ─── */
+.home .bar { margin: 0; font: inherit; letter-spacing: inherit; }
+
+.menu { display: inline-flex; gap: 24px; }
+.menu > * {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.5em;
+  transition: text-decoration-color var(--duration-hover) var(--ease-out);
+}
+.menu > :last-child { margin-right: -0.12em; }
+.menu > *::before { content: ''; position: absolute; inset: -14px -12px; }
+.menu > *:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .menu > *:hover { text-decoration-color: currentColor; } }
+
+@media (min-width: 901px) and (max-width: 1179px) { .fact { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .prints img { transition: none !important; }
+}
+
+/* ─── One column on a phone ─── */
+@media (max-width: 900px) {
+  .column { display: contents; }
+
+  .home:is([data-layout='quiet'], [data-layout='serif']) .top { display: none; }
+  .home:is([data-layout='quiet'], [data-layout='serif']) .who { margin-top: 32px; }
+  .home:is([data-layout='quiet'], [data-layout='serif']) .slot { order: 1; margin-bottom: 64px; }
+  .home:is([data-layout='quiet'], [data-layout='serif']) .column > :last-child { order: 2; }
+
+  .home[data-layout='spine'] .column > :last-child { margin-top: 28px; }
+
+  /* The name still runs down the notebook's side. */
+  .home[data-layout='spine'] { --sw: min(64vw, 300px); --name: calc(var(--sw) / var(--book) / 4.86); }
+  .home[data-layout='spine'] .slot { grid-area: 2 / 1; justify-self: end; width: var(--sw); margin: 28px 0 44px; }
+  .home[data-layout='spine'] .name { grid-area: 2 / 1; display: block; margin: 28px 0 44px; }
+  .home[data-layout='spine'] .line { position: absolute; left: auto; right: calc(var(--sw) - 0.03em); margin: 0; writing-mode: vertical-rl; clip-path: none; }
+  .home[data-layout='spine'] .l1 { top: 0; }
+  .home[data-layout='spine'] .l2 { top: auto; bottom: 0.055em; }
+
+  .home[data-layout='contents'] .slot { order: 1; margin-bottom: 64px; }
+  .home[data-layout='contents'] .list { order: 2; }
+  .home[data-layout='contents'] .list a { grid-template-columns: 34px 1fr 72px; }
+  .home[data-layout='contents'] .list a:has(.small) > .arrow { display: none; }
+  .home[data-layout='contents'] .list .arrow { justify-self: end; }
+  .small { display: block; align-self: center; width: 72px; height: 45px; margin: -6px 0; box-shadow: 0 0 0 1px rgba(22, 38, 94, 0.14); }
+}

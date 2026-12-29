@@ -1,0 +1,168 @@
+/*
+ * WorkCovers — the works page's six covers.
+ * A cover measures itself: 1cqw is a hundredth of its own width. Its parts are
+ * placed once; pointed at (`data-on`, from the page), they move, and nothing
+ * else changes. The colours are the products' own.
+ */
+.cover {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+  border-radius: 2px;
+  background: var(--ground);
+}
+
+/* Its copy is on its way here (PlateCarry). */
+.cover[data-carried] { visibility: hidden; }
+
+/* The light, from the top left, and a film of grain over it. */
+.cover::before,
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.cover::before { background: var(--light, none); }
+
+.cover::after {
+  background-image: var(--grain-film);
+  mix-blend-mode: overlay;
+  opacity: var(--film, 0.5);
+}
+
+.cover img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+/* A window of the product. */
+.win {
+  box-shadow: 0 0 0 1px var(--rim, rgba(244, 241, 234, 0.16)), 1cqw 3cqw 6cqw -2cqw var(--near), 3cqw 9cqw 17cqw -5cqw var(--far);
+  transition: transform 900ms var(--ease-page);
+}
+
+/* Workflows. The builder's own bar runs wine, violet, blue; the ground is that, lifted. */
+.workflows {
+  --ground: linear-gradient(155deg, #4a5fae 30%, #1a2968 100%);
+  --light:
+    radial-gradient(75% 85% at 0% 104%, rgba(166, 62, 98, 0.82), rgba(120, 58, 130, 0.35) 48%, rgba(74, 95, 174, 0) 78%),
+    radial-gradient(112% 120% at 24% 0%, #c6d0ef 0%, #8299da 34%, rgba(74, 95, 174, 0) 76%);
+  --near: rgba(8, 10, 38, 0.55);
+  --far: rgba(8, 10, 38, 0.9);
+}
+
+.workflows .win { left: 7cqw; top: 7cqw; width: 122cqw; border-radius: 1.4cqw; }
+.workflows[data-on] .win { transform: translateX(-9cqw); }
+
+/* The assistant. One panel comes up from the foot, the other in from the top. */
+.assistant {
+  --ground: linear-gradient(155deg, #17808f 26%, #0a3558 100%);
+  --light:
+    radial-gradient(80% 80% at 104% 100%, rgba(16, 104, 190, 0.8), rgba(16, 104, 190, 0) 72%),
+    radial-gradient(112% 120% at 24% 0%, #cfeae4 0%, #69bcbd 34%, rgba(23, 128, 143, 0) 76%);
+  --near: rgba(3, 30, 48, 0.4);
+  --far: rgba(3, 30, 48, 0.7);
+  --rim: rgba(3, 40, 60, 0.12);
+}
+
+.assistant .win { left: 7cqw; top: 7cqw; width: 41cqw; border-radius: 1.4cqw; }
+.assistant .win:last-child { left: 52cqw; top: -10cqw; }
+.assistant[data-on] .win:last-child { transform: translateY(15cqw); }
+
+/* Ebb. The watercolour its own slides are painted on. The phone is held by its
+ * foot, so the frame always cuts it between Turn back and Continue. */
+.ebb {
+  --ground: #e6e2d6 url('/images/ebb/wash.webp') 12% 30% / 230% auto;
+  --film: 0;
+}
+
+.phone {
+  --w: 62cqw;
+  --bezel: calc(var(--w) * 0.026);
+  position: absolute;
+  left: 19cqw;
+  bottom: -18.4cqw;
+  width: var(--w);
+  padding: var(--bezel);
+  border-radius: calc(var(--w) * 0.18);
+  background: #0c0d0f;
+  box-shadow: 0 0 0 0.3cqw #a9aba8, 0 0 0 0.42cqw #5c5e5d, 0.8cqw 2cqw 5cqw -1cqw rgba(24, 44, 56, 0.4), 3cqw 8cqw 15cqw -4cqw rgba(24, 44, 56, 0.6);
+}
+
+.phone img { position: static; width: 100%; border-radius: calc(var(--w) * 0.154); }
+
+.phone .film {
+  position: absolute;
+  left: var(--bezel);
+  top: var(--bezel);
+  width: calc(100% - 2 * var(--bezel));
+  height: calc(100% - 2 * var(--bezel));
+  object-fit: cover;
+  border-radius: calc(var(--w) * 0.154);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+
+.phone .film[data-playing] { opacity: 1; }
+
+/* Fieldglass. SAP's gold, and the four roles by the colour at the top of each page. */
+.fieldglass {
+  --ground: linear-gradient(155deg, #d39a4e 26%, #a35f33 100%);
+  --light: radial-gradient(112% 120% at 24% 0%, #f8ebcf 0%, #ecc988 34%, rgba(211, 154, 78, 0) 78%);
+  --near: rgba(58, 24, 4, 0.35);
+  --far: rgba(58, 24, 4, 0.5);
+  --rim: rgba(58, 24, 4, 0.1);
+}
+
+.fieldglass .win {
+  left: calc(27cqw - var(--n) * 6cqw);
+  top: calc(12cqw + var(--n) * 25cqw);
+  width: 132cqw;
+  border-radius: 2.2cqw;
+}
+
+.fieldglass[data-on] .win { transform: translate(calc(var(--n) * -2cqw), calc((var(--n) - 1.5) * 1.6cqw)); }
+
+/* ZAO. Its warm black screen, straight, on the stone its light pages are; the storage card whole. */
+.zao {
+  --ground: linear-gradient(155deg, #6d6552 26%, #29261e 100%);
+  --light: radial-gradient(112% 120% at 24% 0%, #d9d3c2 0%, #a49c86 34%, rgba(92, 85, 68, 0) 76%);
+  --near: rgba(12, 10, 4, 0.5);
+  --far: rgba(12, 10, 4, 0.8);
+  --rim: rgba(244, 241, 234, 0.12);
+}
+
+.zao .win { left: 10cqw; top: 10cqw; width: 250cqw; border-radius: 2.2cqw; }
+.zao[data-on] .win { transform: translateY(-30cqw); }
+
+/* Playground. The notebook's cloth, and one piece on it. Its six states lie on
+ * each other; the card's shadow is one box under them, so it never blinks. */
+.playground {
+  --ground: linear-gradient(rgba(13, 21, 50, 0.5), rgba(13, 21, 50, 0.5)), var(--cloth-weave) 0 0 / 300px;
+  --light: radial-gradient(110% 110% at 24% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 60%);
+  --film: 0;
+}
+
+.playground img { left: 50%; opacity: 0; }
+.playground img[data-shown] { opacity: 1; }
+
+.playground .card,
+.under { top: 15cqw; width: 74cqw; margin-left: -37cqw; border-radius: 7cqw; }
+
+.under {
+  position: absolute;
+  left: 50%;
+  height: 78cqw;
+  box-shadow: 1cqw 3cqw 7cqw rgba(3, 7, 26, 0.55), 3cqw 9cqw 16cqw rgba(3, 7, 26, 0.5);
+}
+
+.playground .dock { top: 99cqw; width: 68cqw; margin-left: -34cqw; }
+
+@media (prefers-reduced-motion: reduce) {
+  .win, .phone .film { transition: none; }
+}

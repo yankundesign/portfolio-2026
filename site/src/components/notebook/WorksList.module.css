@@ -1,0 +1,122 @@
+/*
+ * WorksList — on the notebook's pages.
+ * Two large covers down the left page, four small ones on the right. The
+ * content is 41.6cqw wide on both, in the middle of its own page (the right
+ * page is the narrower: it has the stack of leaves). Two equal rows, so all the
+ * words stand on two lines across the spread, and a small cover is as tall as
+ * a large one. The covers are the page; the words are small.
+ * 1cqw is a hundredth of the spread (Notebook's .inside is the container).
+ */
+.works {
+  display: grid;
+  grid-template-columns: 20.2cqw 1.2cqw 20.2cqw 6.72cqw 20.2cqw 1.2cqw 20.2cqw;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  row-gap: 1.35cqw;
+  height: 100%;
+  margin: 0;
+  padding: 6.2cqw 0 4.34cqw 4.68cqw;
+  list-style: none;
+  color: var(--ink);
+  font-family: var(--font-reading);
+}
+
+.works > li { min-width: 0; min-height: 0; }
+.works > :nth-child(1) { grid-area: 1 / 1 / 2 / 4; }
+.works > :nth-child(2) { grid-area: 2 / 1 / 3 / 4; }
+.works > :nth-child(3) { grid-area: 1 / 5; }
+.works > :nth-child(4) { grid-area: 1 / 7; }
+.works > :nth-child(5) { grid-area: 2 / 5; }
+.works > :nth-child(6) { grid-area: 2 / 7; }
+
+.work {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.work > [data-cover] { flex: 1; min-height: 0; }
+
+.work:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Two lines: the name, with a label at the end of its line, and what it is. */
+.words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 8px;
+  padding-top: 7px;
+  color: var(--ink-soft);
+  font-size: clamp(11.5px, 1.02cqw, 14px);
+  font-weight: 350;
+  line-height: 1.36;
+  letter-spacing: -0.002em;
+  white-space: nowrap;
+}
+
+.name {
+  color: var(--ink);
+  font-size: clamp(12.5px, 1.13cqw, 15.5px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.say { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; }
+
+/* The label: where it was made, until the work is pointed at. Then what a click does comes up in its place. */
+.slot { display: grid; justify-items: end; align-items: baseline; overflow: hidden; }
+
+.from,
+.go {
+  grid-area: 1 / 1;
+  transition: transform 320ms var(--ease-page), opacity 200ms var(--ease-out);
+}
+
+.go { transform: translateY(110%); opacity: 0; color: var(--ink); }
+
+.work:focus-visible .from { transform: translateY(-110%); opacity: 0; }
+.work:focus-visible .go { transform: none; opacity: 1; }
+
+@media (hover: hover) {
+  .work:hover .from { transform: translateY(-110%); opacity: 0; }
+  .work:hover .go { transform: none; opacity: 1; }
+}
+
+/* A small book: the name keeps its line, and what is beside and under it says less. */
+@container (max-width: 1110px) {
+  .works > :not([data-large]) .from[data-brief] > span { display: none; }
+  .works > :not([data-large]) .from[data-brief]::before { content: attr(data-brief); }
+}
+
+@container (max-width: 1030px) {
+  .works > :not([data-large]) .say[data-short] > span { display: none; }
+  .works > :not([data-large]) .say[data-short]::before { content: attr(data-short); }
+}
+
+/* ─── A phone: the same six, the same way, on plain paper ─── */
+.phone {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: none;
+  gap: 20px 12px;
+  height: auto;
+  padding: 0;
+}
+
+.phone > li:nth-child(n) { grid-area: auto; }
+.phone > li[data-large] { grid-column: 1 / -1; }
+.phone .work > [data-cover] { flex: none; aspect-ratio: 1 / 1.24; }
+.phone > [data-large] .work > [data-cover] { aspect-ratio: 41.6 / 25; }
+.phone .words { font-size: 0.78125rem; white-space: normal; }
+.phone .name { font-size: 0.875rem; }
+.phone > :not([data-large]) .slot { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .from,
+  .go { transform: none; transition: opacity 200ms var(--ease-out); }
+  .work:focus-visible .from,
+  .work:hover .from { transform: none; }
+}

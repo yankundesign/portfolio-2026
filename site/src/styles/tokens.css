@@ -42,11 +42,14 @@
   --font-display: 'Fraunces', serif;
   --font-body: 'Fraunces', serif;
   --font-mono: 'JetBrains Mono', monospace;
+  /* Geist's own mono, for the homepage: the line under the name, and the index's
+   * marks. It stands beside Geist there. Everywhere else mono is JetBrains Mono. */
+  --font-mono-geist: 'Geist Mono', var(--font-mono);
   /* Reading face: the case studies' running prose (2026-12-06). Geist, to one
    * spec: weight 330 at 16px on 28.5px; the case studies set it on 24px
    * (NotebookCase.module.css). Fraunces keeps every title, claim and
-   * quote there, and on the About page; the homepage and CV keep Fraunces for
-   * body too. The
+   * quote there, and on the About page; the CV keeps Fraunces for body
+   * too, and the homepage's few lines about Yankun are Geist, as an aside. The
    * works page sets an open row's summary and its captions in it.
    * --measure-reading caps a line at about 70 characters (Geist averages
    * 0.45em a character). Asides are margin notes and other short-line text:

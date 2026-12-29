@@ -10,7 +10,7 @@ export interface PlaygroundPageOptions {
   root: HTMLElement;
   /** The page: a scroller of its own when it lies over another page. */
   pg: HTMLElement;
-  /** The window's edge while it is neither the plate nor the page. */
+  /** The window's edge while it is neither what it opened from nor the page. */
   edge: HTMLElement;
   /** The link that goes back; it takes the focus when the page was opened by keyboard. */
   back: HTMLElement;
@@ -27,7 +27,7 @@ export interface PlaygroundPageOptions {
 /**
  * PlaygroundPage — the page as a window.
  *
- * One number, u: 0 is the plate on the sheet (or the hand on the homepage), 1
+ * One number, u: 0 is the cover on the works page (or the hand on the homepage), 1
  * is the window. The page lies over the page it came from, clipped to the
  * frame. As on the works page, the frame moves and the picture changes inside
  * it: the cover gives way to the page's paper before the frame has grown, then

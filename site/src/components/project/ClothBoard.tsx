@@ -11,7 +11,7 @@ export interface ClothBoardProps {
   /** Above the fold: load the screen straight away. */
   eager?: boolean;
   className?: string;
-  /** The case study's opening board: the works page's plate lands on it (usePlateLanding). */
+  /** The case study's opening board: the works page's cover lands on it (usePlateLanding). */
   landing?: PlateLanding;
 }
 
@@ -126,7 +126,7 @@ export default function ClothBoard({ board, eager = false, className, landing }:
         data-opening-board={landing ? '' : undefined}
       >
         <div className={styles.inner}>
-          <div className={styles.row}>
+          <div className={styles.row} data-face={landing && tone === 'bare' ? '' : undefined}>
             {screens.map((s, i) => (
               <div
                 key={s.src}

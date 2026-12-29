@@ -98,9 +98,12 @@
   outline: none;
 }
 
-.layer[data-state='open'] .inside {
+.layer[data-state='open'] .pages .inside {
   pointer-events: auto;
 }
+
+/* The left page's print, on the back of the cover: a spread's width, of which the board shows the left half. */
+.lining { right: auto; width: 200%; }
 
 /* The cover's shadow falling across the right page as it lifts. */
 .cast {
@@ -193,7 +196,7 @@
   position: absolute;
   left: 99.1%;
   top: 9%;
-  height: 15%;
+  height: 112px;
   width: 30px;
   display: flex;
   flex-direction: column;

@@ -2,7 +2,7 @@
  * FieldCover — the type is paper-coloured paint on navy cloth (#ebe6d9 ≈ 12.4:1
  * on #142350). The canvas (WheatField) draws the cloth, the type and the field;
  * the photograph and the words below are what stands there until it does. Sizes
- * are in the board's own width, and match WORDS in wheatField.ts, and LEFT and
+ * are in the board's own width, and match WORDS and words() in wheatField.ts, and LEFT and
  * RIGHT in wheatDrawing.ts.
  */
 
@@ -11,6 +11,12 @@
   inset: 0;
   container-type: size;
   color: #ebe6d9;
+  --type: 1; /* how large the words are set; WheatField reads it too */
+}
+
+/* The cover is small on a phone, and at the desktop's size its years would be 7px. */
+@media (max-width: 900px) {
+  .board { --type: 1.25; }
 }
 
 .photo,
@@ -39,16 +45,16 @@
 
 .title {
   left: 15.1cqw;
-  font-size: 5.3cqw;
-  font-weight: 500;
+  font-size: calc(4.24cqw * var(--type));
+  font-weight: 400;
   letter-spacing: -0.015em;
   transform: translateY(-0.34em);
 }
 
 .years {
   right: 7.8cqw;
-  font-size: 3.6cqw;
-  font-weight: 400;
+  font-size: calc(2.88cqw * var(--type));
+  font-weight: 300;
   letter-spacing: 0.01em;
   transform: translateY(-0.34em);
 }

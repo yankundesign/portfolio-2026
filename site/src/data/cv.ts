@@ -72,6 +72,10 @@ export const contact = {
   email: 'yankunux@gmail.com',
   portfolio: 'yankun.design',
   linkedin: 'https://www.linkedin.com/in/yankun-wang/',
+  /* On the homepage only; the résumé doesn't list these. */
+  x: 'https://x.com/design_wang',
+  github: 'https://github.com/yankundesign',
+  rednote: 'https://www.rednote.com/user/profile/5ea899ac0000000001006306',
 };
 
 export const pdfHref = '/Yankun-Wang-CV-2026.pdf';

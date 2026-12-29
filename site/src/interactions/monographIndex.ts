@@ -2,12 +2,11 @@ import { clamp } from './motion';
 import { PluckedLine, type StringFeel } from './pluckedLine';
 
 /**
- * MonographIndex — the homepage's index (Works, Résumé, About, Email). It
+ * MonographIndex — the homepage's index (Works, Résumé, About, Playground). It
  * answers the cursor the way the page around it does, and it runs inside
  * MonographPointer's frame loop:
  *
- *  - Strings. The index's hairlines are plucked lines, like the top bar's
- *    (PluckedLine). Crossing one plucks it where you cross, and a fast sweep
+ *  - Strings. The index's hairlines are plucked lines (PluckedLine). Crossing one plucks it where you cross, and a fast sweep
  *    down the index strums all five. A click pushes the row's own rule down.
  *  - Letters. Each label's letters swell in weight and softness under the
  *    cursor, like the name: the same Gaussian field, sized to the index. The
@@ -188,7 +187,7 @@ export class MonographIndex {
         if (Math.abs(g.w - g.ww) > 0.5 || Math.abs(g.soft - g.ws) > 0.5) {
           g.ww = g.w; g.ws = g.soft;
           g.el.style.fontWeight = g.w.toFixed(0);
-          g.el.style.fontVariationSettings = `'opsz' 24, 'SOFT' ${g.soft.toFixed(0)}`;
+          g.el.style.fontVariationSettings = `'SOFT' ${g.soft.toFixed(0)}`;
         }
       }
     });

@@ -18,7 +18,7 @@ const SF_TIME = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angele
 /** The title's letters are all in by now (the rise, and the last letter's delay). */
 const TITLE_IN_MS = 1700;
 
-/** San Francisco time in the running head, the colon breathing, as on the homepage. */
+/** San Francisco time in the running head, the colon breathing. */
 function LocalTime() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -50,7 +50,7 @@ function Letters({ text, from }: { text: string; from: number }) {
  * AboutRoute — /about: who made the notebook.
  *
  * The page is set like a case study (NotebookCase's grid, type and pieces):
- * the title like the homepage's name, with letters that answer the cursor;
+ * the title roman over italic, with letters that answer the cursor;
  * the portrait on the left page and the words on the right; then two chapters.
  * The first is a drawing, this site as a floor plan, whose rooms are its
  * pages (SitePlan). The second is three photographs on boards, which enlarge

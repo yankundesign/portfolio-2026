@@ -22,12 +22,6 @@ import { clamp, ease, lerp, tween, type Tween } from './motion';
 
 export type NotebookState = 'closed' | 'opening' | 'open' | 'closing';
 
-/**
- * Closing: how long the cover stays down while both pages' drawings are rubbed out, in ms.
- * The eraser is sketchEraser.ts (ERASE_MS, 360 ms; with reduced motion, a 280 ms fade in CSS);
- * this is that and a frame or two, so the lining never comes over ink that is still there.
- */
-const LEFT_PAGE_LEAVES = 400;
 /** How far the eye is from the page, in px: the layer's `perspective` in Notebook.module.css. */
 const EYE = 2200;
 
@@ -45,6 +39,13 @@ export interface NotebookExtras {
 }
 
 interface Pose { tx: number; ty: number; sx: number; sy: number }
+
+/**
+ * The pages under the shut cover: painted, but not to be seen. At 0 a browser
+ * skips them, and decodes every picture on them in the frames the book opens
+ * in: 70 ms at the click, and again when the lining comes round.
+ */
+const UNSEEN = '0.001';
 
 export const REST_EXTRAS: NotebookExtras = { tiltX: 0, tiltY: 0, lift: 0, lx: 0, ly: 16, blur: 22, shadow: 0.55 };
 
@@ -64,6 +65,8 @@ export class NotebookEngine {
   private run: Tween | null = null;
   private raf = 0;
   private reduced = false;
+  /** The cover is down and put away: the whole spread shows. */
+  private flat = false;
   private onState: (s: NotebookState) => void = () => {};
   /** Cover crack while closed: target and velocity of p. */
   private peekTo = 0;
@@ -173,12 +176,13 @@ export class NotebookEngine {
     const book = this.el.book;
     if (!book) return;
     const vw = window.innerWidth, vh = window.innerHeight;
-    const H = Math.min(vh * 0.84, (vw * 0.9) / SPREAD_ASPECT);
+    const H = Math.min(vh * 0.93, (vw * 0.93) / SPREAD_ASPECT);
     const W = H * SPREAD_ASPECT;
     this.W = W; this.H = H;
     book.style.width = `${W}px`;
     book.style.height = `${H}px`;
-    this.openPose = { tx: (vw - W) / 2, ty: (vh - H) / 2 + 8, sx: 1, sy: 1 };
+    // in the middle of the window by its boards: the spread's image has 3.15% over them and 0.6% under
+    this.openPose = { tx: (vw - W) / 2, ty: (vh - H) / 2 - 0.013 * H, sx: 1, sy: 1 };
     if (this.slot) {
       const r = this.slot.getBoundingClientRect();
       const f = COVER_FACE;
@@ -252,28 +256,36 @@ export class NotebookEngine {
     cast.style.opacity = String(0.34 * s);
     cast.style.transform = `scaleX(${clamp(c + 0.35 * s)})`;
     this.el.shadowL?.style.setProperty('--left-shadow', String(Math.max(0, -c)));
-    pages.style.opacity = p > 0.0005 || this.state !== 'closed' ? '1' : '0';
-    if (!pages.hasAttribute('data-flat')) this.halfSpread(p);
+    pages.style.opacity = p > 0.0005 || this.state !== 'closed' ? '1' : UNSEEN;
+    if (!this.flat) this.halfSpread(p);
   }
 
   /**
    * Under the cover there is only the right half of the spread. The spine stands
    * a hair past the boards, top and bottom: it is held back while the cover is
-   * all but shut, or it shows as a tab under the cover's corner.
+   * all but shut, or it shows as a tab under the cover's corner. Once the cover
+   * is past upright they reach a hair under its lining: cut exactly at the hinge,
+   * the two left a line of paper between them in Safari. Shut and at rest it is
+   * whole, and unseen (UNSEEN).
    */
   private halfSpread(p: number) {
+    if (this.state === 'closed' && p < 0.0005) {
+      if (this.el.pages) this.el.pages.style.clipPath = 'none';
+      return;
+    }
     const hold = 1 - clamp((p - 0.12) / 0.25), top = COVER_FACE.y * 100 * hold, foot = (1 - COVER_FACE.y - COVER_FACE.h) * 100 * hold;
-    if (this.el.pages) this.el.pages.style.clipPath = `inset(${top.toFixed(3)}% 0 ${foot.toFixed(3)}% 50%)`;
+    if (this.el.pages) this.el.pages.style.clipPath = `inset(${top.toFixed(3)}% 0 ${foot.toFixed(3)}% ${p > 0.6 ? 49.7 : 50}%)`;
   }
 
   /**
    * The cover is down: its lining is the left page now. Show the whole spread
-   * and put the cover away. The pages are marked `data-flat`, which is when the
-   * left page's type starts to settle in, while the camera finishes its push.
+   * and put the cover away. The lining has the left page's print on it, so
+   * nothing changes in the frame they change places.
    */
   private coverDown() {
     const { pages, cover } = this.el;
-    if (pages) { pages.style.clipPath = 'inset(0 0 0 0)'; pages.setAttribute('data-flat', ''); }
+    this.flat = true;
+    if (pages) pages.style.clipPath = 'inset(0 0 0 0)';
     if (cover) cover.style.visibility = 'hidden';
   }
 
@@ -318,9 +330,8 @@ export class NotebookEngine {
     if (this.state !== 'open') return;
     this.measure();
     this.setState('closing');
-    // both pages' drawings are rubbed out together, then the cover comes back over its lining
-    this.el.pages?.removeAttribute('data-flat');
-    await new Promise((r) => setTimeout(r, this.reduced ? 0 : LEFT_PAGE_LEAVES));
+    // the lining takes the left page's place again, and turns with its print on it
+    this.flat = false;
     if (this.el.cover) this.el.cover.style.visibility = 'visible';
     this.halfSpread(1);
     if (this.reduced) {

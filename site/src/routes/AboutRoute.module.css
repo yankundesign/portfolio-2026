@@ -30,7 +30,7 @@
   50% { opacity: 0.25; }
 }
 
-/* ---- The title: its letters rise in, as the homepage's name does ---- */
+/* ---- The title: its letters rise in ---- */
 
 .titleLine {
   /* room for the italic's overhang and the descenders, and nothing below: a

@@ -4,6 +4,58 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-28 · Works: six covers on the open notebook, and no sketches
+
+**Decision:** The six line-and-wash sketches on `/works`, and the rows that opened over them, are gone. The open notebook shows six covers, all in view at once: the two Control Hub projects large down the left page, and Ebb, SAP Fieldglass, ZAO and the Playground small on the right, two by two.
+
+- **The covers are new.** Each is the product's own screen on one ground, cut off by the frame. Workflows is its builder, with the list of activities, in place of the old cover. Nothing in a screen is redrawn, and ZAO's is no longer at an angle.
+- **Two lines under each, in Geist:** the name, with where it was made at the end of the line, then what it is. Two lines changed: Workflows is "Workflows admins build once, check, and run", and the Playground is "Side projects, tools and experiments, running". Role, status, the summary and the facts are left to the case studies.
+- **Pointing at a cover shows more of it:** the screen moves, Ebb's recording plays, the Playground goes to its next state. The label becomes "Read", "Visit ↗" or "Open".
+- **The covers are printed on the pages.** The back of the notebook's cover has the left page's print, so it turns with it. The book no longer waits for an eraser before it closes.
+- **All four case studies receive their cover.** A copy of it flies to the opening board and back. Before, only Workflows and the AI Assistant had this.
+- **On phones,** the same six covers on one page that scrolls.
+
+**Why:** Yankun asked for a works page after emmiwu.com, without sketches, so that a hiring manager knows at once what they worked on.
+
+**How it was chosen:** a plain grid first (three across, then two), then the open notebook in two layouts. Layout 2 was picked.
+
+**Rejected:**
+- The grid with the introduction in a left column.
+- Layout 1: one large picture and two small ones to a page.
+- Captions beside their picture.
+- Workflows' builder without its list of activities.
+
+**Fixed on the way:** the Close tab showed in the window's corner for a frame whenever `/works` was loaded; closing the notebook from the keyboard now gives the focus back to what opened it.
+
+**Prototype:** `03-prototype-explore/works-grid/notebook.html`. **Source:** `site/src/components/notebook/` (`NotebookWorks`, `WorksList`, `WorkCovers`), `data/works.ts`, `interactions/plateCarry.ts`. The sketches' code is in git (`d2de07f`), and their prototypes are in `03-prototype-explore/works-sketchbook/`.
+
+---
+
+## 2026-12-28 · Homepage: words and a notebook, side by side; the notebook is titled Fieldwork
+
+**Decision:** The poster-scale name, the top bar and its rule, and the conviction line are gone. The homepage is one column of words and the notebook beside it, a pair in the middle of the page and equally tall: the capitals of the name are level with the notebook's top edge, and the index's last rule is on its bottom edge.
+
+- **The name:** "Yankun *Wang*" on one line, Fraunces at 32px, weight 340. Its letters still swell under the cursor, to 640, in a field sized to the type (1.75em).
+- **The line under it:** "Product designer in the Bay Area", Geist Mono at 14px. The browser tab says "Product designer" too, no longer "Senior". The search and link description (`site/index.html`) is made from the introduction's words, in place of the old résumé sentence. Every 2.5 seconds a glitch turns the title into "Design engineer" or back. The rule: mono letters make the columns, three bands make the rows, and a tear only shows the two titles, slipped by whole or half cells, in eight hard steps of 50ms. It waits while the mouse is on it. With reduced motion it is a soft fade.
+- **The introduction:** three short paragraphs in Geist (15px on 24px): where Yankun works now, before, and where else (X, GitHub, LinkedIn, Rednote). Webex and SAP carry their marks, in ink; the four links are plain.
+- **The index:** the same strings, letters and ink, without its numbers, at 16px. The Playground's cards land under it, as before.
+- **The notebook's title** is "Fieldwork", in place of "Field Notebook". Its two lines are a step lighter and a fifth smaller than they were: the title Geist 400 at 4.24% of the cover's width, the years 300 at 2.88% (from 500 and 400, 5.3% and 3.6%). On phones they keep the old size at the new weights, or the years would be 7px. In the code and these docs the object is still called the Field Notebook.
+- **The entrance** lost what it no longer has (the rule, the rising letters): the notebook is set down at 120ms, the words come in at 550ms.
+
+**Why:** Yankun asked for the plain introduction on raphaelsalaja.com, then for the page around it to be as plain (with emmiwu.com as a second reference), and kept the interactive serif.
+
+**How it was chosen:** seven layouts in one picker, then refined by Yankun step by step: 24px to 32px for the name, 14px then 16px for the index, 16px more under the name's line, the social icons off.
+
+**Rejected:**
+- With the poster name: Right (the introduction top right), Left (above the index), Centre (name and notebook above, three columns below).
+- Without it: Quiet (no display type at all), Spine (the name down the notebook's side), Contents (the works listed by name).
+- Titles: Working Drawings, Daybook, As Built, Groundwork, Workbook.
+- Icons before the four social links.
+
+**Prototype:** `03-prototype-explore/home-intro/` (7, Quiet serif). **Source:** `site/src/routes/HomeRoute.tsx`, `interactions/roleGlitch.ts`, `interactions/monographPointer.ts`.
+
+---
+
 ## 2026-12-26 · Works: the six sketches are in line and wash
 
 **Decision:** The brush drawings on `/works` are replaced by line and wash, so the open notebook is in the same hand as its new cover. A loose brush comes first: the shade on the one thing in front, the one colour, and the headings. Then a fine pen draws every edge exactly.

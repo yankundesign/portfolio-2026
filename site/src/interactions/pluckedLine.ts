@@ -1,8 +1,8 @@
 import { clamp } from './motion';
 
 /**
- * PluckedLine — a hairline that behaves like a string. The homepage's rules are
- * all built this way: the top bar's, and the four under the index.
+ * PluckedLine — a hairline that behaves like a string. The rules of the
+ * homepage's index are built this way, and the case studies' chapter rules (RuleStrings).
  *
  * One construction rule:
  *  - The cursor crossing the line plucks it where it crosses, in the direction

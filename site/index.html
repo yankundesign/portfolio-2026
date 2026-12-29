@@ -8,8 +8,8 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Each route sets its own title once the app runs (titleFor in App.tsx). -->
-    <title>Yankun Wang — Senior product designer</title>
-    <meta name="description" content="Six years designing enterprise tools has convinced me the interesting work is almost always the same work — making complicated systems legible to the people who live inside them." />
+    <title>Yankun Wang — Product designer</title>
+    <meta name="description" content="Product designer in the Bay Area. I design the AI assistant in Cisco Webex's Control Hub and the workflows it runs. Before Webex, I spent four years at SAP." />
 
     <!-- Link previews (X, LinkedIn, Slack, iMessage, Discord). Crawlers don't run JS,
          so these stay static: every route shares the homepage preview. og:url and
@@ -18,30 +18,35 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yankun Wang" />
     <meta property="og:title" content="Yankun Wang — Designer &amp; Builder" />
-    <meta property="og:description" content="Six years designing enterprise tools has convinced me the interesting work is almost always the same work — making complicated systems legible to the people who live inside them." />
+    <meta property="og:description" content="Product designer in the Bay Area. I design the AI assistant in Cisco Webex's Control Hub and the workflows it runs. Before Webex, I spent four years at SAP." />
     <meta property="og:image" content="https://yankun.design/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The portfolio's homepage: the name Yankun Wang at poster scale in ink blue on paper, with a navy cloth Field Notebook, Selected work 2024–2026, standing in front of it." />
+    <meta property="og:image:alt" content="The portfolio's homepage: the name Yankun Wang, a short introduction and a four-line menu in ink blue on paper, beside a navy cloth notebook titled Fieldwork, 2024–2026, with a field of wheat and a train on its cover." />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- Fonts are self-hosted (public/fonts, @font-face in src/styles/typography.css).
-         The three faces the homepage draws first are fetched early. -->
+         Three faces most pages draw first are fetched early. -->
     <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- The notebook's cover, the case studies and the playground are set in
-         Geist: a visitor who lands on one of them gets the file early. -->
+    <!-- The homepage, the case studies and the playground are set in Geist, and
+         the homepage's small print in Geist Mono: a visitor who lands on one of
+         them gets the file early. -->
     <script>
-      if (/^\/($|works|playground)/.test(location.pathname)) {
-        var geist = document.createElement('link');
-        geist.rel = 'preload';
-        geist.as = 'font';
-        geist.type = 'font/woff2';
-        geist.crossOrigin = 'anonymous';
-        geist.href = '/fonts/geist-latin.woff2';
-        document.head.appendChild(geist);
-      }
+      (function (path) {
+        function early(file) {
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'font';
+          link.type = 'font/woff2';
+          link.crossOrigin = 'anonymous';
+          link.href = '/fonts/' + file;
+          document.head.appendChild(link);
+        }
+        if (/^\/($|works|playground)/.test(path)) early('geist-latin.woff2');
+        if (path === '/') early('geist-mono-latin.woff2');
+      })(location.pathname);
     </script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="281f772e-65d0-4a71-b165-d90a8aed581e" data-domains="yankun.design,www.yankun.design,yankun-portfolio.pages.dev" data-exclude-hash="true"></script>
   </head>

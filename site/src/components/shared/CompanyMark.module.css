@@ -1,0 +1,22 @@
+/* With nothing in its flow the tile stands on its bottom edge, so every mark
+ * takes one line: centred on the capitals of the 15px text, (16 − 0.71 × 15) / 2. */
+.mark {
+  position: relative;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 5px;
+  vertical-align: -2.7px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mark svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  fill: currentColor;
+}

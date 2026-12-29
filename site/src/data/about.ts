@@ -10,7 +10,7 @@ import { contact, pdfHref } from './cv';
  */
 
 export const opener = {
-  /** The title, set like the homepage's name: roman over italic. */
+  /** The title: roman over italic. */
   title: { roman: 'Hi, I’m', italic: 'Yankun.' },
 };
 

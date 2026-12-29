@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-cols="3" data-builder="flow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Works — Yankun Wang (prototype)</title>
+<!--
+  Works, as a plain grid. Prototype, 2026-12-28. Opens straight from disk.
+
+  The covers' rule: one real screen on one ground. Nothing in a screen is
+  redrawn. The ground is a colour the product already has, lit from the top
+  left by the homepage's lamp. The screen is cut off by the frame, and pointing
+  at a cover moves it a little, to show more of what was cut off.
+-->
+<style>
+  @font-face { font-family: 'Fraunces'; src: url('fonts/fraunces-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: 'Fraunces'; src: url('fonts/fraunces-italic-latin.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Geist'; src: url('fonts/geist-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+
+  :root {
+    --ink: #16265e; --ink-soft: #2a3a7a; --ink-muted: rgba(22, 38, 94, 0.2); --ink-faint: rgba(22, 38, 94, 0.08);
+    --paper: #f4f1ea;
+    --display: 'Fraunces', Georgia, serif;
+    --reading: 'Geist', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-page: cubic-bezier(0.4, 0, 0.2, 1);
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --margin: 60px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--reading); -webkit-font-smoothing: antialiased; }
+  .mono { font: 400 11px/1.45 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+
+  /* ── The running head, as on the other pages ── */
+  .head { position: sticky; top: 0; z-index: 5; margin: 0 var(--margin); background: var(--paper); border-bottom: 1px solid var(--ink-muted); }
+  .head-in { height: 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding-bottom: 14px; }
+  .head-in > :last-child { justify-self: end; display: flex; gap: 24px; }
+  .head a { position: relative; }
+  .head a::after { content: ''; position: absolute; inset: -12px -8px; }
+  .head a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+  /* ── The page: who on the left, the work on the right ── */
+  .page { display: grid; grid-template-columns: 236px minmax(0, 1fr); column-gap: 48px; margin: 0 var(--margin); padding: 32px 0 88px; }
+  .side { position: sticky; top: 97px; align-self: start; }
+  h1 {
+    margin: -0.12em 0 0 -0.04em; font: italic 300 76px/0.95 var(--display);
+    letter-spacing: -0.045em; font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
+  }
+  .bio { margin-top: 26px; display: grid; gap: 12px; font-size: 15px; line-height: 24px; font-weight: 350; text-wrap: pretty; }
+  .bio a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(22, 38, 94, 0.4); transition: text-decoration-color 160ms var(--ease-out); }
+  .bio a:hover { text-decoration-color: currentColor; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+  [data-cols='2'] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 24px; }
+
+  .work { display: block; }
+  .words { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding-top: 13px; }
+  .words h2 { font-size: 17px; line-height: 24px; font-weight: 460; letter-spacing: -0.012em; }
+  .words .year { height: 24px; line-height: 25px; color: var(--ink-soft); }
+  .words .say { grid-column: 1 / -1; font-size: 14px; line-height: 20px; font-weight: 350; color: var(--ink-soft); text-wrap: pretty; }
+  .words .facts { grid-column: 1 / -1; margin-top: 8px; color: var(--ink-soft); }
+  [data-cols='2'] .words h2 { font-size: 19px; line-height: 26px; }
+  [data-cols='2'] .words .year { height: 26px; line-height: 27px; }
+  [data-cols='2'] .words .say { font-size: 15px; line-height: 22px; }
+
+  /* The year gives its place to what a click does. */
+  .year { display: grid; justify-items: end; overflow: hidden; }
+  .year > * { grid-area: 1 / 1; transition: transform 320ms var(--ease-page), opacity 200ms var(--ease-out); }
+  .year .go { transform: translateY(110%); opacity: 0; color: var(--ink); }
+
+  /* ── A cover ──────────────────────────────────────────────────────────
+     5:4. It measures itself, so every length inside is in cqw: 1cqw is a
+     hundredth of its width, and it is 80cqw tall. */
+  .cover { position: relative; aspect-ratio: 5 / 4; overflow: hidden; container-type: inline-size; isolation: isolate; border-radius: 3px; background: var(--ground, #ccc); }
+  .cover::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--light, none); }
+  .cover::after { content: ''; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); mix-blend-mode: overlay; opacity: var(--film, 0.5); pointer-events: none; }
+  .cover img { position: absolute; display: block; max-width: none; }
+  .move { position: absolute; inset: 0; transition: transform 900ms var(--ease-page); }
+  .win { border-radius: 1.5cqw; box-shadow: 0 0 0 1px var(--rim, rgba(244, 241, 234, 0.16)), 1cqw 3cqw 6cqw -2cqw var(--near), 3cqw 9cqw 17cqw -5cqw var(--far); }
+
+  /* 01 Workflows. The builder's own bar runs wine → violet → blue; the ground is that, lifted. */
+  .workflows {
+    --ground: linear-gradient(155deg, #4a5fae 30%, #1a2968 100%);
+    --light:
+      radial-gradient(75% 85% at 0% 104%, rgba(166, 62, 98, 0.82), rgba(120, 58, 130, 0.35) 48%, rgba(74, 95, 174, 0) 78%),
+      radial-gradient(112% 120% at 24% 0%, #c6d0ef 0%, #8299da 34%, rgba(74, 95, 174, 0) 76%);
+    --near: rgba(8, 10, 38, 0.55); --far: rgba(8, 10, 38, 0.9);
+  }
+  .workflows .win { left: 8.5cqw; top: 10cqw; width: 123cqw; }
+  .workflows .flow { width: 116cqw; }
+  [data-builder='flow'] .list, [data-builder='list'] .flow { visibility: hidden; }
+
+  /* 02 The assistant. The teal of its chart and the blue of its mark. */
+  .assistant {
+    --ground: linear-gradient(155deg, #17808f 26%, #0a3558 100%);
+    --light:
+      radial-gradient(80% 80% at 104% 100%, rgba(16, 104, 190, 0.8), rgba(16, 104, 190, 0) 72%),
+      radial-gradient(112% 120% at 24% 0%, #cfeae4 0%, #69bcbd 34%, rgba(23, 128, 143, 0) 76%);
+    --near: rgba(3, 30, 48, 0.4); --far: rgba(3, 30, 48, 0.7); --rim: rgba(3, 40, 60, 0.12);
+  }
+  .assistant .win { right: 8.5cqw; top: 10cqw; width: 184cqw; }
+
+  /* 03 Fieldglass. SAP's gold. One template, four roles: each step nearer is 6cqw wider. */
+  .fieldglass {
+    --ground: linear-gradient(155deg, #d39a4e 26%, #a35f33 100%);
+    --light: radial-gradient(112% 120% at 24% 0%, #f8ebcf 0%, #ecc988 34%, rgba(211, 154, 78, 0) 78%);
+    --near: rgba(58, 24, 4, 0.35); --far: rgba(58, 24, 4, 0.6); --rim: rgba(58, 24, 4, 0.1);
+  }
+  .fieldglass .win { left: calc(50% - var(--w) / 2); width: var(--w); top: var(--t); transition: transform 900ms var(--ease-page); }
+
+  /* 04 Ebb. The watercolour its own slides are painted on. */
+  .ebb { --ground: #e6e2d6 url('assets/wash.webp') 40% 40% / 150% auto; --film: 0; }
+  .phone { position: absolute; left: 28.5cqw; top: 10cqw; width: 43cqw; padding: 1.1cqw; border-radius: 7.7cqw; background: #0c0d0f; box-shadow: 0 0 0 0.35cqw #a9aba8, 0 0 0 0.5cqw #5c5e5d, 1cqw 3cqw 6cqw -1cqw rgba(24, 44, 56, 0.4), 4cqw 10cqw 18cqw -4cqw rgba(24, 44, 56, 0.6); }
+  .phone img { position: static; width: 100%; border-radius: 6.6cqw; }
+
+  /* 05 ZAO. Its own black; tipped as the site tips it while it assembles. */
+  .zao { --ground: #0c0b09; --light: radial-gradient(100% 110% at 24% 0%, rgba(120, 112, 92, 0.5), rgba(12, 11, 9, 0) 70%); --film: 0.35; }
+  .zao img { left: 7cqw; top: 17cqw; width: 119cqw; transform: rotate(-9deg); transform-origin: 0 0; box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.1), 0 6cqw 16cqw rgba(0, 0, 0, 0.8); }
+
+  /* 06 Playground. The notebook's cloth, as in the playground. */
+  .playground { --ground: linear-gradient(rgba(13, 21, 50, 0.5), rgba(13, 21, 50, 0.5)), url('assets/cloth-navy.webp') 0 0 / 300px; --light: radial-gradient(110% 110% at 24% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 60%); --film: 0; }
+  .playground img { left: 50%; opacity: 0; }
+  .playground img[data-on] { opacity: 1; }
+  .playground .card { top: 11cqw; width: 43cqw; margin-left: -21.5cqw; border-radius: 4.1cqw; }
+  .playground .dock { top: 59.4cqw; width: 40cqw; margin-left: -20cqw; }
+  .playground .under { position: absolute; left: 28.5cqw; top: 11cqw; width: 43cqw; height: 45.3cqw; border-radius: 4.1cqw; box-shadow: 1cqw 3cqw 7cqw rgba(3, 7, 26, 0.55), 3cqw 9cqw 16cqw rgba(3, 7, 26, 0.5); }
+
+  @media (hover: hover) {
+    .work:hover .year .is { transform: translateY(-110%); opacity: 0; }
+    .work:hover .year .go { transform: none; opacity: 1; }
+    .work:hover .workflows .move { transform: translateX(-7cqw); }
+    .work:hover .assistant .move { transform: translate(3.5cqw, -5cqw); }
+    .work:hover .fieldglass .win { transform: translateY(var(--d)); }
+    .work:hover .ebb .move { transform: translateY(-7cqw); }
+    .work:hover .zao .move { transform: translate(-6cqw, -5cqw); }
+  }
+  .work:focus-visible .year .is { transform: translateY(-110%); opacity: 0; }
+  .work:focus-visible .year .go { transform: none; opacity: 1; }
+
+  /* ── Narrower ── */
+  @media (max-width: 1180px) { :root { --margin: 32px; } .grid, [data-cols='2'] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .page { grid-template-columns: 210px minmax(0, 1fr); column-gap: 32px; } }
+  @media (max-width: 820px) {
+    :root { --margin: 24px; }
+    .page { display: block; padding-top: 28px; }
+    .side { position: static; margin-bottom: 36px; }
+    .bio { margin-top: 18px; max-width: 26em; }
+    .head-in > :nth-child(2) { display: none; } .head-in { grid-template-columns: 1fr auto; }
+  }
+  @media (max-width: 600px) { .grid, [data-cols='2'] .grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .move, .fieldglass .win { transition: none; transform: none !important; }
+    .year > * { transition: opacity 200ms; transform: none !important; }
+  }
+
+  /* ── The prototype's own control, not part of the page ── */
+  .proto { position: fixed; left: var(--margin); bottom: 20px; z-index: 9; display: grid; gap: 4px; padding: 8px 8px 8px 12px; border-radius: 6px; background: var(--ink); color: var(--paper); }
+  .proto [role='group'] { display: flex; align-items: center; gap: 2px; }
+  .proto [role='group'] > span { width: 62px; opacity: 0.7; }
+  .proto button { padding: 5px 8px; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+  .proto button:hover { background: rgba(244, 241, 234, 0.12); }
+  .proto button[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+  .proto :focus-visible { outline-color: var(--paper); outline-offset: 1px; }
+  @media (max-width: 820px) { .proto { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="head"><div class="head-in mono">
+  <a href="https://yankun.design/">← Home</a>
+  <span>Yankun Wang · Senior product designer</span>
+  <nav aria-label="More"><a href="https://yankun.design/Yankun-Wang-CV-2026.pdf">Résumé (PDF)</a><a href="https://yankun.design/about">About</a></nav>
+</div></header>
+
+<main class="page">
+  <div class="side">
+    <h1>Works</h1>
+    <div class="bio">
+      <p>I currently work at Cisco Webex, designing the AI assistant in Control Hub and the workflows it runs.</p>
+      <p>Before Webex, I spent four years at SAP.</p>
+      <p>You can find me on <a href="https://x.com/design_wang">X</a>, <a href="https://github.com/yankundesign">GitHub</a>, <a href="https://www.linkedin.com/in/yankun-wang/">LinkedIn</a> and <a href="https://www.rednote.com/user/profile/5ea899ac0000000001006306">Rednote</a>.</p>
+    </div>
+  </div>
+
+  <ul class="grid">
+    <li><a class="work" href="https://yankun.design/works/control-hub-agentic">
+      <div class="cover workflows"><div class="move">
+        <img class="win flow" src="assets/builder-flow.webp" alt="The workflow builder, editing Clone user settings: a compatibility check splits into two paths, copy the settings and verify them, or explain what blocks the copy and stop.">
+        <img class="win list" src="assets/builder.webp" alt="">
+      </div></div>
+      <div class="words"><h2>Control Hub Workflows</h2><span class="year mono"><span class="is">2026</span><span class="go" aria-hidden="true">Read</span></span>
+        <p class="say">Workflows admins build once, check, and run</p>
+        <p class="facts mono">Cisco Webex · Design lead · In progress</p></div>
+    </a></li>
+
+    <li><a class="work" href="https://yankun.design/works/chai">
+      <div class="cover assistant"><div class="move">
+        <img class="win" src="assets/assistant.webp" alt="Control Hub’s reports page with the AI Assistant open beside it, answering a question about one report with a bar chart.">
+      </div></div>
+      <div class="words"><h2>Control Hub AI Assistant</h2><span class="year mono"><span class="is">2024–2026</span><span class="go" aria-hidden="true">Read</span></span>
+        <p class="say">An AI assistant for IT admins</p>
+        <p class="facts mono">Cisco Webex · Sole design lead · Shipped</p></div>
+    </a></li>
+
+    <li><a class="work" href="https://yankun.design/works/sap-fieldglass">
+      <div class="cover fieldglass">
+        <img class="win" style="--w:56cqw;--t:8cqw;--d:-2.4cqw" src="assets/sap-admin.webp" alt="">
+        <img class="win" style="--w:62cqw;--t:17cqw;--d:-1.2cqw" src="assets/sap-procurement.webp" alt="">
+        <img class="win" style="--w:68cqw;--t:27cqw;--d:0.6cqw" src="assets/sap-hiring.webp" alt="">
+        <img class="win" style="--w:74cqw;--t:38cqw;--d:3cqw" src="assets/sap-pmo.webp" alt="Four SAP Fieldglass homepages, one behind the other, one for each role.">
+      </div>
+      <div class="words"><h2>SAP Fieldglass</h2><span class="year mono"><span class="is">2020–2024</span><span class="go" aria-hidden="true">Read</span></span>
+        <p class="say">Simplified vendor management workflows</p>
+        <p class="facts mono">Enterprise SaaS · UX designer · Shipped</p></div>
+    </a></li>
+
+    <li><a class="work" href="https://yankun.design/works/ebb">
+      <div class="cover ebb"><div class="move"><div class="phone">
+        <img src="assets/ebb-pause.webp" alt="Ebb on an iPhone: “Three breaths, then in.” over a line that rises and falls with each breath.">
+      </div></div></div>
+      <div class="words"><h2>Ebb</h2><span class="year mono"><span class="is">2026</span><span class="go" aria-hidden="true">Read</span></span>
+        <p class="say">A pause between the tap and the feed</p>
+        <p class="facts mono">iOS · Built by me · On the App Store</p></div>
+    </a></li>
+
+    <li><a class="work" href="https://zaoui.dev/">
+      <div class="cover zao"><div class="move">
+        <img src="assets/zao.webp" alt="A workspace built from ZAO’s components: a storage ring, a seats meter, a switch, a table of requests and an assistant.">
+      </div></div>
+      <div class="words"><h2>ZAO</h2><span class="year mono"><span class="is">2026</span><span class="go" aria-hidden="true">Visit ↗</span></span>
+        <p class="say">Learning design systems by building one with AI</p>
+        <p class="facts mono">Design system · v0.1 · In progress</p></div>
+    </a></li>
+
+    <li><a class="work" id="play" href="https://yankun.design/playground">
+      <div class="cover playground"><div class="under"></div></div>
+      <div class="words"><h2>Playground</h2><span class="year mono"><span class="is">2025–2026</span><span class="go" aria-hidden="true">Open</span></span>
+        <p class="say">Side projects, tools and experiments, running</p>
+        <p class="facts mono">Interaction · MCP app · Figma plugin</p></div>
+    </a></li>
+  </ul>
+</main>
+
+<div class="proto mono">
+  <div role="group" aria-label="Covers across" data-set="cols"><span>Across</span><button type="button" value="3">3</button><button type="button" value="2">2</button></div>
+  <div role="group" aria-label="The builder on the Workflows cover" data-set="builder"><span>Builder</span><button type="button" value="flow">Flow</button><button type="button" value="list">+ List</button></div>
+</div>
+
+<script>
+(() => {
+  // The playground's cover: the thinking card, its six states and the dock that goes with each.
+  const cover = document.querySelector('.playground'), states = [];
+  for (let i = 0; i < 6; i++) {
+    const pair = ['think', 'dock'].map((n) => {
+      const im = new Image(); im.src = `assets/${n}-${i}.webp`; im.className = n === 'think' ? 'card' : 'dock'; im.alt = '';
+      cover.append(im); return im;
+    });
+    states.push(pair);
+  }
+  states[1][0].alt = 'Thinking states: a small brushed character on a card, planning.';
+  let at = 1, timer = 0;
+  const show = (i) => { at = i; states.forEach((p, k) => p.forEach((im) => im.toggleAttribute('data-on', k === i))); };
+  show(1);
+  const play = document.getElementById('play'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  // Pointed at, it plays its run, as it does in the playground.
+  play.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || still.matches) return; clearInterval(timer); show((at + 1) % 6); timer = setInterval(() => show((at + 1) % 6), 900); });
+  play.addEventListener('pointerleave', () => { clearInterval(timer); show(1); });
+
+  // The prototype's own control.
+  const root = document.documentElement, asked = new URLSearchParams(location.search);
+  document.querySelectorAll('.proto [data-set]').forEach((f) => {
+    const key = f.dataset.set, set = (v) => { root.dataset[key] = v; f.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.value === v)); };
+    f.addEventListener('click', (e) => { if (e.target.matches('button')) set(e.target.value); });
+    set(asked.get(key) || root.dataset[key]);
+  });
+})();
+</script>
+</body>
+</html>

@@ -2,8 +2,8 @@
  * LetterField — a title whose letters swell under the cursor, as the
  * homepage's name does (MonographPointer), for a title on a page that scrolls.
  *
- * The same rule: each letter's weight and softness follow a Gaussian field
- * around the pointer, a fifth of the window wide, eased toward its value every
+ * The same rule, at poster size: each letter's weight and softness follow a
+ * Gaussian field around the pointer, a fifth of the window wide, eased toward its value every
  * frame. Letter centres are measured from the title's own corner, with the page
  * (on arming, on resize), never in the write loop; the pointer is read in the
  * same frame, so the field holds however the page has scrolled. The loop runs only while a

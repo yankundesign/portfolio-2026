@@ -60,7 +60,7 @@ const CARDS: [material: string, mark: ReactNode][] = [
   ['', grid], [styles.blue, dots], [styles.soft, bubble], [styles.steel, bars], ['', type], [styles.blue, press],
 ];
 
-/** The six cards, for whatever holds them: the plate's fan, or the homepage's hand. */
+/** The six cards, for the homepage's hand (HomeHand), which places them. */
 export function Cards() {
   return (
     <>
@@ -74,21 +74,5 @@ export function Cards() {
         </span>
       ))}
     </>
-  );
-}
-
-/**
- * PlaygroundPlate — the Playground's plate on the works page: a cover like its
- * neighbours, and the one that plays. Its ground is the notebook's own navy
- * cloth. On it, a hand of the six cards: one arc, 5.4° apart, about a point
- * below the plate. Pointed at, the card under the cursor comes up out of the
- * hand (PlateFan writes `--up`). It fills the frame it is put in.
- */
-export default function PlaygroundPlate() {
-  return (
-    <span className={styles.plate} aria-hidden="true">
-      <span className={styles.ground} />
-      <span className={styles.fan} data-fan><Cards /></span>
-    </span>
   );
 }

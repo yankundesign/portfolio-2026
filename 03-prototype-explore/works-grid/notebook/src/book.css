@@ -1,0 +1,119 @@
+/* The notebook, after site/src/components/notebook/Notebook.module.css. */
+@font-face { font-family: 'Geist'; src: url('/fonts/geist-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+.nb-layer { position: fixed; inset: 0; z-index: 10; pointer-events: none; perspective: 2200px; }
+.nb-layer[data-state='open'] { pointer-events: auto; }
+.nb-book { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
+
+.nb-shadow {
+  position: absolute; top: 3.4%; height: 95.5%; width: 48%; border-radius: 2% / 1.4%; background: rgba(22, 38, 94, 0.34); filter: blur(24px);
+  opacity: var(--shadow-o, 0.55); transform: translate(var(--lx, 0px), var(--ly, 14px)); will-change: transform, opacity; pointer-events: none;
+}
+.nb-right { left: 50.6%; }
+.nb-left { left: 1.4%; transform-origin: 100% 50%; transform: translate(var(--lx, 0px), var(--ly, 14px)) scaleX(var(--left-shadow, 0)); }
+.nb-ribbon { position: absolute; left: 53.4%; top: 97.2%; width: 1.25%; height: auto; transform-origin: 50% 0; transform: rotate(3deg); user-select: none; pointer-events: none; }
+
+.nb-pages { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); opacity: 0; }
+.nb-spread { display: block; width: 100%; height: 100%; object-fit: fill; user-select: none; -webkit-user-drag: none; }
+
+.nb-inside { position: absolute; left: 0; top: 0; width: 100%; height: 100%; container-type: inline-size; pointer-events: none; outline: none; }
+.nb-layer[data-state='open'] .nb-pages .nb-inside { pointer-events: auto; }
+/* the left page, on the back of the cover: a spread's width, of which the board shows the left half */
+.nb-lining { width: 200%; }
+
+.nb-cast { position: absolute; left: 50%; top: 2.5%; width: 48%; height: 95%; background: linear-gradient(90deg, rgba(22, 38, 94, 0.55), rgba(22, 38, 94, 0) 70%); opacity: 0; pointer-events: none; transform-origin: 0 50%; }
+.nb-cover { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; pointer-events: none; }
+.nb-front, .nb-back { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.nb-front { left: 0; top: 3.15%; width: 99.2%; height: 96.25%; }
+.nb-front-shade { position: absolute; inset: 0; background: var(--ink); mix-blend-mode: multiply; border-radius: 0 2.6% 2.6% 0 / 0 1.9% 1.9% 0; opacity: 0; }
+.nb-back { inset: 0; transform: rotateY(180deg); overflow: hidden; background: url('/notebook/open-notebook-v2.webp') 0 0 / 200% 100% no-repeat; }
+.nb-back-shade { position: absolute; inset: 3.15% 0 0.6% 0.8%; border-radius: 2.6% 0 0 2.6% / 1.9% 0 0 1.9%; background: linear-gradient(90deg, var(--ink), transparent 70%); mix-blend-mode: multiply; opacity: 0; }
+.nb-edge { position: absolute; left: 99.2%; top: 5.2%; width: 1.4%; height: 92.15%; border-radius: 50% / 1.8%; margin-left: -0.7%; background: linear-gradient(90deg, #0f1c46, #1f2f66 60%, #0f1c46); transform: rotateY(90deg); opacity: 0; }
+
+/* The Close tab, on the fore-edge. */
+.nb-tab {
+  position: absolute; left: 99.1%; top: 9%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 30px; height: 112px; padding: 0; border: 0; border-radius: 0 7px 7px 0;
+  background: var(--ink-lift); color: var(--paper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; box-shadow: 2px 3px 8px rgba(22, 38, 94, 0.24); cursor: pointer;
+  opacity: 0; transform: translateX(-26px); pointer-events: none; transition: opacity 260ms var(--ease-out), transform 460ms var(--transition-ease-out-expo), background var(--duration-hover) var(--ease-out);
+}
+.nb-tab span { writing-mode: vertical-rl; }
+.nb-tab i { font-style: normal; font-size: 14px; letter-spacing: 0; line-height: 1; }
+.nb-layer[data-state='open'] .nb-tab { opacity: 1; transform: none; pointer-events: auto; }
+.nb-layer[data-state='open'] .nb-tab:hover, .nb-layer[data-state='open'] .nb-tab:focus-visible { transform: translateX(5px); background: var(--ink); }
+
+.nb-cursor { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; transform-origin: 0 0; transform: scale(0.35); opacity: 0; will-change: transform; transition: opacity 150ms cubic-bezier(0.4, 0, 1, 1), transform 190ms cubic-bezier(0.4, 0, 1, 1); }
+.nb-cursor > span { display: block; padding: 7px 10px 6px; border-radius: 999px; background: var(--ink-lift); color: var(--paper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 16px rgba(8, 14, 34, 0.3); transform: translate(-50%, -50%); }
+.nb-cursor[data-on='true'] { opacity: 1; transform: scale(1); transition: opacity 120ms var(--ease-out), transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+.nb-cursor[data-on='true'][data-press='true'] { transform: scale(0.9); transition-duration: 120ms, 120ms; }
+@media (hover: hover) and (pointer: fine) { .nb-layer[data-state='open'] { cursor: none; } .nb-layer[data-state='open'] .nb-pages { cursor: auto; } }
+
+/* ── On the pages ──────────────────────────────────────────────────────
+   To each page, one large picture and two small ones under it. The content is
+   41.6cqw wide on both, in the middle of its own page (the right page is the
+   narrower: it has the stack of leaves), and the four small ones share a line
+   across the spine. The large picture takes what height is left.
+   Tight, after emmiwu.com: the pictures are the page, the words are small. */
+.works {
+  list-style: none; margin: 0; display: grid; height: 100%; padding: 6.2cqw 0 calc(1.74cqw + 2.6cqw) 4.68cqw;
+  grid-template-columns: 20.2cqw 1.2cqw 20.2cqw 6.72cqw 20.2cqw 1.2cqw 20.2cqw; grid-template-rows: minmax(0, 1fr) auto; row-gap: 1.35cqw;
+  color: var(--ink); font-family: var(--font-reading);
+}
+.works > li { min-width: 0; min-height: 0; }
+/* 'one': one large picture to a page. */
+.works > :nth-child(1) { grid-area: 1 / 1 / 2 / 4; } .works > :nth-child(2) { grid-area: 2 / 1; } .works > :nth-child(3) { grid-area: 2 / 3; }
+.works > :nth-child(4) { grid-area: 1 / 5 / 2 / 8; } .works > :nth-child(5) { grid-area: 2 / 5; } .works > :nth-child(6) { grid-area: 2 / 7; }
+
+/* 'two': the two large ones down the left page, the four small ones on the right. Two equal rows, so all the words stand on two lines across the spread, and the small pictures are as tall as the large. */
+.works[data-spread='two'] { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.works[data-spread='two'] > :nth-child(2) { grid-area: 2 / 1 / 3 / 4; } .works[data-spread='two'] > :nth-child(3) { grid-area: 1 / 5; }
+.works[data-spread='two'] > :nth-child(4) { grid-area: 1 / 7; } .works[data-spread='two'] > :nth-child(5) { grid-area: 2 / 5; } .works[data-spread='two'] > :nth-child(6) { grid-area: 2 / 7; }
+
+.work { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.work:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+.works > [data-big] .cover { flex: 1; min-height: 0; }
+.works > :not([data-big]) .cover { aspect-ratio: 1; }
+.works[data-spread='two'] > :not([data-big]) .cover { aspect-ratio: auto; flex: 1; min-height: 0; }
+
+.words { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 8px; padding-top: 7px; font-size: clamp(11.5px, 1.02cqw, 14px); line-height: 1.36; font-weight: 350; letter-spacing: -0.002em; color: var(--ink-soft); white-space: nowrap; }
+.words .name { font-size: clamp(12.5px, 1.13cqw, 15.5px); line-height: 1.36; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
+.words .say { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; }
+.words .slot { display: grid; justify-items: end; align-items: baseline; overflow: hidden; }
+.slot > * { grid-area: 1 / 1; transition: transform 320ms var(--ease-page), opacity 200ms var(--ease-out); }
+.slot .go { transform: translateY(110%); opacity: 0; color: var(--ink); }
+.work:focus-visible .slot .is { transform: translateY(-110%); opacity: 0; }
+.work:focus-visible .slot .go { transform: none; opacity: 1; }
+@media (hover: hover) { .work:hover .slot .is { transform: translateY(-110%); opacity: 0; } .work:hover .slot .go { transform: none; opacity: 1; } }
+
+/* A small book: the title keeps its line, and the label beside it says less. */
+@container (max-width: 1110px) {
+  .works > :not([data-big]) .is[data-brief] > span { display: none; }
+  .works > :not([data-big]) .is[data-brief]::before { content: attr(data-brief); }
+}
+@container (max-width: 1030px) {
+  .works > :not([data-big]) .say[data-short] > span { display: none; }
+  .works > :not([data-big]) .say[data-short]::before { content: attr(data-short); }
+}
+@container (max-width: 940px) { .works[data-spread='one'] > :nth-child(2) .slot { display: none; } }
+
+/* ── A phone: the same six, the same way, on plain paper ── */
+.phone-page { position: fixed; inset: 0; z-index: 20; overflow-y: auto; padding: 0 20px 64px; background: var(--paper); color: var(--ink); }
+.phone-page header { position: sticky; top: 0; z-index: 2; margin: 0 -20px; padding: 0 20px; background: var(--paper); border-bottom: 1px solid var(--ink-muted); }
+.phone-page header button { padding: 16px 0; font: 400 11px/1.45 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.phone-page h1 { margin: 24px 0 18px; font: italic 300 56px/1 var(--font-display); letter-spacing: -0.04em; }
+.phone-page .works { height: auto; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 20px 12px; }
+.phone-page .works[data-spread] { grid-template-rows: none; }
+.phone-page .works[data-spread] > li { grid-area: auto; }
+.phone-page .works[data-spread] > [data-big] { grid-column: 1 / -1; }
+.phone-page .works > [data-big] .cover { flex: none; aspect-ratio: 41.6 / 31; }
+.phone-page .works[data-spread='two'] > [data-big] .cover { aspect-ratio: 41.6 / 25; }
+.phone-page .works[data-spread='two'] > :not([data-big]) .cover { flex: none; aspect-ratio: 1 / 1.24; }
+.phone-page .words { font-size: 12.5px; white-space: normal; }
+.phone-page .words .name { font-size: 14px; }
+.phone-page .works > :not([data-big]) .slot { display: none; }
+@media (max-width: 900px) { .nb-inside { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-cursor { transform: scale(1); }
+  .cover .move, .cover .win, .cover .phone { transition: none !important; }
+  .slot > * { transition: opacity 200ms; transform: none !important; }
+}

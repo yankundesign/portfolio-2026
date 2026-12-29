@@ -6,14 +6,13 @@ import type { NotebookEngine } from './notebookEngine';
  * useMonographPointer — creates the homepage's pointer layer once (see
  * MonographPointer), attaches it to the page's parts, and keeps it in step with
  * the book state and reduced motion. Returns the instance, so the route can
- * draw the rule and land the name when its intro reaches those beats.
+ * tell it when the faces are in and when its intro has landed.
  */
 export function useMonographPointer({
   engine,
   slotRef,
   nameRef,
   lampRef,
-  ruleRef,
   openLabelRef,
   indexRef,
   active,
@@ -23,7 +22,6 @@ export function useMonographPointer({
   slotRef: RefObject<HTMLElement | null>;
   nameRef: RefObject<HTMLElement | null>;
   lampRef: RefObject<HTMLElement | null>;
-  ruleRef: RefObject<SVGSVGElement | null>;
   openLabelRef: RefObject<HTMLElement | null>;
   indexRef: RefObject<HTMLElement | null>;
   active: boolean;
@@ -32,12 +30,12 @@ export function useMonographPointer({
   const [pointer] = useState(() => new MonographPointer(engine));
 
   useEffect(() => {
-    const slot = slotRef.current, name = nameRef.current, lamp = lampRef.current, rule = ruleRef.current;
+    const slot = slotRef.current, name = nameRef.current, lamp = lampRef.current;
     const openLabel = openLabelRef.current, index = indexRef.current;
-    if (!slot || !name || !lamp || !rule || !openLabel || !index) return;
-    pointer.attach({ slot, name, lamp, rule, openLabel, index });
+    if (!slot || !name || !lamp || !openLabel || !index) return;
+    pointer.attach({ slot, name, lamp, openLabel, index });
     return () => pointer.detach();
-  }, [pointer, slotRef, nameRef, lampRef, ruleRef, openLabelRef, indexRef]);
+  }, [pointer, slotRef, nameRef, lampRef, openLabelRef, indexRef]);
 
   useEffect(() => {
     pointer.configure({ active, reducedMotion });

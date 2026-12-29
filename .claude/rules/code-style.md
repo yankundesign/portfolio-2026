@@ -23,12 +23,12 @@ Four subdirectories in `src/components/`, one per layer, plus `shared/`. The hom
 - **`notebook/`**: the Field Notebook (homepage object and works page).
   - `Notebook.tsx`: the 3D book.
   - `FieldCover.tsx`: the front board.
-  - `NotebookSketches.tsx`: the works spread (six sketches).
-  - `MobileContents.tsx`: the works list on phones.
+  - `NotebookWorks.tsx`: the works spread. `WorksList.tsx` is the list on it, and `WorkCovers.tsx` the six covers.
+  - `MobileContents.tsx`: the works page on phones.
 - **`project/`**: project detail (vertical scroll, plate and reading layouts).
 - **`playground/`**: the playground's tiles (`ThinkingStates`, `CanvasFilm`, `HoldToApprove`, `TeamMessages`, `Rewind`, `Radio`, `ZaoCharts`, `WriteLikeWebex`), the opened view (`Opened`), the six cards (`PlaygroundCards`), and one stylesheet scoped under `.root`. The route is `routes/PlaygroundRoute.tsx`.
 - **`about/`**: the About page's own pieces: `SitePlan` (the site as a house in plan perspective) and `PlanFooter` (the foot: a plan that stands up). The rest of the page is `project/`'s notebook pieces, composed in `routes/AboutRoute.tsx`.
-- **`shared/`**: reusable across layers: `Grain.tsx`, `FigCaption.tsx`, ink filters, the wash tuner.
+- **`shared/`**: reusable across layers: `Grain.tsx`, `FigCaption.tsx`, `CompanyMark.tsx` (Webex and SAP in the homepage's introduction), ink filters, the wash tuner.
 
 ## CSS
 
@@ -42,9 +42,9 @@ Four subdirectories in `src/components/`, one per layer, plus `shared/`. The hom
 - Interaction code lives in `src/interactions/`:
   - `notebookEngine.ts`: a plain class that drives the book.
   - `useNotebook`: the thin hook around the engine.
-  - Plain classes: `monographPointer.ts`, `monographIndex.ts`, `pluckedLine.ts`, `cursorLabel.ts`, `sketchBrush.ts`, `sketchPen.ts`, `sketchHand.ts`, `sketchShapes.ts`, `sketchSheet.ts`, `sketchSpread.ts` and `sketchEraser.ts` (the works page's sketches, and the eraser that unmakes them on close), `plateCarry.ts` (the plate carried between the works page and a case study), `ruleStrings.ts` (the case studies' ringing rules), `screenView.ts` (a board's screen enlarged), `letterField.ts` (the About title's letters), `wheatDrawing.ts` and `wheatField.ts` (the notebook's cover: what is drawn on it, by rule, and what moves it, with its shaders in `wheatFieldShaders.ts`), `planPen.ts`, `planHouse.ts` and `sitePlan.ts` (the About floor plan: the perspective and the figures, what is in the house, and what moves it) and `standsUp.ts` (the About foot's model, with its shaders in `standsUpShaders.ts`).
-  - `playground/`: the playground's pieces as plain functions, `mountX(): () => void`, each addressing its tile's parts by class name (`kit.ts` has their shared `Scope` and `stage`); `page.ts` is the page as a window. `playgroundHand.ts` (the cards' fan and hand) and `playgroundWindow.ts` (what the page opens from) sit beside them, with `usePlaygroundHand` and `usePlaygroundPlate`.
-  - Hooks: `useMonographPointer`, `useTrailingPeek`, `useSketchSpread`, `useFollowLabel`, `usePlateLanding`, `useInputModality`, `useMediaQuery`, `useReducedMotion`, `useRunningHead`, `useBoardVideo`, `useBoardSequence`, `useInspect`.
+  - Plain classes: `monographPointer.ts`, `monographIndex.ts`, `roleGlitch.ts` (the line under the homepage's name), `pluckedLine.ts`, `cursorLabel.ts`, `plateCarry.ts` (the cover carried between the works page and a case study), `ruleStrings.ts` (the case studies' ringing rules), `screenView.ts` (a board's screen enlarged), `letterField.ts` (the About title's letters), `wheatDrawing.ts` and `wheatField.ts` (the notebook's cover: what is drawn on it, by rule, and what moves it, with its shaders in `wheatFieldShaders.ts`), `planPen.ts`, `planHouse.ts` and `sitePlan.ts` (the About floor plan: the perspective and the figures, what is in the house, and what moves it) and `standsUp.ts` (the About foot's model, with its shaders in `standsUpShaders.ts`).
+  - `playground/`: the playground's pieces as plain functions, `mountX(): () => void`, each addressing its tile's parts by class name (`kit.ts` has their shared `Scope` and `stage`); `page.ts` is the page as a window. `playgroundHand.ts` (the homepage's hand of cards) and `playgroundWindow.ts` (what the page opens from) sit beside them, with `usePlaygroundHand`.
+  - Hooks: `useMonographPointer`, `useRoleGlitch`, `useTrailingPeek`, `useFollowLabel`, `usePlateLanding`, `useInputModality`, `useMediaQuery`, `useReducedMotion`, `useRunningHead`, `useBoardVideo`, `useBoardSequence`, `useInspect`.
   - `motion.ts`: easing and tween.
 - Each hook returns state and handlers that components consume.
 - Per-frame, imperative animation belongs in a plain class or inside effects, not in hook bodies. The project's React hooks lint rules reject refs read or written during render.
@@ -58,7 +58,7 @@ Four subdirectories in `src/components/`, one per layer, plus `shared/`. The hom
 ## Images
 
 - Screenshots: WebP with PNG fallback
-- Always use the editorial plate pattern: 1px ink rule border, mono caption below (`fig. 01 · description` in case studies; the works page drops "fig." and uses `01 · Title`)
+- Always use the editorial plate pattern: 1px ink rule border, mono caption below (`fig. 01 · description` in case studies; the works page's covers have two lines in Geist instead)
 - Lazy-load below the fold
 - Hand-drawn marks: inline SVG, stroke 1.2–1.6px, ink blue, round line caps
 - Process artifact rotation via CSS `transform: rotate(±2deg)` — never bake rotation into images
