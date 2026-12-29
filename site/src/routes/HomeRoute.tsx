@@ -5,7 +5,7 @@ import NotebookWorks from '../components/notebook/NotebookWorks';
 import WorksList from '../components/notebook/WorksList';
 import MobileContents from '../components/notebook/MobileContents';
 import { Cards } from '../components/playground/PlaygroundCards';
-import CompanyMark from '../components/shared/CompanyMark';
+import CompanyMark, { type CompanyMarkProps } from '../components/shared/CompanyMark';
 import Grain from '../components/shared/Grain';
 import { contact } from '../data/cv';
 import { projects, type Project } from '../data/projects';
@@ -40,6 +40,16 @@ const ELSEWHERE = [
   { name: 'Rednote', href: contact.rednote },
 ];
 
+/** A company in running text: the space before it, then its mark and its name as one thing. */
+function Company({ mark, children }: { mark: CompanyMarkProps['company']; children: string }) {
+  return (
+    <>
+      <span className={styles.apart}> </span>
+      <span className={styles.company}><CompanyMark company={mark} />{children}</span>
+    </>
+  );
+}
+
 /**
  * Who this is, in three short paragraphs: now, before, and where else (asked
  * for by Yankun, 2026-12-28, after raphaelsalaja.com). The facts are the CV's
@@ -50,10 +60,10 @@ function Bio() {
   return (
     <div className={styles.bio}>
       <p>
-        I currently work at <span className={styles.company}><CompanyMark company="webex" />Cisco Webex</span>, designing
-        the AI assistant in Control Hub and the workflows it runs.
+        I currently work at<Company mark="webex">Cisco Webex</Company>, designing the AI assistant in Control Hub and
+        the workflows it runs.
       </p>
-      <p>Before Webex, I spent four years at <span className={styles.company}><CompanyMark company="sap" />SAP</span>.</p>
+      <p>Before Webex, I spent four years at<Company mark="sap">SAP</Company>.</p>
       <p>
         You can find me on{' '}
         {ELSEWHERE.map(({ name, href }, i) => (

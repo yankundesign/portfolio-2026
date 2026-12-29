@@ -150,6 +150,11 @@
 
 .company { white-space: nowrap; } /* a name and its mark never part at a line's end */
 
+/* The space before a mark: twice the one after it, so the mark goes with its
+ * name and not with the word before. A wider space, not a margin: at the end of
+ * a line it goes away, and a mark that starts a line stands on the text's edge. */
+.apart { word-spacing: 3px; }
+
 .bio a {
   text-decoration: underline;
   text-decoration-thickness: 1px;

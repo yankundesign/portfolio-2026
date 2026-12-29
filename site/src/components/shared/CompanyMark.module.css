@@ -5,7 +5,7 @@
   display: inline-block;
   width: 16px;
   height: 16px;
-  margin-inline-end: 5px;
+  margin-inline-end: 3px; /* less than the word space before it (.apart, HomeRoute), so it goes with its name */
   vertical-align: -2.7px;
   border-radius: 4px;
   background: var(--ink);
