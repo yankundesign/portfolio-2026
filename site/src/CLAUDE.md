@@ -72,6 +72,7 @@ In `src/interactions/`:
 - **`cursorLabel.ts`** (`CursorLabel`): a label that is the cursor over one surface (“Open →”, and “Close ×” via `useFollowLabel`). Position goes in `translate`, size in `transform: scale()` about the pointer, and centring on an inner span. Don't put `scale` and `transform` on one rule: the CSS minifier merges them.
 - **The works page's covers** (`WorkCovers`, `WorksList`, `NotebookWorks`; data in `data/works.ts`; prototype in `03-prototype-explore/works-grid/`):
   - Everything in a cover is placed in `cqw` of that cover, so a copy of it is the same picture at any size. `PlateCarry` depends on this.
+  - The grounds are written in OKLCH, so how much colour each has is the middle number: 38% of what it first was, at the same lightness and hue. ZAO's was that quiet already and is as it was. Ebb's watercolour and the Playground's cloth are pictures: they are painted as `--light`, on `::before`, and a `saturate()` there quiets them. Never put a filter on the cover itself; it would reach the screen.
   - Pointed at (`data-on`), a cover moves its parts by `transform`; only Ebb (a recording) and the Playground (six states, 900 ms each) do more. `at` lives in `HomeRoute` and is cleared when the book isn't open.
   - `still` (phones) loads only the frame seen at rest, lazily, and no recording.
   - On a desktop the pictures are asked for a second after the intro, at the next idle moment, or as soon as the notebook or the Works row is pointed at or focused (`printed` in `HomeRoute`).

@@ -4,6 +4,22 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-29 · Works: quieter grounds behind the covers
+
+**Decision:** "Hushed". Behind each cover's screen, the ground keeps its project's hue and its light and dark, with 38% of the colour it had. Ebb's watercolour keeps about half of its colour, since it had the least to lose, and ZAO's stone was already this quiet and is as it was. Measured beside the screens, the six together have 44% of the colour they had. The shadows under the screens on the Workflows, AI Assistant and SAP Fieldglass covers are a little lighter to suit. The screens are untouched.
+
+**Why:** Yankun asked for less saturation behind the project images. The products' own screens now have the strongest colour on the page.
+
+**Rejected:**
+- Pale: each hue as a tint near the paper. SAP Fieldglass and ZAO nearly blend into the page.
+- One ink: all six in the site's ink. The projects lose their own colours.
+
+**Known:** the opening board of the Workflows case study is still the stronger blue (Haze), so its cover gains colour as it lands there.
+
+**Prototype:** `03-prototype-explore/works-tone/`. **Source:** `site/src/components/notebook/WorkCovers.module.css`.
+
+---
+
 ## 2026-12-29 · Works: more space between the projects, and a panel to set it
 
 **Decision:** The spaces between the six covers are 1.75 times what they were. In a 1440 × 900 window that is 25px side by side (was 14) and 28px from one row to the next (was 16). The words stand 8px under their cover (was 7), the side margins are a little wider (5.1% of the spread, was 4.68%), and the covers sit slightly higher on the page. A small cover is 232 × 298px there (was 243 × 305). On a phone the spaces are 1.5 times what they were: 18px and 30px (were 12 and 20).

@@ -23,6 +23,7 @@ Personal portfolio for Yankun, a senior product designer. The site is built arou
 2. **Works** (`/works`): the same notebook, open.
    - Six covers, printed on its pages, all in view at once: Control Hub Workflows and the Control Hub AI Assistant are large, down the left page; Ebb, SAP Fieldglass, ZAO and the Playground are small, two by two on the right (`data/works.ts`). Two equal rows, so the words of the whole spread stand on two lines.
    - A cover is the product's own screen on one ground, cut off by the frame. Workflows is its builder, with the list of activities; the Playground is the six thinking states.
+   - The grounds are hushed: each keeps its project's hue, light and dark, with 38% of the colour it first had, so the screens carry the colour (`WorkCovers.module.css`).
    - Under each cover are two lines in Geist: its name, with where it was made at the end of the line, then what it is.
    - Pointing at a cover shows more of it: the screen moves, Ebb's recording plays, the Playground goes to its next state. The label at the end of the name's line becomes what a click does (“Read”, “Visit ↗”, “Open”).
    - The covers are on the pages before the book opens. The back of the cover has the left page's print too, so it turns with the cover. Nothing fades in or out, and closing has nothing to wait for.
