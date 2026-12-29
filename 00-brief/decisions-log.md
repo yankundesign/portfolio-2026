@@ -4,6 +4,20 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-29 · Works: more space between the projects, and a panel to set it
+
+**Decision:** The spaces between the six covers are 1.75 times what they were. In a 1440 × 900 window that is 25px side by side (was 14) and 28px from one row to the next (was 16). The words stand 8px under their cover (was 7), the side margins are a little wider (5.1% of the spread, was 4.68%), and the covers sit slightly higher on the page. A small cover is 232 × 298px there (was 243 × 305). On a phone the spaces are 1.5 times what they were: 18px and 30px (were 12 and 20).
+
+**The spacing panel:** `/works?tune=space`, on the dev server only, sets the spaces live: both between projects at once (1× to 2× what they were) or one at a time, and the space above the words and the page margins. It says how large a small cover is left, and names any work whose words no longer fit. "Copy changes" gives the values to set in `WorksList.module.css`.
+
+**Why:** Yankun asked for 50% more space and a way to find the right amount by eye, then set the notebook's final values with the panel, in a 2137 × 1293 window.
+
+**Captions in small windows:** the narrower covers cut two second lines short in windows under about 638px tall. There (from 652px down) SAP Fieldglass now says "Vendor management" and ZAO "Learning by building one"; everywhere else they are as they were. **Known:** under about 615px Ebb's line is cut, and under 605px the Playground's.
+
+**Source:** the values are at the top of `site/src/components/notebook/WorksList.module.css`; the panel is `interactions/spaceTune.ts` and `components/shared/SpaceTunePanel.tsx`.
+
+---
+
 ## 2026-12-28 · Works: six covers on the open notebook, and no sketches
 
 **Decision:** The six line-and-wash sketches on `/works`, and the rows that opened over them, are gone. The open notebook shows six covers, all in view at once: the two Control Hub projects large down the left page, and Ebb, SAP Fieldglass, ZAO and the Playground small on the right, two by two.

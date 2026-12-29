@@ -17,6 +17,7 @@ import { playgroundWindow } from './interactions/playgroundWindow'
 import { WashTuneProvider } from './components/shared/WashTuneContext'
 import WashTuneMount from './components/shared/WashTuneMount'
 import TypeTuneMount from './components/shared/TypeTuneMount'
+import SpaceTuneMount from './components/shared/SpaceTuneMount'
 
 /**
  * "/" and "/works" are one place: the homepage and its notebook, closed or
@@ -102,6 +103,8 @@ export default function App() {
         <WashTuneMount />
         {/* The case studies' type panel: ?tune=type, on the dev server only. */}
         <TypeTuneMount />
+        {/* The works page's spacing panel: ?tune=space, on the dev server only. */}
+        <SpaceTuneMount />
       </WashTuneProvider>
     </BrowserRouter>
   )

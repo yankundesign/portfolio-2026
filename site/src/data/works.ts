@@ -21,6 +21,8 @@ export interface Work {
   say?: string;
   /** The same, where the book is small. */
   short?: string;
+  /** The same, only where the book is smaller still: the line above fits until then. */
+  tight?: string;
 }
 
 /** In reading order: down the left page, then the right page by rows. */
@@ -28,8 +30,8 @@ export const WORKS: readonly Work[] = [
   { slug: 'control-hub-agentic', large: true, from: 'Cisco Webex', go: 'Read' },
   { slug: 'chai', large: true, from: 'Cisco Webex', go: 'Read' },
   { slug: 'ebb', from: 'iOS app', go: 'Read', short: 'A pause between tap and feed' },
-  { slug: 'sap-fieldglass', from: 'Enterprise SaaS', brief: 'Enterprise', go: 'Read', say: 'Vendor management workflows' },
-  { slug: 'zao', from: 'Design system', go: 'Visit ↗', say: 'Learning by building one with AI' },
+  { slug: 'sap-fieldglass', from: 'Enterprise SaaS', brief: 'Enterprise', go: 'Read', say: 'Vendor management workflows', tight: 'Vendor management' },
+  { slug: 'zao', from: 'Design system', go: 'Visit ↗', say: 'Learning by building one with AI', tight: 'Learning by building one' },
   { slug: 'playground', from: 'Interaction', go: 'Open', say: 'Side projects and experiments' },
 ];
 

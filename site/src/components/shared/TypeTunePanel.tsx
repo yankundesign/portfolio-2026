@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router'
 import { CASE_STUDIES, TYPE_ROLES, type RoleGroup, type TypeRole } from '../project/typeRoles'
 import { TypeTune, type Font, type Prop, type Scope, type Setting, type Value } from '../../interactions/typeTune'
 import { useReducedMotion } from '../../interactions/useReducedMotion'
-import s from './TypeTunePanel.module.css'
+import { useTunePlace } from '../../interactions/useTunePlace'
+import { ChoiceRow, NumberRow } from './TuneRows'
+import s from './TunePanel.module.css'
 
 /**
  * The type panel: ?tune=type on a case study. Choose a kind of text from the
@@ -12,7 +14,6 @@ import s from './TypeTunePanel.module.css'
  */
 
 const GROUPS: RoleGroup[] = ['Large', 'Lines', 'Small words', 'Reading', 'Labels']
-const PLACE = 'type-tune:place'
 const WEIGHTS = ['Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold', 'Black']
 
 /** 200 is ExtraLight; 460 is between two names. */
@@ -24,106 +25,6 @@ function weightName(weight: number): string {
 }
 
 const trim = (n: number, places: number) => String(Number(n.toFixed(places)))
-
-/* ---- parts ---------------------------------------------------------------- */
-
-interface NumberRowProps {
-  label: string
-  value: number
-  was: number
-  changed: boolean
-  min: number
-  max: number
-  step: number
-  unit?: string
-  places: number
-  note?: string
-  onChange: (value: number) => void
-  onReset: () => void
-}
-
-function NumberRow(p: NumberRowProps) {
-  // What is being typed, until it is a number in range.
-  const [draft, setDraft] = useState<string | null>(null)
-  const type = (text: string) => {
-    setDraft(text)
-    const n = Number(text)
-    if (text.trim() !== '' && Number.isFinite(n) && n >= p.min && n <= p.max) p.onChange(n)
-  }
-  return (
-    <div className={s.row}>
-      <RowLabel label={p.label} was={p.changed ? `${trim(p.was, p.places)}${p.unit ?? ''}` : undefined} onReset={p.onReset} />
-      <input
-        className={s.range}
-        style={{ '--was': (p.was - p.min) / (p.max - p.min) } as CSSProperties}
-        data-changed={p.changed || undefined}
-        type="range"
-        aria-label={p.label}
-        min={p.min}
-        max={p.max}
-        step={p.step}
-        value={p.value}
-        onChange={(e) => p.onChange(Number(e.target.value))}
-      />
-      <span className={s.number}>
-        <input
-          type="number"
-          aria-label={`${p.label}, ${p.unit || 'number'}`}
-          min={p.min}
-          max={p.max}
-          step={p.step}
-          value={draft ?? trim(p.value, p.places)}
-          onChange={(e) => type(e.target.value)}
-          onBlur={() => setDraft(null)}
-        />
-        <span className={s.unit}>{p.unit}</span>
-      </span>
-      {p.note && <p className={s.note}>{p.note}</p>}
-    </div>
-  )
-}
-
-/** A row's name. Once the row is changed, it puts it back; nothing moves. */
-function RowLabel({ label, was, onReset }: { label: string; was?: string; onReset?: () => void }) {
-  if (!was || !onReset) return <span>{label}</span>
-  return (
-    <button type="button" className={s.changed} onClick={onReset} title={`Was ${was}. Put it back.`}>
-      {label} <span aria-hidden="true">↺</span>
-      <span className={s.vh}>, was {was}. Put it back.</span>
-    </button>
-  )
-}
-
-interface ChoiceRowProps<T extends string> {
-  label: string
-  value: T
-  options: Array<{ value: T; name: string; disabled?: string }>
-  was?: string
-  onChange: (value: T) => void
-  onReset?: () => void
-}
-
-function ChoiceRow<T extends string>({ label, value, options, was, onChange, onReset }: ChoiceRowProps<T>) {
-  return (
-    <div className={s.row} role="group" aria-label={label}>
-      <RowLabel label={label} was={was} onReset={onReset} />
-      <span className={s.choice}>
-        {options.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            aria-pressed={o.value === value}
-            disabled={Boolean(o.disabled)}
-            title={o.disabled}
-            onClick={() => onChange(o.value)}
-          >
-            {o.name}
-          </button>
-        ))}
-      </span>
-    </div>
-  )
-}
 
 /* ---- the controls for one kind of text ------------------------------------- */
 
@@ -211,17 +112,6 @@ function Controls({ tune, role, now, base, scope }: ControlsProps) {
 
 /* ---- the panel -------------------------------------------------------------- */
 
-interface Place { x: number; y: number }
-
-function keptPlace(): Place | null {
-  try {
-    const place = JSON.parse(localStorage.getItem(PLACE) ?? 'null') as Place | null
-    return place && Number.isFinite(place.x) && Number.isFinite(place.y) ? place : null
-  } catch {
-    return null
-  }
-}
-
 export default function TypeTunePanel() {
   const [tune] = useState(() => new TypeTune())
   const state = useSyncExternalStore(tune.subscribe, tune.getState)
@@ -231,9 +121,8 @@ export default function TypeTunePanel() {
   const [scope, setScope] = useState<Scope>('all')
   const [picking, setPicking] = useState(false)
   const [said, setSaid] = useState<'copied' | 'by-hand' | null>(null)
-  const [place, setPlace] = useState<Place | null>(keptPlace)
   const panel = useRef<HTMLElement>(null)
-  const grab = useRef<Place | null>(null)
+  const { at, drag } = useTunePlace('type-tune:place', panel)
 
   useEffect(() => tune.start(), [tune])
 
@@ -300,31 +189,6 @@ export default function TypeTunePanel() {
     }
   }
 
-  const drag = {
-    onPointerDown: (e: PointerEvent<HTMLElement>) => {
-      if ((e.target as Element).closest('button') || !panel.current) return
-      const box = panel.current.getBoundingClientRect()
-      grab.current = { x: e.clientX - box.left, y: e.clientY - box.top }
-      e.currentTarget.setPointerCapture(e.pointerId)
-    },
-    onPointerMove: (e: PointerEvent<HTMLElement>) => {
-      if (!grab.current || !panel.current) return
-      const { offsetWidth } = panel.current
-      setPlace({
-        x: Math.min(window.innerWidth - offsetWidth, Math.max(0, e.clientX - grab.current.x)),
-        y: Math.min(window.innerHeight - 48, Math.max(0, e.clientY - grab.current.y)),
-      })
-    },
-    onPointerUp: () => {
-      if (grab.current && place) localStorage.setItem(PLACE, JSON.stringify(place))
-      grab.current = null
-    },
-    onDoubleClick: () => {
-      localStorage.removeItem(PLACE)
-      setPlace(null)
-    },
-  }
-
   if (!open) {
     return (
       <button type="button" className={s.pill} onClick={() => setOpen(true)}>
@@ -333,13 +197,8 @@ export default function TypeTunePanel() {
     )
   }
 
-  // A wide window's place may be off a narrower one: hold it to what is on screen.
-  const at = place && state.layout === 'desktop'
-    ? { left: `min(${place.x}px, calc(100vw - 336px))`, top: `min(${place.y}px, calc(100vh - 120px))`, right: 'auto', maxHeight: `calc(100vh - min(${place.y}px, calc(100vh - 120px)) - 12px)` }
-    : undefined
-
   return (
-    <aside ref={panel} className={s.panel} style={at} aria-label="Type panel">
+    <aside ref={panel} className={s.panel} style={state.layout === 'desktop' ? at : undefined} aria-label="Type panel">
       <header className={s.header} {...drag} title="Drag to move. Double-click to put it back.">
         <h2>Type</h2>
         <span className={s.window}>{state.width}px wide</span>

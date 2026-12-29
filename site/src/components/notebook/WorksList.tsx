@@ -64,7 +64,7 @@ export default function WorksList({ projects, phone, left, at, onPoint, onOpen, 
                   <span className={styles.from} data-brief={work.brief}><span>{work.from}</span></span>
                   <span className={styles.go}>{work.go}</span>
                 </span>
-                <span className={styles.say} data-short={phone ? undefined : work.short}>
+                <span className={styles.say} data-short={phone ? undefined : work.short} data-tight={phone ? undefined : work.tight}>
                   <span>{(!phone && work.say) || project.caption}</span>
                 </span>
               </span>

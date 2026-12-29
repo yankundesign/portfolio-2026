@@ -1,7 +1,8 @@
 /*
- * The type panel (?tune=type). A tool, not a page: Geist at 13px, numbers in
- * mono at 12px, ink on paper, the wash panel's hairline and shadow. It lives
- * outside the article, so nothing it changes changes it.
+ * The tuning panels: type (?tune=type) and spacing (?tune=space). A tool, not a
+ * page: Geist at 13px, numbers in mono at 12px, ink on paper, the wash panel's
+ * hairline and shadow. They live outside what they set, so nothing they change
+ * changes them.
  */
 
 .panel,
@@ -27,6 +28,12 @@
   max-height: calc(100vh - 24px);
   border-radius: 6px;
   overflow: hidden;
+}
+
+/* The spacing panel's place: over the left page, clear of the four small covers. */
+.left {
+  right: auto;
+  left: 16px;
 }
 
 .pill {
@@ -246,6 +253,13 @@
   line-height: 1.45;
 }
 
+.panel .empty a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.header + .empty,
 .pages + .empty {
   border-top: 0;
 }
@@ -430,6 +444,31 @@
   border: 0;
   border-radius: 50%;
   background: var(--ink);
+}
+
+/* The first group has the header's rule over it already. */
+.scroll > .controls:first-child {
+  border-top: 0;
+}
+
+/* What the spaces leave for the covers and their words. */
+.panel .remains {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--ink-muted);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.panel .remains[data-cut] span:last-child {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .actions,

@@ -1,20 +1,32 @@
 /*
  * WorksList — on the notebook's pages.
- * Two large covers down the left page, four small ones on the right. The
- * content is 41.6cqw wide on both, in the middle of its own page (the right
- * page is the narrower: it has the stack of leaves). Two equal rows, so all the
- * words stand on two lines across the spread, and a small cover is as tall as
- * a large one. The covers are the page; the words are small.
+ * Two large covers down the left page, four small ones on the right. What is on
+ * a page is as wide on both, and in the middle of its own page: the left page's
+ * middle is 25.48cqw in, the right one's (the narrower: it has the stack of
+ * leaves) 48.32cqw further on. Two equal rows, so all the words stand on two
+ * lines across the spread, and a small cover is as tall as a large one. The
+ * covers are the page; the words are small.
  * 1cqw is a hundredth of the spread (Notebook's .inside is the container).
+ *
+ * The spaces are the six values at the top, and the covers take what is left.
+ * ?tune=space sets them live (SpaceTune); on a phone, the three in .phone.
  */
 .works {
+  --across: 2.1cqw;   /* between two small covers */
+  --down: 2.363cqw;   /* from a cover's words to the cover under it */
+  --words: 8px;       /* from a cover to its words */
+  --side: 5.101cqw;   /* the left page's margin; the other three follow from it */
+  --top: 5.913cqw;
+  --foot: 4.638cqw;
+  --page: calc(50.96cqw - 2 * var(--side));
+  --small: calc((var(--page) - var(--across)) / 2);
   display: grid;
-  grid-template-columns: 20.2cqw 1.2cqw 20.2cqw 6.72cqw 20.2cqw 1.2cqw 20.2cqw;
+  grid-template-columns: var(--small) var(--across) var(--small) calc(48.32cqw - var(--page)) var(--small) var(--across) var(--small);
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  row-gap: 1.35cqw;
+  row-gap: var(--down);
   height: 100%;
   margin: 0;
-  padding: 6.2cqw 0 4.34cqw 4.68cqw;
+  padding: var(--top) 0 var(--foot) var(--side);
   list-style: none;
   color: var(--ink);
   font-family: var(--font-reading);
@@ -49,7 +61,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   column-gap: 8px;
-  padding-top: 7px;
+  padding-top: var(--words);
   color: var(--ink-soft);
   font-size: clamp(11.5px, 1.02cqw, 14px);
   font-weight: 350;
@@ -97,11 +109,19 @@
   .works > :not([data-large]) .say[data-short]::before { content: attr(data-short); }
 }
 
+@container (max-width: 870px) {
+  .works > :not([data-large]) .say[data-tight] > span { display: none; }
+  .works > :not([data-large]) .say[data-tight]::before { content: attr(data-tight); }
+}
+
 /* ─── A phone: the same six, the same way, on plain paper ─── */
 .phone {
+  --across: 18px;
+  --down: 30px;
+  --words: 7px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: none;
-  gap: 20px 12px;
+  gap: var(--down) var(--across);
   height: auto;
   padding: 0;
 }
