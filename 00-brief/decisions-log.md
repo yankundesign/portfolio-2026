@@ -4,6 +4,24 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-30 · Works: Pixel & Prop is the sixth project, in the Playground's place
+
+**Decision:** Pixel & Prop has a cover on the works page and a case study at `/works/pixel-and-prop`. The order is Workflows, AI Assistant, Ebb, ZAO, Pixel & Prop, SAP Fieldglass, and all six are numbered: Pixel & Prop is 05 of 06 and SAP Fieldglass 06.
+- **Cover:** its home page's cards on a quiet blue, cut off by the frame. Pointed at, the column moves up to the next card.
+- **Case study:** four short chapters, each a claim and the product proving it. Three boards are the product running, two are recordings, one is four sheets.
+
+**The Playground** opens from the homepage only: its row, its hand of cards and `/playground` are as they were, and its back link always says Home.
+
+**Why:** Yankun asked for it as the sixth project. The first prototype was turned down: a big ampersand on the cover matched none of the others, and the case study was too long, with too much text and too much serif.
+
+**Words and video:** 17 lines were drafted from the glossary's own documents. Yankun approved them as they are, and the term's video in chapter 04, which had not been posted anywhere. Live the same day.
+
+**Unchanged:** the other five projects' pages, but for their numbers.
+
+**Prototype:** `03-prototype-explore/pixel-and-prop-case/`. **Source:** `components/project/PixelAndPropNotebook.tsx`, `LiveBoard.tsx`, `PixelAndPropFigures.tsx`; the cover is in `components/notebook/WorkCovers.tsx`.
+
+---
+
 ## 2026-12-30 · Case studies: the serif is the title, and nothing else
 
 **Decision:** On the four case studies Fraunces is the project's title only. The title's line, the chapter words, the big numbers, the poster line and the next project are Geist, as the claims and quotes have been since December 21. Geist is wider and heavier at one size, so what is set large is about seven tenths of its old size: chapter words and the next project 40px (were 58), numbers 48px (were 66), the poster line 72px (was 98), in a 1440px window. “Should we pause?” keeps an italic, since it is a quote; “3% → 18%” and “1,000+” are upright.

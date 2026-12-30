@@ -144,9 +144,9 @@ export interface HomeRouteProps {
  * Narrow screens keep the homepage composition (stacked) and show the works
  * page as a single column instead of a 3D spread.
  *
- * The playground opens from here twice: from the index's fourth line, whose
- * cards are dealt under it, and from the works page's sixth cover. On a
- * pointer's screen it opens over this page, which stays as it was underneath.
+ * The playground opens from here too: from the index's fourth line, whose
+ * cards are dealt under it. On a pointer's screen it opens over this page,
+ * which stays as it was underneath.
  */
 export default function HomeRoute({ covered }: HomeRouteProps) {
   const location = useLocation();
@@ -282,33 +282,28 @@ export default function HomeRoute({ covered }: HomeRouteProps) {
   const [leaving, setLeaving] = useState(false);
   // Coming back with a case study's opening board in the air: the notebook fades in under it.
   const [returning] = useState(() => plateCarry.returning !== null);
-  // The playground, from the index's fourth line or the works page's sixth
-  // cover. On a pointer's screen it opens over this page, out of what was
-  // clicked (PlaygroundWindow); on a phone, and with motion reduced, the page
-  // simply changes.
-  const openPlayground = useCallback((from: PlaygroundBase) => {
-    const state: PlaygroundState = { from };
+  // The playground, from the index's fourth line. On a pointer's screen it
+  // opens over this page, out of the hand (PlaygroundWindow); on a phone, and
+  // with motion reduced, the page simply changes.
+  const playFromHome = (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const state: PlaygroundState = { from: '/' };
     if (!narrow && !reducedMotion) {
       playgroundWindow.open(modality === 'keyboard');
       state.over = playgroundWindow.session;
     }
     navigate('/playground', { state });
-  }, [navigate, narrow, reducedMotion, modality]);
-  const playFromHome = (e: MouseEvent) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    e.preventDefault();
-    openPlayground('/');
   };
   // The playground has gone: whatever it closed back to takes the focus.
   useEffect(() => { if (!covered) playgroundWindow.uncovered(); }, [covered]);
 
   const openProject = useCallback((project: Project, cover: HTMLElement | null) => {
     if (plateCarry.carrying) return;
-    if (project.path === '/playground') { openPlayground('/works'); return; }
     const go = () => navigate(`/works/${project.slug}`, { state: { fromCanvas: '/works' } });
     if (!cover || narrow || reducedMotion || !plateCarry.lands(project.slug)) { go(); return; }
     void plateCarry.take(project.slug, cover, () => setLeaving(true)).then(go);
-  }, [navigate, narrow, reducedMotion, openPlayground]);
+  }, [navigate, narrow, reducedMotion]);
 
   useEffect(() => {
     if (!wantOpen || covered) return;

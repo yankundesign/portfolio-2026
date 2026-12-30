@@ -28,15 +28,8 @@ export interface Project {
    * one (`say` in works.ts).
    */
   caption: string;
-  /**
-   * false: on the works page, but not one of the numbered case studies
-   * ("02 / 05"). Defaults to true.
-   */
-  inContents?: boolean;
   /** Not shown since December 2026: a cover has two lines under it, and the case study says the rest. */
   notes?: PlateNotes;
-  /** Where the project opens, when it is not a case study at /works/:slug. */
-  path?: string;
   year: string;
   collaborators: string[];
   /** One-line impact for the project. Carried into stub case studies. */
@@ -271,6 +264,26 @@ export const projects: Project[] = [
     canvasContext: 'Learning design systems by building one with AI.',
   },
   {
+    slug: 'pixel-and-prop',
+    title: 'Pixel & Prop',
+    role: 'design engineering glossary',
+    subtitle: 'Make AI-built products feel genuinely well-designed.',
+    caption: 'A glossary of what feels off, and what it’s called',
+    year: '2026',
+    collaborators: [],
+    impact: 'Live at pixelandprop.dev',
+    figNumber: 5,
+    size: 'standard',
+    colStart: 1,
+    colSpan: 4,
+    gridRow: 3,
+    aspect: '1-1',
+    canvasStatus: 'Live',
+    canvasTags: ['Glossary', 'Motion', 'Design engineering'],
+    canvasProofs: ['Five terms, in English and Chinese'],
+    canvasContext: 'A design engineering glossary, one interface detail at a time.',
+  },
+  {
     slug: 'sap-fieldglass',
     title: 'SAP Fieldglass',
     role: 'enterprise dashboard, earlier work',
@@ -303,35 +316,10 @@ export const projects: Project[] = [
     canvasContext:
       'Simplified dense workforce-management surfaces for enterprise customers.',
   },
-  {
-    slug: 'playground',
-    title: 'Playground',
-    path: '/playground',
-    role: 'ai tools and team systems',
-    subtitle:
-      'A working shelf of AI builds.',
-    caption: 'Side projects, tools and experiments, running',
-    inContents: false,
-    year: '2025–2026',
-    collaborators: [],
-    impact: 'experiments turned into reusable tools',
-    figNumber: 5,
-    size: 'standard',
-    colStart: 1,
-    colSpan: 4,
-    gridRow: 3,
-    alignVertical: 'start',
-    aspect: '1-1',
-    canvasStatus: 'Ongoing',
-    canvasTags: ['Internal tools', 'Prompt systems', 'Team workflows'],
-    canvasProofs: ['Experiments → reusable tools'],
-    canvasContext:
-      'A working shelf of AI tools, prompt systems, and team workflows.',
-  },
 ];
 
-/** The numbered case studies ("02 / 05"), in this order. The works page has its own order (works.ts). */
-export const contents: Project[] = projects.filter((p) => p.inContents !== false);
+/** The projects as they are numbered ("02 / 06"): in this order, which is the works page's too (works.ts). */
+export const contents: Project[] = projects;
 
 /**
  * Section captions on the canvas surface — pure editorial chrome that groups

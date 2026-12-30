@@ -25,7 +25,7 @@ Four subdirectories in `src/components/`, one per layer, plus `shared/`. The hom
   - `FieldCover.tsx`: the front board.
   - `NotebookWorks.tsx`: the works spread. `WorksList.tsx` is the list on it, and `WorkCovers.tsx` the six covers.
   - `MobileContents.tsx`: the works page on phones.
-- **`project/`**: project detail (vertical scroll, plate and reading layouts).
+- **`project/`**: project detail (vertical scroll, plate and reading layouts). `LiveBoard.tsx` is a board with the product running on it (Pixel & Prop).
 - **`playground/`**: the playground's tiles (`ThinkingStates`, `CanvasFilm`, `HoldToApprove`, `TeamMessages`, `Rewind`, `Radio`, `ZaoCharts`, `WriteLikeWebex`), the opened view (`Opened`), the six cards (`PlaygroundCards`), and one stylesheet scoped under `.root`. The route is `routes/PlaygroundRoute.tsx`.
 - **`about/`**: the About page's own pieces: `SitePlan` (the site as a house in plan perspective) and `PlanFooter` (the foot: a plan that stands up). The rest of the page is `project/`'s notebook pieces, composed in `routes/AboutRoute.tsx`.
 - **`shared/`**: reusable across layers: `Grain.tsx`, `FigCaption.tsx`, `CompanyMark.tsx` (Webex and SAP in the homepage's introduction), ink filters, the wash tuner.

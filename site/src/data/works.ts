@@ -30,9 +30,9 @@ export const WORKS: readonly Work[] = [
   { slug: 'control-hub-agentic', large: true, from: 'Cisco Webex', go: 'Read' },
   { slug: 'chai', large: true, from: 'Cisco Webex', go: 'Read' },
   { slug: 'ebb', from: 'iOS app', go: 'Read', short: 'A pause between tap and feed' },
-  { slug: 'sap-fieldglass', from: 'Enterprise SaaS', brief: 'Enterprise', go: 'Read', say: 'Vendor management workflows', tight: 'Vendor management' },
   { slug: 'zao', from: 'Design system', go: 'Visit ↗', say: 'Learning by building one with AI', tight: 'Learning by building one' },
-  { slug: 'playground', from: 'Interaction', go: 'Open', say: 'Side projects and experiments' },
+  { slug: 'pixel-and-prop', from: 'Design glossary', brief: 'Glossary', go: 'Read', say: 'The words for what feels off' },
+  { slug: 'sap-fieldglass', from: 'Enterprise SaaS', brief: 'Enterprise', go: 'Read', say: 'Vendor management workflows', tight: 'Vendor management' },
 ];
 
 /** How many are on the left page. The cover's lining is that page, so it has them too. */

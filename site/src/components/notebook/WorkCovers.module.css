@@ -149,33 +149,25 @@
 .zao .win { left: 10cqw; top: 10cqw; width: 250cqw; border-radius: 2.2cqw; }
 .zao[data-on] .win { transform: translateY(-30cqw); }
 
-/* Playground. The notebook's cloth, and one piece on it. Its six states lie on
- * each other; the card's shadow is one box under them, so it never blinks. */
-.playground {
-  --ground: #14182a;
-  --light:
-    radial-gradient(110% 110% at 24% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 60%),
-    linear-gradient(rgba(13, 21, 50, 0.5), rgba(13, 21, 50, 0.5)),
-    var(--cloth-weave) 0 0 / 300px;
-  --film: 0;
+/* Pixel & Prop. The blue its site keeps for the subject of a term (#002fa7), and
+ * its home page's cards: 361 by 452 with 14 between them, as there. */
+.pixel {
+  --ground: linear-gradient(155deg, oklch(0.5 0.075 262) 28%, oklch(0.33 0.07 264) 100%);
+  --light: radial-gradient(112% 120% at 24% 0%, oklch(0.88 0.022 262) 0%, oklch(0.7 0.052 262) 34%, oklch(0.5 0.075 262 / 0) 76%);
+  --near: oklch(0.2 0.05 264 / 0.34);
+  --far: oklch(0.2 0.05 264 / 0.5);
+  --rim: rgba(6, 18, 66, 0.08);
 }
 
-.playground::before { filter: saturate(0.38); }
-
-.playground img { left: 50%; opacity: 0; }
-.playground img[data-shown] { opacity: 1; }
-
-.playground .card,
-.under { top: 15cqw; width: 74cqw; margin-left: -37cqw; border-radius: 7cqw; }
-
-.under {
-  position: absolute;
-  left: 50%;
-  height: 78cqw;
-  box-shadow: 1cqw 3cqw 7cqw rgba(3, 7, 26, 0.55), 3cqw 9cqw 16cqw rgba(3, 7, 26, 0.5);
+.pixel .win {
+  --w: 64cqw;
+  left: calc(10cqw + var(--col) * var(--w) * 375 / 361);
+  top: calc(12cqw + var(--row) * var(--w) * 466 / 361);
+  width: var(--w);
+  border-radius: calc(var(--w) * 24 / 361);
 }
 
-.playground .dock { top: 99cqw; width: 68cqw; margin-left: -34cqw; }
+.pixel[data-on] .win { transform: translateY(-56cqw); }
 
 @media (prefers-reduced-motion: reduce) {
   .win, .phone .film { transition: none; }

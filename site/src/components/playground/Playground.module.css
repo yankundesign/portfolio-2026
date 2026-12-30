@@ -36,9 +36,9 @@
 /* ─── The page ───
  * A wall, pictures first. What a thing is and where to try it are one click
  * in, beside the picture at full size.
- * Opened from its plate on the works page, or from the hand on the homepage,
- * the page lies over that page (data-over) and is seen through the plate's
- * frame (clip-path, PlaygroundPage) until the frame is the window. */
+ * Opened from the hand of cards on the homepage, the page lies over it
+ * (data-over) and is seen through the hand's frame (clip-path, PlaygroundPage)
+ * until the frame is the window. */
 .root :global .pg { position: relative; min-height: 100dvh; background: var(--paper); }
 .root[data-over] :global .pg { position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; }
 .root :global .pg > * { transition: opacity 220ms var(--ease-out); }

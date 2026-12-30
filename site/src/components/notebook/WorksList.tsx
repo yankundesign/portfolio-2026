@@ -49,7 +49,7 @@ export default function WorksList({ projects, phone, left, at, onPoint, onOpen, 
           <li key={work.slug} data-large={work.large || undefined}>
             <a
               className={styles.work}
-              href={project.externalUrl ?? project.path ?? `/works/${project.slug}`}
+              href={project.externalUrl ?? `/works/${project.slug}`}
               data-work={work.slug}
               aria-label={`${project.title}, ${work.from}. ${project.caption}`}
               onClick={open(project)}

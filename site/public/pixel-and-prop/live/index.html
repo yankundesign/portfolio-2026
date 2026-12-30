@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pixel &amp; Prop</title>
+<meta name="claude:search" content="A card-grid design engineering glossary for designers, in English or Chinese. A living logo heads the page: its blue ampersand demonstrates a chosen term, picked from a dropdown. Each term is a white card on a light grey ground whose large live motion demo is the main visual, and opens to a playground, with-and-without comparison, rules, code and agent prompt.">
+<meta name="description" content="Make AI-built products feel genuinely well-designed. One design detail at a time, with a live demo, the code and the words to give your coding agent.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0b">
+<!-- Link previews need full addresses, so these change if the domain does. -->
+<!-- fonts:preload -->
+<!-- /fonts:preload -->
+<style>
+/* fonts:start (written by scripts/build-fonts.mjs) */
+@font-face{font-family:"Geist";font-weight:100 900;font-display:swap;src:url(fonts/geist.9b6f5ff4.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist Mono";font-weight:400 600;font-display:swap;src:url(fonts/geist-mono.5f3d6ad6.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Sans SC";font-weight:400 700;font-display:swap;src:url(fonts/noto-sans-sc-ui.ec6a7f8a.woff2) format("woff2");unicode-range:U+4E2D,U+6587,U+2192}
+@font-face{font-family:"Noto Sans SC";font-weight:400 700;font-display:swap;src:url(fonts/noto-sans-sc-1.d675a2cb.woff2) format("woff2");unicode-range:U+3001,U+3002,U+4E00,U+4E09,U+4E0A,U+4E0B,U+4E0D,U+4E0E,U+4E1C,U+4E1D,U+4E24,U+4E2A,U+4E3A,U+4E3B,U+4E45,U+4E48,U+4E49,U+4E4B,U+4E4E,U+4E5D,U+4E5F,U+4E86,U+4E8B,U+4E8E,U+4EA4,U+4EA7,U+4EBA,U+4EC0,U+4ECA,U+4ECE,U+4EE3,U+4EE4,U+4EE5,U+4EF6,U+4EFB,U+4F1A,U+4F20,U+4F3C,U+4F46,U+4F4D,U+4F4F,U+4F53,U+4F55,U+4F5C,U+4F60,U+4F8B,U+4F9D,U+4FA7,U+4FBF,U+4FDD,U+500D,U+5019,U+503C,U+505A,U+505C,U+50CF,U+5143,U+5148,U+5165,U+5168,U+516C,U+5173,U+5176,U+5185,U+518D,U+5199,U+51B2,U+51B3,U+51CF,U+51E0,U+51ED,U+51FA,U+51FB,U+5206,U+5217,U+5219,U+521A,U+522B,U+5230,U+5236,U+523B,U+524D,U+52A0,U+52A8,U+5316,U+533A,U+534A,U+5355,U+5361,U+5374,U+538B,U+5398,U+539F,U+53A8,U+53BB,U+53C2,U+53CA,U+53CD,U+53D1,U+53D8,U+53E6,U+53EA,U+53EF,U+53F3,U+5404,U+5408,U+540C,U+540E,U+548C,U+54C1,U+54CD,U+54EA,U+5668,U+56CA,U+56DB,U+56DE,U+56E0,U+56F4,U+56FE,U+5706,U+5708,U+5728,U+5730,U+573A,U+5757,U+57FA,U+586B,U+5904,U+590D,U+5916,U+591A,U+591F,U+5927,U+5929,U+5934,U+5957,U+597D,U+5982,U+59CB,U+5B50,U+5B57,U+5B83,U+5B8C,U+5B9A,U+5B9E,U+5BBD,U+5BDF,U+5BF8,U+5BF9,U+5C0F,U+5C31,U+5C3A,U+5C3C,U+5C40,U+5C42,U+5C45,U+5C49,U+5C4F,U+5C5E,U+5DE5,U+5DE6,U+5DE7,U+5DEE,U+5DF1,U+5DF2,U+5E03,U+5E26,U+5E27,U+5E2E,U+5E38,U+5E55,U+5E73,U+5E93,U+5E94,U+5E95,U+5EA6,U+5F00,U+5F0F,U+5F20,U+5F2F,U+5F39,U+5F3A,U+5F52,U+5F62,U+5F80,U+5F85,U+5F88,U+5F97,U+5FAE,U+5FC3,U+5FD9,U+5FEB,U+600E,U+6027,U+6070,U+60AC,U+60F3,U+610F,U+611F,U+6162,U+6210,U+6216,U+6233,U+6237,U+623F,U+6240,U+624B,U+624D,U+6253,U+6280,U+6284,U+628A,U+62BD,U+62C9,U+62D0,U+62D6,U+62DF,U+62E9,U+62FF,U+6301,U+6307,U+6309,U+6321,U+6324,U+6362,U+6377,U+6389,U+6392,U+63A5,U+63A7,U+63A8,U+63D0,U+64AD,U+64CD,U+6539,U+653E,U+6548,U+6570,U+65B0,U+65B9,U+65C1,U+65CB,U+65E0,U+65E9,U+65F6,U+660E,U+662F,U+663E,U+666E,U+66F2,U+66F4,U+6700,U+6709,U+670D,U+672C,U+672F,U+675F,U+6761,U+6765,U+676F,U+677F,U+679A,U+679C,U+67D3,U+67E5,U+6807,U+6837,U+6846,U+6863,U+68C0,U+695A,U+6A21,U+6A2A,U+6B21,U+6B63,U+6B65,U+6BB5,U+6BCF,U+6BD4,U+6BEB,U+6C14,U+6C38,U+6CA1,U+6CD5,U+6CE1,U+6CE8,U+6D41,U+6D4F,U+6DE1,U+6E05,U+6E32,U+6ED1,U+6F14,U+7070,U+70B9,U+70ED,U+7126,U+7136,U+7167,U+7236,U+7247,U+72B6,U+72EC,U+73B0,U+7406,U+7434,U+7528,U+7531,U+753B,U+7545,U+754C,U+767E,U+7684,U+76D8,U+76EF,U+76F4,U+76F8,U+770B,U+771F,U+773C,U+7740,U+775B,U+77ED,U+7801,U+7840,U+788D,U+793A,U+79BB,U+79D2,U+79FB,U+7A0B,U+7A0D,U+7A7A,U+7A7F,U+7A84,U+7A97,U+7B49,U+7B97,U+7C27,U+7C73,U+7C7B,U+7D20,U+7D27,U+7EB5,U+7EB8,U+7EB9,U+7EBF,U+7EC4,U+7EC6,U+7ECF,U+7ED3,U+7ED5,U+7ED9,U+7EDF,U+7EED,U+7EFF,U+7F13,U+7F16,U+7F18,U+7F29,U+7F6E,U+7FFB,U+8003,U+8005,U+800C,U+80C0,U+80F6,U+80FD,U+811A,U+8131,U+81A8,U+81EA,U+8212,U+8272,U+827A,U+8282,U+83DC,U+843D,U+84DD,U+85CF,U+8651,U+865A,U+884C,U+8868,U+88AB,U+897F,U+8981,U+89C1,U+89C4,U+89C6,U+89C8,U+89C9,U+89D2,U+89E6,U+8BA1,U+8BA4,U+8BA9,U+8BB2,U+8BBE,U+8BD5}
+@font-face{font-family:"Noto Sans SC";font-weight:400 700;font-display:swap;src:url(fonts/noto-sans-sc-2.e7d53510.woff2) format("woff2");unicode-range:U+8BDD,U+8BED,U+8BF4,U+8C03,U+8C61,U+8D1F,U+8D23,U+8D34,U+8D70,U+8D77,U+8D85,U+8D8A,U+8DD1,U+8DDD,U+8DDF,U+8DE8,U+8DF3,U+8EAB,U+8F6C,U+8F74,U+8F7D,U+8F91,U+8F93,U+8FB9,U+8FC7,U+8FD1,U+8FD8,U+8FD9,U+8FDB,U+8FDC,U+8FDE,U+8FDF,U+9000,U+9009,U+900F,U+9014,U+901A,U+901F,U+9053,U+90A3,U+90E8,U+90FD,U+914D,U+91CC,U+91CD,U+91CF,U+9489,U+949D,U+94AE,U+94C1,U+9519,U+951A,U+952E,U+957F,U+95EA,U+95ED,U+95F4,U+963B,U+9644,U+9645,U+9661,U+96F6,U+9760,U+9762,U+9875,U+9879,U+987A,U+989C,U+98CE,U+9988,U+9996,U+9A8C,U+9AD8,U+9ED1,U+9ED8,U+9F50,U+FF08,U+FF09,U+FF0C,U+FF1A,U+FF1B}
+/* fonts:end */
+/* Plan: light grey ground, white cards, a giant pale wordmark cropped by one hairline. Motion demos are the pictures; Klein Blue marks the subject of each term. Few lines. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f4,#0b0b0b);--card:light-dark(#fff,#151515);--inner:light-dark(#f6f6f6,#1c1c1c);--ink:light-dark(#0b0b0b,#f0f0ee);--grey:light-dark(#6e6e73,#9a9a9e);--faint:light-dark(#e6e6e6,#1d1d1d);--line:light-dark(#e6e6e6,#262626);--soft:var(--inner);--blue:light-dark(#002fa7,#4d74ff);--ease-out:cubic-bezier(.23,1,.32,1);--shape:color-mix(in oklab,var(--line),var(--ink) 14%);
+/* One ring for every white surface, one darker ring for its hover. Two z steps: popovers sit under the sticky bar. --slow is 4 while Slow motion is on. */
+--ring:0 0 0 1px var(--line);--ring-hover:0 0 0 1px color-mix(in oklab,var(--line),var(--ink) 18%);--hover-fill:color-mix(in oklab,var(--inner),var(--ink) 7%);--z-pop:10;--z-bar:20;--slow:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,"Noto Sans SC",ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-synthesis:none}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}a{color:inherit}
+.t{font-family:Geist,"Noto Sans SC",ui-sans-serif,system-ui,sans-serif;font-weight:700;line-height:1;letter-spacing:-.035em}
+code,pre,.m{font-family:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:.9em}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px);max-width:1320px;margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+::view-transition-old(root),::view-transition-new(root){animation-duration:200ms}
+/* Reduced motion: nothing travels, but colour and opacity still fade. */
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.lang button,.slow,.slow i,.ddb,.glow,.btn,.copy,.chips button,.pn a,.bar .r a{transition:color 200ms ease,background-color 200ms ease,box-shadow 200ms ease,opacity 200ms ease,text-decoration-color 200ms ease!important}
+.copy>span{transform:none!important;transition:opacity 200ms ease!important}
+.ddl{transform:none!important;transition:opacity 150ms ease,visibility 0s 150ms!important}
+.ddl[data-open]{transition:opacity 150ms ease!important}
+}
+</style>
+
+<script>
+/* Added for the portfolio: which demo to show alone, always in light and in English. */
+document.documentElement.dataset.theme = 'light';
+document.documentElement.dataset.solo = new URLSearchParams(location.search).get('solo') || '';
+try { const get = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return k === 'pp-lang' ? null : get.call(this, k); }; } catch {}
+</script>
+<style>
+html[data-solo]:not([data-solo=""]) { overflow: hidden; }
+html[data-solo]:not([data-solo=""]) body { background: none; overflow: hidden; }
+[data-off] { display: none !important; }
+[data-way] { display: block !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+[data-solo] [data-one] { margin: 0 !important; }
+/* the cards' rings are 1px outside them, and the glow 6px more */
+[data-solo=menus] body { padding: 2px; }
+[data-solo=tiles] body { padding: 12px; }
+[data-solo=tiles] .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 !important; }
+[data-solo=tiles] .grid li:last-child { display: none; }
+@media (max-width: 800px) { [data-solo=tiles] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-solo=tiles] .grid li:last-child { display: block; } }
+[data-solo=logo] body { background: var(--bg) !important; display: grid; place-items: center; height: 100vh; }
+[data-solo=logo] h1 { font-size: 21vw !important; }
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:var(--z-bar);display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;background:color-mix(in oklab,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bar .l{display:flex;align-items:center;gap:16px}
+/* Language switch: one ink thumb slides between two equal halves, so the selection travels instead of blinking. */
+.lang{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:var(--card);box-shadow:var(--ring)}
+.lang::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--ink);transition:transform 200ms var(--ease-out)}
+.lang[data-on=zh]::before{transform:translateX(100%)}
+.lang.still::before,.lang.still button{transition:none}
+.lang button{position:relative;min-height:38px;padding:0 13px;border:0;border-radius:999px;background:none;font-size:14px;color:var(--grey);transition:color 200ms ease}
+.lang button::after{content:"";position:absolute;inset:-3px 0}
+.lang button[aria-pressed=true]{color:var(--bg)}
+/* rotate and scale are separate properties so the press adds to the hover tilt instead of cancelling it */
+.home{display:grid;place-items:center;width:44px;height:44px;margin-left:-6px;font-weight:700;font-size:32px;line-height:1;color:var(--blue);text-decoration:none;transform-origin:30% 35%;transition:rotate 200ms var(--ease-out),scale 160ms var(--ease-out)}
+.home:active{scale:.95}
+.bar .r{display:flex;align-items:center;gap:22px;font-size:16px}
+.bar .r a{padding:10px 0;text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color 200ms ease,opacity 200ms ease}
+.bar .r a:active{opacity:.6}
+.slow{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--card);font-size:15px;box-shadow:var(--ring);transition:transform 160ms var(--ease-out),box-shadow 200ms ease}
+.slow:active{transform:scale(.97)}
+.slow i{width:28px;height:16px;border-radius:9px;background:color-mix(in oklab,var(--grey) 40%,var(--line));position:relative;transition:background-color 200ms ease}
+.slow i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.2);transition:transform 200ms var(--ease-out)}
+.slow[aria-pressed=true] i{background:var(--blue)}
+.slow[aria-pressed=true] i::after{transform:translateX(12px)}
+@media (hover:hover) and (pointer:fine){.home:hover{rotate:-10deg}.lang button[aria-pressed=false]:hover{color:var(--ink)}.bar .r a:hover{text-decoration-color:color-mix(in oklab,var(--ink) 45%,transparent)}.slow:hover,.ddb:hover{box-shadow:var(--ring-hover)}}
+@media(max-width:640px){.bar .hide{display:none}.bar .r{gap:10px}.slow .sl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.slow{padding:0 10px}.lang button{padding:0 10px}}.hdr{padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(36px,5vw,64px)}
+.hB h1{font-size:clamp(72px,13vw,196px);font-weight:700;line-height:.9;white-space:nowrap;display:flex;align-items:baseline}
+.hB h1 .w{font-size:.7em;letter-spacing:-.05em}
+.ampw{position:relative;display:inline-block;margin:0 .04em 0 .06em}
+.amp{display:inline-block;color:var(--blue);letter-spacing:0;will-change:transform}
+.apin{position:absolute;left:12%;top:18%;width:.07em;height:.07em;margin:-.035em 0 0 -.035em;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .018em var(--bg);opacity:0;transition:opacity 200ms ease}
+.hB.origin .apin{opacity:1}
+.hB .under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-top:clamp(20px,3vw,36px)}
+.tag{font-size:clamp(17px,1.5vw,19px);color:color-mix(in oklab,var(--ink) 72%,var(--grey));max-width:46ch}
+.tag b{color:var(--blue);font-weight:600}
+.apply>p{font-size:14px;color:var(--grey);margin-bottom:8px}
+.dd2{position:relative}
+.ddb{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:230px;min-height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--card);box-shadow:var(--ring);transition:transform 160ms var(--ease-out),box-shadow 200ms ease}
+.ddb:active{transform:scale(.97)}
+.ddb[aria-expanded=true]{box-shadow:var(--ring-hover)}
+.ddb code{font-size:14px}
+.ddb i{width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg);transition:transform 200ms var(--ease-out)}
+.ddb[aria-expanded=true] i{transform:translateY(2px) rotate(-135deg)}
+/* Open and close are transitions, not keyframes, so a click halfway through turns the menu around from where it is. Close is the shorter one. */
+.ddl{position:absolute;right:0;top:calc(100% + 6px);z-index:var(--z-pop);margin:0;padding:6px;list-style:none;min-width:280px;background:var(--card);border-radius:14px;box-shadow:var(--ring),0 2px 4px rgb(0 0 0/.04),0 12px 32px rgb(0 0 0/.1);transform-origin:top right;outline:none;visibility:hidden;pointer-events:none;opacity:0;transform:scale(.95);transition:opacity calc(150ms*var(--slow)) var(--ease-out),transform calc(150ms*var(--slow)) var(--ease-out),visibility 0s calc(150ms*var(--slow))}
+.ddl[data-open]{visibility:visible;pointer-events:auto;opacity:1;transform:none;transition:opacity calc(200ms*var(--slow)) var(--ease-out),transform calc(200ms*var(--slow)) var(--ease-out),visibility 0s}
+.ddl li{display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center;padding:0 12px;border-radius:8px;cursor:pointer}
+.ddl li:active{background:var(--hover-fill)}
+.ddl li code{font-size:14px}
+.ddl li span{color:var(--grey);font-size:14px}
+.ddl li.act{background:var(--inner)}
+.ddl li[aria-selected=true] code{color:var(--blue)}
+@media(max-width:760px){.hB .under{grid-template-columns:minmax(0,1fr)}.ddl{left:0;right:auto;transform-origin:top left}}
+</style>
+<nav class="band bar" id="bar" aria-label="Main">
+  <div class="l"><a class="home" href="#" aria-label="Pixel &amp; Prop home">&amp;</a></div>
+  <div class="r"><a class="hide" href="https://github.com/yankundesign/design-eng-learning">GitHub</a><button type="button" class="slow" id="slow" aria-pressed="false" title="Play every demo four times slower"><span class="sl" data-zh="慢放">Slow motion</span> <i aria-hidden="true"></i></button><div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="zh" aria-pressed="false">中文</button></div></div>
+</nav>
+<div id="hdrs">
+  <header class="band hdr hB" id="hdr">
+    <h1 aria-label="Pixel &amp; Prop"><span class="w">Pixel</span><span class="ampw"><span class="amp" id="amp">&amp;</span><i class="apin"></i></span><span class="w">Prop</span></h1>
+    <div class="under">
+      <p class="tag" data-zh="让 AI 做出来的产品，真正有设计感。一次讲清一个设计细节，有可以动手试的演示，也有直接发给 AI 的指令。中间的 &lt;b&gt;&amp;amp;&lt;/b&gt; 永远在演示今天的术语。">Make AI-built products feel genuinely well-designed. One design detail at a time, with a live demo and the words to give your coding agent. The <b>&amp;</b> always shows today's term.</p>
+      <div class="apply">
+        <p data-zh="Logo 正在演示">Applied to the logo</p>
+        <div class="dd2">
+          <button type="button" class="ddb" id="ddb" aria-haspopup="listbox" aria-expanded="false" aria-controls="ddl"><code id="ddv">border-radius</code><i aria-hidden="true"></i></button>
+          <ul class="ddl" id="ddl" role="listbox" tabindex="-1" aria-label="Term applied to the logo">
+            <li role="option" id="op1" data-m="cubic-bezier" aria-selected="false"><code>cubic-bezier()</code><span data-zh="缓动曲线">Easing curve</span></li>
+            <li role="option" id="op2" data-m="transform" aria-selected="false"><code>transform</code><span data-zh="变换">Move without layout</span></li>
+            <li role="option" id="op3" data-m="transform-origin" aria-selected="false"><code>transform-origin</code><span data-zh="锚点">Anchor point</span></li>
+            <li role="option" id="op4" data-m="duration" aria-selected="false"><code>duration</code><span data-zh="体感时间">Felt time</span></li>
+            <li role="option" id="op5" data-m="border-radius" aria-selected="true"><code>border-radius</code><span data-zh="同心圆角">Shared center</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- ============ HOME ============ -->
+<style>
+.intro{text-align:center;padding:clamp(40px,7vw,88px) 0 clamp(32px,5vw,56px)}
+.intro h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.15;max-width:22ch;margin-inline:auto}
+.intro p{color:var(--grey);font-size:clamp(17px,1.5vw,19px);max-width:56ch;margin:16px auto 0}
+.intro .key b{color:var(--blue);font-weight:600}
+.grid{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;flex-direction:column;height:100%;background:var(--card);border-radius:28px;padding:10px;text-decoration:none;box-shadow:var(--ring);transition:transform 160ms var(--ease-out)}
+/* Card hover: the outline doesn't change. A soft blue arc sits behind the card and travels round it.
+   .glow is the card's own box, clipped to the same rounded shape and blurred; inside it one conic-gradient disc
+   (bright leading edge, half a turn of tail) rotates, transform only. The card covers the middle, so only a halo shows.
+   The script further down starts and stops it. Values settled in a prototype on 2026-12-21, see CHANGELOG. */
+.grid{isolation:isolate}
+.grid li{position:relative}
+.glow{position:absolute;inset:0;z-index:-1;border-radius:28px;overflow:hidden;filter:blur(6px);opacity:0;transition:opacity 200ms ease;pointer-events:none}
+.glow.on{opacity:.4}
+.glow::before{content:"";position:absolute;inset:0;background:var(--blue);opacity:.1}
+.glow i{position:absolute;left:50%;top:50%;background:conic-gradient(from -180deg,transparent 0deg,var(--blue) 180deg,transparent 180deg);will-change:transform}
+a.tile:active{transform:scale(.99)}
+.tile .top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 12px;font-size:16px;color:var(--grey)}
+.tile .top .trk{color:var(--ink)}
+.media{position:relative;aspect-ratio:4/3;border-radius:20px;background:var(--inner);overflow:hidden;container-type:inline-size;user-select:none;-webkit-user-select:none}
+.media .wm{position:absolute;right:4cqw;bottom:3cqw;font-weight:800;letter-spacing:-.06em;font-size:7cqw;color:var(--faint);line-height:1}
+.tile .bot{padding:14px 12px 10px}
+.tile h2{font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-.02em}
+.tile .bot p{color:var(--grey);margin-top:2px}
+/* mute the picture, not the words: fading the whole card dropped the summary below 4.5:1 */
+.tile.soon .media{opacity:.6}
+.tile.soon h2{color:var(--grey)}
+.lab{position:absolute;font-family:"Geist Mono",ui-monospace,monospace;font-size:max(12px,3cqw);color:var(--grey)}
+.trk1{position:absolute;left:10cqw;right:10cqw;height:.5cqw;min-height:2px;background:var(--line);border-radius:2px}
+.ball{position:absolute;left:0;top:50%;width:7cqw;height:7cqw;margin:-3.5cqw 0 0 -3.5cqw;border-radius:50%;background:var(--blue);will-change:transform}
+.ball.g{background:var(--card);box-shadow:inset 0 0 0 .6cqw var(--grey)}
+.row3{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6cqw}
+.sqr{width:17cqw;height:17cqw;border-radius:4cqw;background:color-mix(in oklab,var(--line),var(--ink) 6%);flex:none;position:relative}
+.sqr.b{background:none;box-shadow:inset 0 0 0 .4cqw color-mix(in oklab,var(--grey) 60%,transparent)}
+.sqr.b i{position:absolute;inset:0;border-radius:4cqw;background:var(--blue);will-change:transform}
+.obox{position:absolute;left:50%;top:50%;width:30cqw;height:30cqw;margin:-15cqw 0 0 -15cqw}
+.obox .ol{position:absolute;inset:0;border-radius:4cqw;box-shadow:inset 0 0 0 .4cqw color-mix(in oklab,var(--grey) 50%,transparent)}
+.obox .sq2{position:absolute;inset:0;border-radius:4cqw;background:var(--blue);will-change:transform}
+.obox .rg{position:absolute;width:2.6cqw;height:2.6cqw;margin:-1.3cqw 0 0 -1.3cqw;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 .45cqw color-mix(in oklab,var(--grey) 70%,transparent);z-index:2}
+.obox .pn2{position:absolute;width:3.6cqw;height:3.6cqw;margin:-1.8cqw 0 0 -1.8cqw;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .7cqw var(--card);z-index:3;opacity:0}
+.bars{position:absolute;left:12cqw;right:12cqw;top:50%;transform:translateY(-50%);display:grid;gap:1.5cqw}
+.bars div+.lab{margin-top:4cqw}
+.bars div{position:relative;height:3cqw;border-radius:2cqw;background:color-mix(in oklab,var(--line),transparent 0%);overflow:hidden}
+.bars div i{position:absolute;inset:0;border-radius:2cqw;background:color-mix(in oklab,var(--grey) 55%,transparent);transform-origin:left;transform:scaleX(0)}
+.bars .lab{position:static;display:block}
+.bars div i.b{background:var(--blue)}
+/* the shared 90% mark: both bars reach it together */
+.bars .tick{position:absolute;left:90%;top:0;bottom:-2cqw;width:max(2px,.4cqw);margin-left:max(-1px,-.2cqw);background:var(--ink);border-radius:1px}
+.bars .tick .lab{position:absolute;left:50%;top:100%;margin-top:1cqw;transform:translateX(-50%);color:var(--ink)}
+/* 5: the corner of a 24px card with 8px padding, drawn at 1.4cqw per px. The line across the gap runs under the blue,
+   so each blue shape trims it to its own gap. */
+.crop{--u:1.4cqw;position:absolute;left:14cqw;right:14cqw;top:10cqw;height:52cqw;overflow:hidden;border-top-left-radius:calc(24*var(--u));background:var(--shape)}
+.crop::before{content:"";position:absolute;left:0;top:0;width:calc(24*var(--u));height:max(2px,.6cqw);margin-top:min(-1px,-.3cqw);transform:rotate(45deg);transform-origin:0 50%;background:var(--ink)}
+.crop i{position:absolute;inset:calc(8*var(--u)) 0 0 calc(8*var(--u));background:var(--blue)}
+.crop i.c{border-top-left-radius:calc(24*var(--u))}
+.crop i.s{border-top-left-radius:calc(16*var(--u))}
+.crop p{position:absolute;bottom:4.5cqw;display:grid;color:#fff;font-size:max(12px,2.8cqw);line-height:1.4}
+.crop b{grid-area:2/1;font-size:6.6cqw;font-weight:700;letter-spacing:-.04em;line-height:1.15}
+.crop b.c{opacity:0}
+/* teaser: a button at rest (outline) and pressed to 97% (fill) */
+.prs{position:absolute;left:24cqw;right:24cqw;top:26cqw;height:17cqw;border-radius:5cqw;box-shadow:inset 0 0 0 .3cqw color-mix(in oklab,var(--grey) 60%,transparent)}
+.prs i{position:absolute;inset:0;border-radius:5cqw;background:color-mix(in oklab,var(--grey) 45%,transparent);transform:scale(.97)}
+</style>
+<main data-view="home">
+  <section class="band">
+    <ul class="grid">
+      <li><a class="tile" href="#cubic-bezier">
+        <div class="top"><span>001</span><span class="trk" data-zh="动效">Motion</span></div>
+        <div class="media" id="tm1" aria-hidden="true">
+          <span class="lab" style="left:10cqw;top:24cqw">linear</span>
+          <div class="trk1" style="top:34cqw"><span class="ball g"></span></div>
+          <span class="lab" style="left:10cqw;top:44cqw">ease-out</span>
+          <div class="trk1" style="top:54cqw"><span class="ball"></span></div>
+          <span class="wm">P&amp;P</span>
+        </div>
+        <div class="bot"><h2>cubic-bezier()</h2><p data-zh="缓动曲线。它决定动画怎么加速、怎么减速，动画给人的感觉大多由它决定。">The easing curve. It sets how a motion speeds up and slows down, which is most of how the motion feels.</p></div>
+      </a></li>
+      <li><a class="tile" href="#transform">
+        <div class="top"><span>002</span><span class="trk" data-zh="动效">Motion</span></div>
+        <div class="media" id="tm2" aria-hidden="true">
+          <div class="row3"><span class="sqr"></span><span class="sqr b"><i></i></span><span class="sqr"></span></div>
+          <span class="wm">P&amp;P</span>
+        </div>
+        <div class="bot"><h2>transform</h2><p data-zh="在不改变布局的前提下移动、缩放和旋转元素，所以动画流畅，旁边的元素也不会被挤动。">Move, scale and rotate an element without touching the layout, so it animates smoothly and its neighbors stay put.</p></div>
+      </a></li>
+      <li><a class="tile" href="#transform-origin">
+        <div class="top"><span>003</span><span class="trk" data-zh="动效">Motion</span></div>
+        <div class="media" id="tm3" aria-hidden="true">
+          <div class="obox"><span class="ol"></span><span class="sq2"></span></div>
+          <span class="wm">P&amp;P</span>
+        </div>
+        <div class="bot"><h2>transform-origin</h2><p data-zh="缩放和旋转围绕的锚点，让菜单能从打开它的按钮那里长出来。">The anchor point that scale and rotate pivot around, so a menu can grow out of the button that opened it.</p></div>
+      </a></li>
+      <li><a class="tile" href="#duration">
+        <div class="top"><span>004</span><span class="trk" data-zh="动效">Motion</span></div>
+        <div class="media" id="tm4" aria-hidden="true">
+          <div class="bars"><span class="lab">300ms ease</span><div><i></i></div><span class="lab">500ms drawer curve</span><div><i class="b"></i></div><span class="tick"><span class="lab">90%</span></span></div>
+          <span class="wm">P&amp;P</span>
+        </div>
+        <div class="bot"><h2>duration</h2><p data-zh="动画持续多久。曲线够陡，动画就可以更长却依然感觉很快，因为人注意到的是东西什么时候到位。">How long a motion runs. With a steep curve it can run longer and still feel quick, because people notice when things arrive.</p></div>
+      </a></li>
+      <li><a class="tile" href="#border-radius">
+        <div class="top"><span>005</span><span class="trk" data-zh="视觉">Visual</span></div>
+        <div class="media" id="tm5" aria-hidden="true">
+          <div class="crop"><i class="c"></i><i class="s"></i>
+            <p style="left:17cqw"><span data-zh="内圆角">Inner radius</span><b class="c">24px</b><b class="s">16px</b></p>
+            <p style="left:42cqw"><span data-zh="拐角间距">Corner gap</span><b class="c">11.3px</b><b class="s">8px</b></p>
+          </div>
+          <span class="lab" style="left:14cqw;top:65cqw" data-zh="放大显示">Zoomed in</span>
+          <span class="wm">P&amp;P</span>
+        </div>
+        <div class="bot"><h2>border-radius</h2><p data-zh="圆角套圆角时，里面的圆角要小一点，中间的间距转过拐角时才能一样宽。">A rounded shape inside another one needs a smaller radius, so the gap between them stays even around the corner.</p></div>
+      </a></li>
+      <li><div class="tile soon">
+        <div class="top"><span>006</span><span data-zh="下一个">Next</span></div>
+        <div class="media" id="tm6" aria-hidden="true">
+          <div class="prs"><i></i></div>
+          <span class="lab" style="left:24cqw;top:47cqw">scale(0.97)</span>
+          <span class="wm">P&amp;P</span>
+        </div>
+        <div class="bot"><h2>:active</h2><p data-zh="下一个术语：手指按下去，按钮跟着缩小一点点，每一下都有回应。">Coming next: a button that shrinks a little under your finger, so every press gets an answer.</p></div>
+      </div></li>
+    </ul>
+  </section>
+</main>
+
+<!-- ============ TERM PAGES (cards, few lines) ============ -->
+<style>
+.head{padding-top:clamp(32px,5vw,64px);display:grid;grid-template-columns:clamp(56px,11vw,150px) minmax(0,1fr);gap:8px 24px}
+.head .n{font-size:clamp(64px,11vw,150px);line-height:.78;color:var(--faint);font-weight:800}
+.head h1{font-size:clamp(36px,6.4vw,84px);overflow-wrap:anywhere}
+.head .plain{font-size:clamp(18px,2vw,24px);margin-top:12px}
+.head .plain span{color:var(--grey)}
+.head .lead{font-size:17px;max-width:62ch;margin-top:14px;color:color-mix(in oklab,var(--ink) 80%,var(--grey))}
+.body{display:grid;grid-template-columns:clamp(56px,11vw,150px) minmax(0,1fr);gap:0 24px}
+.body>*{grid-column:2}
+@media(max-width:600px){.head,.body{grid-template-columns:minmax(0,1fr)}.body>*{grid-column:1}.head .n{font-size:56px}}
+.play{background:var(--card);border-radius:28px;margin-top:32px;padding:clamp(16px,3vw,32px);box-shadow:0 0 0 1px var(--line)}
+.cap{color:var(--grey);font-size:15px;margin-top:12px;max-width:62ch}
+.sec{margin-top:clamp(40px,6vw,64px)}
+.sec>h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:16px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.pane{background:var(--card);border-radius:28px;padding:10px;min-height:300px;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.pane .lbl{font-size:15px;padding:8px 12px 12px}
+.pane .lbl b{font-weight:600}
+.pane .lbl span{color:var(--grey)}
+.pane .cap{padding:0 12px 8px}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 0;position:relative;background:var(--inner);border-radius:20px;min-height:220px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms ease,opacity 200ms ease}
+.btn:active:not([disabled]){transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--ring)}
+.btn[disabled]{opacity:.5;cursor:default}
+/* Copy: both labels share one grid cell, so the button is always as wide as the longer one and "Copied" can cross-fade in without moving anything. */
+.copy{position:relative;display:inline-grid;place-items:center;transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms ease}
+.copy::after{content:"";position:absolute;inset:-4px}
+.copy>span{grid-area:1/1;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.copy>.b{opacity:0;transform:translateY(4px)}
+.copy[data-done]>.a{opacity:0;transform:translateY(-4px)}
+.copy[data-done]>.b{opacity:1;transform:none}
+.copy:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+.btn:hover:not([disabled]){background:color-mix(in oklab,var(--ink) 84%,var(--bg))}
+.btn.ghost:hover:not([disabled]){background:var(--card);box-shadow:var(--ring-hover)}
+.code .copy:hover,.val .copy:hover,.chips button[aria-pressed=false]:hover{background:var(--hover-fill)}
+.ask .copy:hover{background:color-mix(in oklab,var(--bg) 88%,var(--ink))}
+.pn a:hover{box-shadow:var(--ring-hover)}
+.cb .h:hover .v{transform:scale(1.1)}
+}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.rules{list-style:none;margin:0;padding:8px 24px;background:var(--card);border-radius:28px;box-shadow:0 0 0 1px var(--line)}
+.rules li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 24px;padding:14px 0}
+.rules li b{font-weight:600}
+.rules li span{color:color-mix(in oklab,var(--ink) 78%,var(--grey))}
+@media(max-width:640px){.rules li{grid-template-columns:minmax(0,1fr)}}
+.code{position:relative;margin-top:10px}
+.code pre{background:var(--card);border-radius:20px;padding:20px;margin:0;font-size:14px;line-height:1.6;box-shadow:0 0 0 1px var(--line)}
+.code .copy{position:absolute;top:10px;right:10px;min-height:36px;padding:0 12px;border:0;border-radius:10px;background:var(--inner);font-size:13px}
+.which{font-size:15px;color:var(--grey);margin-top:24px}
+.sec>.which:first-of-type{margin-top:0}
+.ask{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(20px,3vw,32px);position:relative}
+.ask p{font-size:17px;max-width:64ch;padding-right:84px}
+.ask .copy{position:absolute;top:14px;right:14px;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px}
+.ask .copy::after{inset:-2px}
+.ask .copy:focus-visible{outline-color:var(--bg)}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:clamp(48px,7vw,80px) 0 0;padding-bottom:24px}
+.pn a{background:var(--card);border-radius:24px;box-shadow:var(--ring);text-decoration:none;font-weight:600;letter-spacing:-.01em;font-size:18px;padding:18px 22px;transition:transform 160ms var(--ease-out),box-shadow 200ms ease}
+.pn a:active{transform:scale(.99)}
+.pn a span{display:block;color:var(--grey);font-weight:400;font-size:14px;letter-spacing:0}
+.pn a:last-child{text-align:right}
+.mover{will-change:transform}
+/* 1 */
+.cb{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 40px;align-items:center}
+@media(max-width:720px){.cb{grid-template-columns:minmax(0,1fr)}}
+.cb svg{width:100%;max-width:300px;overflow:visible;touch-action:none;display:block;margin:56px auto 24px}
+/* Each handle is a group: a 44px invisible hit circle, a focus ring, and the 20px dot you see. */
+.cb .h{cursor:grab;outline:none}
+.cb .h[data-drag]{cursor:grabbing}
+.cb .h .hit{fill:transparent}
+.cb .h .ring{fill:none;stroke:var(--ink);stroke-width:2;opacity:0}
+.cb .h:focus-visible .ring{opacity:1}
+.cb .h .v{fill:var(--card);stroke:var(--ink);stroke-width:2.5;transform-box:fill-box;transform-origin:center;transition:transform 160ms var(--ease-out)}
+.cb .h[data-drag] .v{transform:scale(1.2)}
+.val{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:clamp(15px,1.8vw,20px)}
+/* room for the longest value, so Copy doesn't twitch while a handle is dragged */
+.val code{font-size:1em;font-weight:500;min-width:min(36ch,100%)}
+.val .copy{min-height:36px;padding:0 12px;border:0;border-radius:10px;background:var(--inner);font-size:13px}
+.track{position:relative;height:56px;margin-top:22px}
+.track::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;background:var(--line);transform:translateY(-50%)}
+.dot{position:absolute;top:50%;left:0;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--blue)}
+.dot.g{background:var(--card);box-shadow:inset 0 0 0 2px var(--grey)}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--grey);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--blue)}
+.legend i.g{background:none;box-shadow:inset 0 0 0 1.5px var(--grey)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips button{position:relative;min-height:40px;padding:0 12px;border:0;border-radius:999px;background:var(--inner);font-size:14px;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease}
+.chips button::after{content:"";position:absolute;inset:-2px 0}
+.chips button:active{transform:scale(.97)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.panel{width:min(220px,80%);background:var(--card);border-radius:14px;padding:14px;opacity:0;box-shadow:0 1px 2px rgb(0 0 0/.05),0 6px 18px rgb(0 0 0/.06)}
+.panel i{display:block;height:10px;border-radius:5px;background:var(--line);margin:8px 0}
+.panel i:first-child{width:60%;background:var(--ink);opacity:.85}
+.panel i:last-child{width:75%}
+/* 2 */
+.lanes{display:grid;gap:12px}
+.lane{background:var(--inner);border-radius:16px;padding:12px 14px}
+.lane p{font-size:14px;color:var(--grey);margin-bottom:8px}
+.lane p code{color:var(--ink)}
+.road{position:relative;height:40px}
+.blk{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:10px;background:var(--blue)}
+.steps{display:grid;gap:10px;margin-top:22px}
+.steps>div{display:grid;grid-template-columns:minmax(110px,.9fr) repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:14px}
+.steps span{height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--bg);font-size:13px}
+.steps span.off{background:none;color:var(--grey);box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:line-through}
+@media(max-width:520px){.steps>div{grid-template-columns:repeat(4,minmax(0,1fr))}.steps>div>b{grid-column:1/-1}.steps span{font-size:11px}}
+.cards{display:flex;align-items:center;justify-content:center;gap:16px;height:120px}
+.card{width:72px;height:72px;border-radius:14px;background:color-mix(in oklab,var(--line),var(--ink) 6%);flex:none}
+.card.mid{background:var(--blue)}
+/* 3 */
+.anchor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+@media(max-width:720px){.anchor{grid-template-columns:minmax(0,1fr)}}
+.pinbox{position:relative;width:180px;height:180px;margin:48px auto}
+.sq{position:absolute;inset:0;border-radius:16px;background:var(--blue)}
+.outl{position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 2px var(--line)}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;display:grid;place-items:center;z-index:2}
+.pin::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--grey);transition:transform 160ms var(--ease-out)}
+.pin[aria-pressed=true]::after{width:16px;height:16px;background:var(--ink);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
+.pin:active::after{transform:scale(.85)}
+.ov{font-size:clamp(17px,2vw,22px)}
+.ov code{font-weight:500;font-size:1em}
+.dd{position:relative;width:200px;height:190px}
+.trig{display:flex;align-items:center;justify-content:space-between;width:132px;height:44px;padding:0 14px;border-radius:12px;background:var(--card);font-size:15px;font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.trig::after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-3px) rotate(45deg)}
+.menu{position:absolute;top:52px;left:0;width:200px;padding:6px;border-radius:14px;background:var(--card);opacity:0;box-shadow:0 0 0 1px rgb(0 0 0/.05),0 8px 24px rgb(0 0 0/.08)}
+.menu i{display:block;height:36px;border-radius:8px;padding:0 10px;font-style:normal;font-size:15px;line-height:36px}
+.menu i:first-child{background:var(--inner)}
+.dd .o{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--inner);z-index:2}
+/* 4 */
+.slide{position:relative;height:112px;border-radius:16px;background:var(--inner);padding:20px;overflow:hidden}
+.slide .rail{position:relative;height:72px}
+.slide .rail::before,.slide .rail::after{content:"";position:absolute;top:0;width:72px;height:72px;border-radius:16px;box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--line),var(--ink) 8%)}
+.slide .rail::before{left:0}.slide .rail::after{right:0}
+/* .car is the rail minus one block, so translateX(100%) always lands the block on the far outline, at any width */
+.slide .car{position:absolute;z-index:1;left:0;right:72px;top:0;bottom:0}
+.slide .car i{display:block;width:72px;height:72px;border-radius:16px;background:var(--blue)}
+.reads{display:flex;gap:32px;margin:24px 0 14px}
+.reads dt{font-size:14px;color:var(--grey)}
+.reads dt i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--blue)}
+.reads dt i.g,.run{background:var(--shape)}
+.reads dd{margin:0;font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+/* the clock: full width is 800ms. Blue until 90% of the distance is covered, grey for the landing. */
+.runw{position:relative;height:16px}
+.run{height:100%;border-radius:8px;overflow:hidden}
+.run i{display:block;height:100%;background:var(--blue)}
+/* the hand travels its own width to the right, so its box is clipped or it would widen the page */
+.headw{position:absolute;inset:-5px -2px;overflow:hidden;pointer-events:none}
+.head2{position:absolute;inset:0 2px;opacity:0}
+.head2::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;border-radius:1px;background:var(--ink)}
+.ticks{position:relative;height:20px;margin-top:8px;font-size:13px;line-height:20px;color:var(--grey);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;left:var(--x);transform:translateX(-50%)}
+.ticks span:first-child{transform:none}.ticks span:last-child{left:auto;right:0;transform:none}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) 5ch;align-items:center;gap:16px;margin-top:20px;font-size:15px}
+.ctl label{font-weight:600}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab;border-radius:8px}
+.rng:active{cursor:grabbing}
+.rng:focus-visible{outline-offset:-4px}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--card);border:2.5px solid var(--ink);transition:transform 160ms var(--ease-out)}
+.rng::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--card);border:2.5px solid var(--ink);transition:transform 160ms var(--ease-out)}
+.rng:active::-webkit-slider-thumb{transform:scale(1.2)}
+.rng:active::-moz-range-thumb{transform:scale(1.2)}
+@media (hover:hover) and (pointer:fine){.rng:hover:not(:active)::-webkit-slider-thumb{transform:scale(1.1)}.rng:hover:not(:active)::-moz-range-thumb{transform:scale(1.1)}}
+.play .chips+.val{margin-top:22px;font-size:clamp(14px,1.5vw,16px)}
+.phone{position:relative;width:min(208px,72%);height:360px;border-radius:28px;overflow:hidden;background:var(--card);box-shadow:var(--ring);padding:26px 18px}
+.phone b{display:block;height:10px;border-radius:5px;background:var(--line);margin-bottom:12px}
+.phone b:first-child{width:45%;height:14px;border-radius:7px;margin-bottom:20px}
+.phone b:nth-child(3){width:80%}.phone b:nth-child(4){width:60%}
+/* A real transition, not a scripted one: the open rule times the opening, the base rule times the closing, and a click halfway turns it around. */
+.dwr{position:absolute;left:0;right:0;bottom:0;height:84%;border-radius:22px 22px 0 0;background:var(--blue);padding:12px 18px;transform:translateY(100%);transition:transform calc(var(--out)*var(--slow)) var(--e)}
+.dwr[data-open]{transform:none;transition-duration:calc(var(--in)*var(--slow))}
+.dwr::before{content:"";display:block;width:36px;height:4px;border-radius:2px;margin:0 auto 24px;background:rgb(255 255 255/.5)}
+.dwr i{display:block;height:10px;border-radius:5px;background:rgb(255 255 255/.24);margin-bottom:12px}
+.dwr i:first-child{width:55%;height:14px;border-radius:7px;background:rgb(255 255 255/.8);margin-bottom:20px}
+.dwr i:nth-child(3){width:78%}
+.dot2{font-style:normal}
+.tm{display:flex;gap:18px;padding:12px 12px 8px;font-size:15px;color:var(--grey);font-variant-numeric:tabular-nums}
+.tm b{font-weight:600;color:var(--ink)}
+/* These pairs only work when both halves are on screen at once, so on phones they stay side by side. Subgrid keeps labels, frames and times level. */
+@media(max-width:640px){
+.duo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;gap:0 10px}
+.duo .pane{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;min-height:0;padding:6px;border-radius:22px}
+.duo .lbl{padding:8px 8px 10px;font-size:14px;line-height:1.4}
+.duo .lbl span{display:block}.duo .lbl .dot2{display:none}
+.duo .stage{padding:16px 0;border-radius:16px;min-height:0}
+.phone{width:calc(100% - 28px);height:250px;border-radius:20px;padding:18px 12px}
+.dwr{border-radius:16px 16px 0 0;padding:10px 12px}
+.tm{flex-wrap:wrap;gap:0 12px;padding:10px 8px 6px;font-size:14px}
+}
+/* 5 */
+.nest{display:grid;grid-template-columns:minmax(0,464px) minmax(300px,1fr);gap:24px 40px;align-items:center}
+@media(max-width:860px){.nest{grid-template-columns:minmax(0,1fr)}}
+/* one unit is one real pixel; the script picks the zoom, and strokes keep their screen width at any zoom */
+.nest svg{display:block;width:464px;max-width:100%;aspect-ratio:116/92}
+.nest svg *{vector-effect:non-scaling-stroke}
+.nest .out{fill:var(--shape)}.nest .in{fill:var(--blue)}
+.nest .gap{stroke:var(--ink);stroke-width:3}
+.nest .cir{fill:none;stroke:#fff;stroke-width:1.5}.nest .dash{stroke-dasharray:5 5}
+.nest .ctr{fill:#fff}
+.nest .cap{margin-top:8px}
+.nest .reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.nest .note{margin-top:10px;font-size:15px;min-height:1.55em}
+.nest .ctl{grid-template-columns:6.5em minmax(0,1fr) 4ch;margin-top:0}
+.nest .reads+.note+.ctl{margin-top:16px}
+.nest .pick{margin-top:8px;font-size:15px;font-weight:600}
+.nest .chips{margin-top:10px}
+.nest .val{margin-top:22px;font-size:clamp(14px,1.5vw,16px)}
+.nest .val code{min-width:min(32ch,100%)}
+.twice{display:grid;gap:16px;width:min(176px,calc(100% - 16px))}
+.mini{padding:8px;border-radius:24px;background:var(--shape)}
+.mini i{display:block;height:128px;border-radius:var(--r);background:var(--blue)}
+.mini b,.mini span{display:block;padding:0 8px;font-size:14px;line-height:1.4}
+.mini b{margin-top:10px;font-weight:600}
+.mini span{margin-bottom:8px;color:color-mix(in oklab,var(--ink) 76%,var(--grey))}
+/* the same card's top-left corner at 4x: 24px is 96, 8px is 32. The diagonal runs under the blue, which trims it to the gap. */
+.zoom{position:relative;height:148px;overflow:hidden;border-top-left-radius:96px;background:var(--shape)}
+.zoom i{position:absolute;inset:32px 0 0 32px;border-top-left-radius:calc(4*var(--r));background:var(--blue)}
+.zoom::before,.zoom::after{content:"";position:absolute;left:0;height:3px;background:var(--ink)}
+.zoom::before{top:-1.5px;width:96px;transform:rotate(45deg);transform-origin:0 50%}
+.zoom::after{bottom:10px;width:32px}
+.pane .twice .cap{margin:-6px 0 0;padding:0;font-size:14px}
+/* Open / Close share one cell, so the button keeps its width */
+.sw{display:inline-grid}
+.sw span{grid-area:1/1;transition:opacity 160ms ease,visibility 160ms}
+.sw[data-open]>.a,.sw:not([data-open])>.b{opacity:0;visibility:hidden}
+/* Reduced motion: nothing opens by itself, but pressing the button still plays the comparison */
+@media (prefers-reduced-motion:reduce){.dwr{transition:transform calc(var(--out)*var(--slow)) var(--e)!important}.dwr[data-open]{transition-duration:calc(var(--in)*var(--slow))!important}.sw span{transition:opacity 160ms ease,visibility 160ms!important}}
+</style>
+
+<!-- ============ 1. CUBIC-BEZIER ============ -->
+<main data-view="cubic-bezier" hidden>
+  <section class="band head">
+    <span class="t n">1</span>
+    <div>
+      <h1 class="t">cubic-bezier()</h1>
+      <p class="plain" data-zh="缓动曲线">The easing curve</p>
+      <p class="lead" data-zh="它决定动画怎么加速、怎么减速：不是持续多久，而是给人什么感觉。它就是你在 Figma 自定义缓动或 After Effects 图表编辑器里调的那条曲线。">It decides how a motion speeds up and slows down: not how long it takes, but how it feels. It's the same curve you edit in Figma's custom easing or the After Effects graph editor.</p>
+    </div>
+  </section>
+  <section class="band body">
+    <div class="play">
+      <div class="cb">
+        <svg id="curve" viewBox="-30 -64 300 364" aria-label="Easing curve editor">
+          <rect x="0" y="0" width="240" height="240" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="0" y1="240" x2="240" y2="0" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <text x="0" y="262" fill="var(--grey)" font-size="12">time →</text>
+          <text x="-10" y="236" fill="var(--grey)" font-size="12" transform="rotate(-90 -10 236)">progress →</text>
+          <line id="l1" stroke="var(--grey)" stroke-width="1.5"/>
+          <line id="l2" stroke="var(--grey)" stroke-width="1.5"/>
+          <path id="cpath" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle id="mk" r="7" fill="var(--blue)"/>
+          <g class="h" id="h1" tabindex="0" role="slider" aria-label="First handle"><circle class="hit" r="22"/><circle class="ring" r="15"/><circle class="v" r="10"/></g>
+          <g class="h" id="h2" tabindex="0" role="slider" aria-label="Second handle"><circle class="hit" r="22"/><circle class="ring" r="15"/><circle class="v" r="10"/></g>
+        </svg>
+        <div>
+          <div class="val"><code id="cbv">cubic-bezier(0.23, 1, 0.32, 1)</code><button class="copy" data-copy="#cbv" data-zh="复制">Copy</button></div>
+          <div class="track"><span class="dot g" id="dg"></span><span class="dot mover" id="dr"></span></div>
+          <div class="legend"><span data-zh="&lt;i&gt;&lt;/i&gt;你的曲线"><i></i>Your curve</span><span data-zh="&lt;i class=&quot;g&quot;&gt;&lt;/i&gt;线性，作为参照"><i class="g"></i>Linear, for reference</span></div>
+          <div class="chips" id="chips"></div>
+          <p class="cap" data-zh="拖动两个控制点。横轴是时间，纵轴是进度。把控制点拖到方框上方，动画就会冲过头再回弹。这里放慢到 1 秒，方便你看清曲线的形状。">Drag the two handles. Across is time, up is progress. Pull a handle above the box and the motion overshoots, then settles back. Slowed to one second so you can read the shape.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="用与不用">With and without</h2>
+      <div class="pair" data-cmp="ease">
+        <div class="pane"><p class="lbl" data-zh="&lt;b&gt;不用&lt;/b&gt; &lt;span&gt;· 浏览器默认的 &lt;code&gt;ease&lt;/code&gt;&lt;/span&gt;"><b>Without</b> <span>· browser default <code>ease</code></span></p><div class="stage"><div class="panel mover"><i></i><i></i><i></i></div></div></div>
+        <div class="pane"><p class="lbl" data-zh="&lt;b&gt;用&lt;/b&gt; &lt;span&gt;· &lt;code&gt;cubic-bezier(0.23, 1, 0.32, 1)&lt;/code&gt;&lt;/span&gt;"><b>With</b> <span>· <code>cubic-bezier(0.23, 1, 0.32, 1)</code></span></p><div class="stage"><div class="panel mover"><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="row"><button class="btn ghost" data-replay="ease" data-zh="重播">Replay</button></div>
+      <p class="cap" data-zh="两边都是 300ms。右边感觉更快，因为它在最开始几帧就走完了大部分距离，而那正是你眼睛盯着看的时候。">Both take 300ms. The right one feels faster because it covers most of the distance in the first few frames, right when your eye is on it.</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="经验法则">Rules of thumb</h2>
+      <ul class="rules">
+        <li data-zh="&lt;b&gt;进场或退场&lt;/b&gt;&lt;span&gt;用强 ease-out。退场比进场稍快一点。&lt;/span&gt;"><b>Entering or leaving the screen</b><span>Strong ease-out. Make the exit a little faster than the enter.</span></li>
+        <li data-zh="&lt;b&gt;从一处移动到另一处&lt;/b&gt;&lt;span&gt;Ease-in-out：&lt;code&gt;cubic-bezier(0.77, 0, 0.175, 1)&lt;/code&gt;&lt;/span&gt;"><b>Moving from one spot to another</b><span>Ease-in-out: <code>cubic-bezier(0.77, 0, 0.175, 1)</code></span></li>
+        <li data-zh="&lt;b&gt;抽屉和底部弹层&lt;/b&gt;&lt;span&gt;类似 iOS 的曲线：&lt;code&gt;cubic-bezier(0.32, 0.72, 0, 1)&lt;/code&gt;&lt;/span&gt;"><b>Drawers and sheets</b><span>The iOS-like curve: <code>cubic-bezier(0.32, 0.72, 0, 1)</code></span></li>
+        <li data-zh="&lt;b&gt;悬停和颜色变化&lt;/b&gt;&lt;span&gt;普通的 &lt;code&gt;ease&lt;/code&gt; 就够了。&lt;/span&gt;"><b>Hover and color changes</b><span>Plain <code>ease</code> is fine.</span></li>
+        <li data-zh="&lt;b&gt;一直在动的（加载圈、进度条）&lt;/b&gt;&lt;span&gt;&lt;code&gt;linear&lt;/code&gt;&lt;/span&gt;"><b>Never stops (spinners, progress bars)</b><span><code>linear</code></span></li>
+        <li data-zh="&lt;b&gt;Ease-in&lt;/b&gt;&lt;span&gt;UI 里别用。它恰好在用户盯着看的那一刻起步缓慢，界面会显得迟钝。&lt;/span&gt;"><b>Ease-in</b><span>Skip it for UI. It starts slow at the exact moment the person is watching, so the interface feels late.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="代码">In code</h2>
+      <p class="which" data-zh="CSS：把曲线定义成变量，只写一次">CSS: name your curves once as tokens</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.panel {
+  transition: transform 300ms var(--ease-out),
+              opacity 300ms var(--ease-out);
+}</code></pre></div>
+      <p class="which" data-zh="React + Motion：同样的四个数字，写成数组">React with Motion: the same four numbers as an array</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>&lt;motion.div
+  initial={{ opacity: 0, y: 24 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+/&gt;</code></pre></div>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="这样跟你的 AI 说">Say this to your agent</h2>
+      <div class="ask"><button class="copy" data-zh="复制">Copy</button><p data-zh="把缓动曲线设成 CSS 变量：--ease-out: cubic-bezier(0.23, 1, 0.32, 1) 和 --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)。所有进场和退场都用 --ease-out，退场比进场稍快。只有元素从屏幕一处移动到另一处时才用 --ease-in-out。UI 里任何地方都不要用 ease-in。在 Motion 里，用 ease: [0.23, 1, 0.32, 1] 传入同一条曲线。">Add easing tokens as CSS variables: --ease-out: cubic-bezier(0.23, 1, 0.32, 1) and --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1). Use --ease-out for every enter and exit, with exits slightly faster than enters. Use --ease-in-out only for things moving from one spot on screen to another. Don't use ease-in anywhere in the UI. In Motion, pass the same curve as ease: [0.23, 1, 0.32, 1].</p></div>
+    </div>
+
+    <nav class="pn"><a href="#"><i style="font-style:normal" data-zh="全部术语">All terms</i><span data-zh="首页">Index</span></a><a href="#transform">transform<span data-zh="下一个术语">Next term</span></a></nav>
+  </section>
+</main>
+
+<!-- ============ 2. TRANSFORM ============ -->
+<main data-view="transform" hidden>
+  <section class="band head">
+    <span class="t n">2</span>
+    <div>
+      <h1 class="t">transform</h1>
+      <p class="plain" data-zh="移动它，但不移动布局">Move it without moving the layout</p>
+      <p class="lead" data-zh="它改变的是元素怎么被画出来，而不是它在布局里的位置，所以旁边的元素毫无察觉。&lt;code&gt;translate()&lt;/code&gt; 负责移动，&lt;code&gt;scale()&lt;/code&gt; 负责缩放，&lt;code&gt;rotate()&lt;/code&gt; 负责旋转。">It changes how an element is drawn, not where it sits, so its neighbors never notice. <code>translate()</code> moves it, <code>scale()</code> resizes it, <code>rotate()</code> spins it.</p>
+    </div>
+  </section>
+  <section class="band body">
+    <div class="play">
+      <div class="lanes">
+        <div class="lane"><p data-zh="动画 &lt;code&gt;left&lt;/code&gt;">Animating <code>left</code></p><div class="road" id="roadA"><span class="blk" id="bA"></span></div></div>
+        <div class="lane"><p data-zh="动画 &lt;code&gt;transform&lt;/code&gt;">Animating <code>transform</code></p><div class="road" id="roadB"><span class="blk mover" id="bB"></span></div></div>
+      </div>
+      <div class="row"><button class="btn" id="busy" data-zh="让浏览器忙 2 秒">Make the browser busy for 2 seconds</button></div>
+      <p class="cap" data-zh="页面经常很忙：加载、跑脚本、渲染列表。按下按钮，看看哪个方块还在顺滑地动。">Pages are busy all the time: loading, running scripts, rendering lists. Press the button and watch which block keeps gliding.</p>
+      <div class="steps" aria-label="Which drawing steps each property triggers">
+        <div><b><code>left</code> <code>width</code> <code>margin</code></b><span>Style</span><span>Layout</span><span>Paint</span><span>Composite</span></div>
+        <div><b><code>transform</code> <code>opacity</code></b><span>Style</span><span class="off">Layout</span><span class="off">Paint</span><span>Composite</span></div>
+      </div>
+      <p class="cap" data-zh="浏览器画每一帧分四步。Layout 和 Paint 跟你的脚本跑在同一条线程上，线程一忙，&lt;code&gt;left&lt;/code&gt; 就卡住了。&lt;code&gt;transform&lt;/code&gt; 跳过这两步，直接交给 GPU 做 Composite。">The browser draws every frame in four steps. Layout and Paint run on the same thread as your scripts, so when that thread is busy, <code>left</code> freezes. <code>transform</code> skips them and goes straight to Composite on the GPU.</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="用与不用">With and without</h2>
+      <div class="pair" data-cmp="size">
+        <div class="pane"><p class="lbl" data-zh="&lt;b&gt;不用&lt;/b&gt; &lt;span&gt;· 动画 &lt;code&gt;width&lt;/code&gt; 和 &lt;code&gt;height&lt;/code&gt;&lt;/span&gt;"><b>Without</b> <span>· animating <code>width</code> and <code>height</code></span></p><div class="stage"><div class="cards"><span class="card"></span><span class="card mid"></span><span class="card"></span></div></div><p class="cap" data-zh="旁边的元素每一帧都被挤开。">The neighbors get shoved on every frame.</p></div>
+        <div class="pane"><p class="lbl" data-zh="&lt;b&gt;用&lt;/b&gt; &lt;span&gt;· &lt;code&gt;transform: scale()&lt;/code&gt;&lt;/span&gt;"><b>With</b> <span>· <code>transform: scale()</code></span></p><div class="stage"><div class="cards"><span class="card"></span><span class="card mid mover"></span><span class="card"></span></div></div><p class="cap" data-zh="同样的放大，旁边的元素纹丝不动。">Same growth. The neighbors stay put.</p></div>
+      </div>
+      <div class="row"><button class="btn ghost" data-replay="size" data-zh="重播">Replay</button></div>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="经验法则">Rules of thumb</h2>
+      <ul class="rules">
+        <li data-zh="&lt;b&gt;只对 &lt;code&gt;transform&lt;/code&gt; 和 &lt;code&gt;opacity&lt;/code&gt; 做动画&lt;/b&gt;&lt;span&gt;&lt;code&gt;top&lt;/code&gt;、&lt;code&gt;left&lt;/code&gt;、&lt;code&gt;width&lt;/code&gt;、&lt;code&gt;height&lt;/code&gt;、&lt;code&gt;margin&lt;/code&gt; 和 &lt;code&gt;padding&lt;/code&gt; 只用来设定，不用来做动画。&lt;/span&gt;"><b>Only animate <code>transform</code> and <code>opacity</code></b><span>Treat <code>top</code>, <code>left</code>, <code>width</code>, <code>height</code>, <code>margin</code> and <code>padding</code> as things you set, not things you animate.</span></li>
+        <li data-zh="&lt;b&gt;位移要小&lt;/b&gt;&lt;span&gt;进场只滑动 4–8px：从 &lt;code&gt;translateY(8px)&lt;/code&gt; 到 &lt;code&gt;0&lt;/code&gt;。&lt;/span&gt;"><b>Keep distances small</b><span>Things entering slide 4–8px: <code>translateY(8px)</code> to <code>0</code>.</span></li>
+        <li data-zh="&lt;b&gt;不要从 &lt;code&gt;scale(0)&lt;/code&gt; 开始&lt;/b&gt;&lt;span&gt;现实里没有东西是凭空出现的。从 &lt;code&gt;scale(0.95)&lt;/code&gt; 加透明度 0 开始。&lt;/span&gt;"><b>Never start from <code>scale(0)</code></b><span>Nothing in the real world appears from nothing. Start at <code>scale(0.95)</code> with opacity 0.</span></li>
+        <li data-zh="&lt;b&gt;百分比指的是它自己的尺寸&lt;/b&gt;&lt;span&gt;&lt;code&gt;translateY(100%)&lt;/code&gt; 会把元素移动它自身的高度。抽屉和提示条就是这样藏到屏幕外的。&lt;/span&gt;"><b>Percentages mean its own size</b><span><code>translateY(100%)</code> moves an element by its own height. That's how drawers and toasts hide off-screen.</span></li>
+        <li data-zh="&lt;b&gt;&lt;code&gt;scale()&lt;/code&gt; 会连子元素一起缩放&lt;/b&gt;&lt;span&gt;按下的按钮缩到 &lt;code&gt;scale(0.97)&lt;/code&gt;，文字和图标也一起缩小，这正是想要的效果。&lt;/span&gt;"><b><code>scale()</code> scales the children too</b><span>A pressed button at <code>scale(0.97)</code> shrinks its label and icon with it. That's the point.</span></li>
+        <li data-zh="&lt;b&gt;尺寸真的要变时&lt;/b&gt;&lt;span&gt;手风琴、列表重排：用 Motion 的 &lt;code&gt;layout&lt;/code&gt; 属性。它用 transform 模拟尺寸变化（FLIP 技巧）。&lt;/span&gt;"><b>When the size really has to change</b><span>Accordions and reordering lists: ask for Motion's <code>layout</code> prop. It fakes the change with transforms (the FLIP technique).</span></li>
+      </ul>
+      <p class="cap" data-zh="检查 AI 写的代码：Chrome DevTools → Rendering → Paint flashing。动画时如果闪绿色，说明它动错了属性。">Check an agent's work: Chrome DevTools, Rendering, Paint flashing. Green flashes while something animates mean it's animating the wrong property.</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="代码">In code</h2>
+      <p class="which" data-zh="CSS：按压反馈和进场动画，只用 transform 和 opacity">CSS: press feedback and an enter, transform and opacity only</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>.button {
+  transition: transform 160ms var(--ease-out);
+}
+.button:active {
+  transform: scale(0.97);
+}
+
+.toast {
+  transition: transform 300ms var(--ease-out),
+              opacity 300ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}</code></pre></div>
+      <p class="which" data-zh="React + Motion：真正的尺寸变化，用 transform 实现">React with Motion: a real size change, done with transforms</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>&lt;motion.li
+  layout
+  transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+/&gt;</code></pre></div>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="这样跟你的 AI 说">Say this to your agent</h2>
+      <div class="ask"><button class="copy" data-zh="复制">Copy</button><p data-zh="只对 transform 和 opacity 做动画，不要动 top、left、width、height、margin 或 padding。进场从透明度 0、translateY(8px) 回到原位。按下的按钮缩放到 0.97。不要从 scale(0) 开始，用 0.95。元素的尺寸或位置真的要变时（比如手风琴或列表重排），用 Motion 的 layout 属性，不要直接动 width 或 height。">Animate only transform and opacity. Never animate top, left, width, height, margin or padding. Enters go from opacity 0 and translateY(8px) to their resting place. Pressed buttons scale to 0.97. Nothing starts from scale(0); use 0.95. When an element's real size or position has to change, like an accordion or a reordered list, use Motion's layout prop instead of animating width or height.</p></div>
+    </div>
+
+    <nav class="pn"><a href="#cubic-bezier">cubic-bezier()<span data-zh="上一个术语">Previous term</span></a><a href="#transform-origin">transform-origin<span data-zh="下一个术语">Next term</span></a></nav>
+  </section>
+</main>
+
+<!-- ============ 3. TRANSFORM-ORIGIN ============ -->
+<main data-view="transform-origin" hidden>
+  <section class="band head">
+    <span class="t n">3</span>
+    <div>
+      <h1 class="t">transform-origin</h1>
+      <p class="plain" data-zh="锚点">The anchor point</p>
+      <p class="lead" data-zh="想象一枚图钉穿过一张纸。你旋转或缩放这张纸时，它都绕着图钉动。&lt;code&gt;transform-origin&lt;/code&gt; 就是图钉的位置，就像 After Effects 里的锚点。默认在正中心。">Think of a pin stuck through a sheet of paper. When you spin or resize the paper, it moves around the pin. <code>transform-origin</code> is where the pin goes, like the anchor point in After Effects. By default it's the exact center.</p>
+    </div>
+  </section>
+  <section class="band body">
+    <div class="play">
+      <div class="anchor">
+        <div class="pinbox" id="pinbox"><span class="outl"></span><span class="sq mover" id="sq"></span></div>
+        <div>
+          <p class="ov"><code id="ovv">transform-origin: top left;</code></p>
+          <div class="row"><button class="copy btn ghost" data-copy="#ovv" data-zh="复制">Copy</button></div>
+          <p class="cap" data-zh="点击九个点中的任意一个来移动图钉。蓝色方块会绕着它缩放和旋转，线框显示它在布局中的位置。">Click any of the nine dots to move the pin. The blue square scales and rotates around it, and the outline shows where it sits in the layout.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="用与不用">With and without</h2>
+      <div class="pair" data-cmp="origin">
+        <div class="pane"><p class="lbl" data-zh="&lt;b&gt;不用&lt;/b&gt; &lt;span&gt;· 默认的 &lt;code&gt;center&lt;/code&gt;&lt;/span&gt;"><b>Without</b> <span>· the default <code>center</code></span></p><div class="stage"><div class="dd"><div class="trig" data-zh="选项">Options</div><div class="menu mover" style="transform-origin:center"><i data-zh="编辑">Edit</i><i data-zh="复制">Duplicate</i><i data-zh="归档">Archive</i></div><span class="o" style="left:100px;top:112px"></span></div></div><p class="cap" data-zh="菜单从自己的中间膨胀出来，跟按钮脱节。">The menu swells out of its own middle, cut off from the button.</p></div>
+        <div class="pane"><p class="lbl" data-zh="&lt;b&gt;用&lt;/b&gt; &lt;span&gt;· &lt;code&gt;top left&lt;/code&gt;&lt;/span&gt;"><b>With</b> <span>· <code>top left</code></span></p><div class="stage"><div class="dd"><div class="trig" data-zh="选项">Options</div><div class="menu mover" style="transform-origin:top left"><i data-zh="编辑">Edit</i><i data-zh="复制">Duplicate</i><i data-zh="归档">Archive</i></div><span class="o" style="left:0;top:52px"></span></div></div><p class="cap" data-zh="它从打开它的按钮那里长出来。">It grows out of the button that opened it.</p></div>
+      </div>
+      <div class="row"><button class="btn ghost" data-replay="origin" data-zh="重播">Replay</button></div>
+      <p class="cap" data-zh="黑点标出图钉的位置。这里的菜单从 &lt;code&gt;scale(0.85)&lt;/code&gt; 开始，方便你看出区别。真实的菜单从 0.95 开始，差别很细微，但做错了用户还是能感觉到。">The black dot marks the pin. These menus start from <code>scale(0.85)</code> so you can see the difference. Real menus start from 0.95, which is subtle, but people still notice when it's wrong.</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="经验法则">Rules of thumb</h2>
+      <ul class="rules">
+        <li data-zh="&lt;b&gt;按钮下方的下拉菜单&lt;/b&gt;&lt;span&gt;&lt;code&gt;top&lt;/code&gt;，和按钮左边缘对齐时用 &lt;code&gt;top left&lt;/code&gt;&lt;/span&gt;"><b>Dropdown under a button</b><span><code>top</code>, or <code>top left</code> when it lines up with the button's left edge</span></li>
+        <li data-zh="&lt;b&gt;右上角头像弹出的菜单&lt;/b&gt;&lt;span&gt;&lt;code&gt;top right&lt;/code&gt;&lt;/span&gt;"><b>Menu from an avatar in the top-right corner</b><span><code>top right</code></span></li>
+        <li data-zh="&lt;b&gt;图标上方的提示气泡&lt;/b&gt;&lt;span&gt;&lt;code&gt;bottom&lt;/code&gt;&lt;/span&gt;"><b>Tooltip above an icon</b><span><code>bottom</code></span></li>
+        <li data-zh="&lt;b&gt;弹窗&lt;/b&gt;&lt;span&gt;保持 &lt;code&gt;center&lt;/code&gt;，它不依附任何东西。&lt;/span&gt;"><b>Modal</b><span>Keep <code>center</code>. It isn't attached to anything.</span></li>
+        <li data-zh="&lt;b&gt;会翻转的菜单&lt;/b&gt;&lt;span&gt;下方空间不够时，菜单会在按钮上方打开，图钉也要跟着翻转。Radix 和 Base UI 会帮你算好。&lt;/span&gt;"><b>Menus that flip</b><span>When there's no room below, a menu opens above its button and the pin has to flip too. Radix and Base UI calculate that for you.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="代码">In code</h2>
+      <p class="which" data-zh="CSS：锚定在触发按钮上的下拉菜单">CSS: a dropdown pinned to its trigger</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>.dropdown {
+  transform-origin: top left;
+  transition: transform 200ms var(--ease-out),
+              opacity 200ms var(--ease-out);
+}
+.dropdown[data-closed] {
+  transform: scale(0.95);
+  opacity: 0;
+}</code></pre></div>
+      <p class="which" data-zh="用组件库：让它自己处理翻转">With a component library: let it work out the flip</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>/* Radix (shadcn) */
+.popover {
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+/* Base UI */
+.popover {
+  transform-origin: var(--transform-origin);
+}</code></pre></div>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="这样跟你的 AI 说">Say this to your agent</h2>
+      <div class="ask"><button class="copy" data-zh="复制">Copy</button><p data-zh="所有 popover、下拉菜单和 tooltip 都从 0.95 加透明度缩放进场，transform-origin 放在靠近触发按钮的那一边。用 Radix 的话，用它的 transform-origin CSS 变量（比如 var(--radix-popover-content-transform-origin)）；用 Base UI 的话，用 var(--transform-origin)，这样菜单翻转时原点也会跟着翻转。弹窗保持居中。">Every popover, dropdown and tooltip scales in from 0.95 with opacity, and its transform-origin sits on the edge that touches its trigger. With Radix, use its transform-origin CSS variable (for example var(--radix-popover-content-transform-origin)); with Base UI, use var(--transform-origin), so the origin flips when the menu flips. Modals stay centered.</p></div>
+    </div>
+
+    <nav class="pn"><a href="#transform">transform<span data-zh="上一个术语">Previous term</span></a><a href="#duration">duration<span data-zh="下一个术语">Next term</span></a></nav>
+  </section>
+</main>
+
+<!-- ============ 4. DURATION ============ -->
+<main data-view="duration" hidden>
+  <section class="band head">
+    <span class="t n">4</span>
+    <div>
+      <h1 class="t">duration</h1>
+      <p class="plain" data-zh="体感时间与实际时间">Felt time vs. clock time</p>
+      <p class="lead" data-zh="&lt;code&gt;duration&lt;/code&gt; 是动画的实际时间。但人感觉到的是东西什么时候到位，而不是什么时候完全停下。所以曲线够陡，动画可以更长，却依然感觉很快。就像带阻尼的厨房抽屉：一推就滑进去一大半，最后几厘米慢慢合上，而你早就转身了。">How long a motion runs on the clock. People feel when something arrives, not when it stops, so a steep curve can take longer and still feel quick. Think of a soft-close kitchen drawer: it shoots most of the way in, then lands gently, and you've already turned around.</p>
+    </div>
+  </section>
+  <section class="band body">
+    <div class="play">
+      <div class="slide" aria-hidden="true"><div class="rail"><div class="car mover" id="dcar"><i></i></div></div></div>
+      <dl class="reads"><div><dt data-zh="&lt;i&gt;&lt;/i&gt;到位"><i></i>Arrives</dt><dd id="darr">183ms</dd></div><div><dt data-zh="&lt;i class=&quot;g&quot;&gt;&lt;/i&gt;停下"><i class="g"></i>Stops</dt><dd id="dstop">500ms</dd></div></dl>
+      <div aria-hidden="true">
+        <div class="runw" id="drun"><div class="run"><i id="dblue"></i></div><div class="headw"><div class="head2" id="dhead"></div></div></div>
+        <div class="ticks"><span style="--x:0">0</span><span style="--x:25%">200</span><span style="--x:50%">400</span><span style="--x:75%">600</span><span>800ms</span></div>
+      </div>
+      <div class="ctl"><label for="dms" data-zh="时长">Duration</label><input class="rng" id="dms" type="range" min="100" max="800" step="10" value="500"><output id="dout" for="dms">500ms</output></div>
+      <div class="chips" id="dchips" role="group" aria-label="Easing curve"></div>
+      <div class="val"><code id="dv">transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1);</code><button class="copy" data-copy="#dv" data-zh="复制">Copy</button></div>
+      <div class="row"><button type="button" class="btn" id="dgo" data-zh="重播">Replay</button></div>
+      <p class="cap" data-zh="蓝色是走完 90% 距离所用的时间，灰色是落定。选“抽屉”再拖动滑块，变长的主要是灰色。换成 &lt;code&gt;ease-in&lt;/code&gt; 再试一次，几乎全是等待。">Blue is the time it takes to cover 90% of the distance. Grey is the landing. Drag the slider on Drawer and mostly the grey grows. Do the same on <code>ease-in</code> and nearly all of it is waiting.</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="用与不用">With and without</h2>
+      <div class="pair duo" id="dpair">
+        <div class="pane"><p class="lbl" data-zh="&lt;b&gt;不用&lt;/b&gt; &lt;span&gt;&lt;i class=&quot;dot2&quot;&gt;· &lt;/i&gt;300ms，浏览器默认的 &lt;code&gt;ease&lt;/code&gt;&lt;/span&gt;"><b>Without</b> <span><i class="dot2">· </i>300ms, browser default <code>ease</code></span></p><div class="stage"><div class="phone" aria-hidden="true"><b></b><b></b><b></b><b></b><div class="dwr mover" style="--e:ease;--in:300ms;--out:220ms"><i></i><i></i><i></i></div></div></div><p class="tm"><span data-zh="到位 &lt;b&gt;187ms&lt;/b&gt;">Arrives <b>187ms</b></span><span data-zh="停下 &lt;b&gt;300ms&lt;/b&gt;">Stops <b>300ms</b></span></p></div>
+        <div class="pane"><p class="lbl" data-zh="&lt;b&gt;用&lt;/b&gt; &lt;span&gt;&lt;i class=&quot;dot2&quot;&gt;· &lt;/i&gt;500ms，&lt;code&gt;cubic-bezier(0.32, 0.72, 0, 1)&lt;/code&gt;&lt;/span&gt;"><b>With</b> <span><i class="dot2">· </i>500ms, <code>cubic-bezier(0.32, 0.72, 0, 1)</code></span></p><div class="stage"><div class="phone" aria-hidden="true"><b></b><b></b><b></b><b></b><div class="dwr mover" style="--e:cubic-bezier(.32,.72,0,1);--in:500ms;--out:350ms"><i></i><i></i><i></i></div></div></div><p class="tm"><span data-zh="到位 &lt;b&gt;183ms&lt;/b&gt;">Arrives <b>183ms</b></span><span data-zh="停下 &lt;b&gt;500ms&lt;/b&gt;">Stops <b>500ms</b></span></p></div>
+      </div>
+      <div class="row"><button type="button" class="btn sw" id="dopen"><span class="a" data-zh="同时打开">Open both</span><span class="b" data-zh="同时关闭">Close both</span></button></div>
+      <p class="cap" data-zh="两个同时到位，但只有一个有落定的过程。打开“慢放”看得更清楚。开到一半再按一次，两个都会掉头。">They arrive together. One of them lands. Turn on Slow motion to see the difference, and press again halfway to turn both around.</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="什么时候值得更长">When longer is worth it</h2>
+      <ul class="rules">
+        <li data-zh="&lt;b&gt;曲线够陡&lt;/b&gt;&lt;span&gt;把 &lt;code&gt;ease-in&lt;/code&gt; 拉长到 500ms，它要到 469ms 才到位，多出来的全是等待。&lt;/span&gt;"><b>The curve is steep</b><span>Stretch <code>ease-in</code> to 500ms and it arrives at 469ms. All you've added is waiting.</span></li>
+        <li data-zh="&lt;b&gt;移动距离够长&lt;/b&gt;&lt;span&gt;600px 的抽屉，最后 10% 是 60px，看得见它落定。菜单只移动 8px，最后 10% 不到一个像素，没人看得出来。&lt;/span&gt;"><b>It travels far</b><span>The last 10% of a 600px drawer is 60px, which you can watch settle. On an 8px menu shift it's less than a pixel, so nobody sees it.</span></li>
+        <li data-zh="&lt;b&gt;不挡用户&lt;/b&gt;&lt;span&gt;落定的过程中，用户可以点击、输入，也可以直接关掉。&lt;/span&gt;"><b>It doesn't block anyone</b><span>People can click, type or close it while it lands.</span></li>
+        <li data-zh="&lt;b&gt;不常出现&lt;/b&gt;&lt;span&gt;一天看两次很舒服，一天看两百次就碍事了。&lt;/span&gt;"><b>It's occasional</b><span>A landing that's lovely twice a day is in the way at two hundred times a day.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="经验法则">Rules of thumb</h2>
+      <ul class="rules">
+        <li data-zh="&lt;b&gt;任何动画&lt;/b&gt;&lt;span&gt;先选曲线，再按曲线调时长。&lt;/span&gt;"><b>Any motion</b><span>Choose the curve first, then tune the duration to it.</span></li>
+        <li data-zh="&lt;b&gt;按钮按下&lt;/b&gt;&lt;span&gt;100–160ms&lt;/span&gt;"><b>Button press</b><span>100–160ms</span></li>
+        <li data-zh="&lt;b&gt;提示气泡和小弹层&lt;/b&gt;&lt;span&gt;125–200ms&lt;/span&gt;"><b>Tooltips and small popovers</b><span>125–200ms</span></li>
+        <li data-zh="&lt;b&gt;下拉菜单和选择器&lt;/b&gt;&lt;span&gt;150–250ms&lt;/span&gt;"><b>Dropdowns and selects</b><span>150–250ms</span></li>
+        <li data-zh="&lt;b&gt;弹窗和抽屉&lt;/b&gt;&lt;span&gt;200–500ms，移动距离越长，时间可以越长。&lt;/span&gt;"><b>Modals and drawers</b><span>200–500ms. More distance earns more time.</span></li>
+        <li data-zh="&lt;b&gt;全高抽屉或底部弹层&lt;/b&gt;&lt;span&gt;500ms，只配 &lt;code&gt;cubic-bezier(0.32, 0.72, 0, 1)&lt;/code&gt;&lt;/span&gt;"><b>Full-height drawer or sheet</b><span>500ms, only with <code>cubic-bezier(0.32, 0.72, 0, 1)</code></span></li>
+        <li data-zh="&lt;b&gt;退场&lt;/b&gt;&lt;span&gt;比进场短四分之一到三分之一：进场 200ms，退场 150ms。&lt;/span&gt;"><b>Exits</b><span>A quarter to a third shorter than the enter: 200ms in, 150ms out.</span></li>
+        <li data-zh="&lt;b&gt;感觉慢&lt;/b&gt;&lt;span&gt;先把曲线调陡，再考虑缩短时间。&lt;/span&gt;"><b>It feels slow</b><span>Steepen the curve before you cut the time.</span></li>
+        <li data-zh="&lt;b&gt;键盘快捷键，以及一天用上百次的操作&lt;/b&gt;&lt;span&gt;不加动画。&lt;/span&gt;"><b>Keyboard shortcuts and other actions repeated 100+ times a day</b><span>No animation.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="代码">In code</h2>
+      <p class="which" data-zh="CSS：菜单短，抽屉长。打开用 [data-open] 里的时长，关闭用基础规则里的时长">CSS: short for a menu, longer for a drawer. The open rule times the opening, the base rule times the closing</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Small and close: short */
+.menu {
+  transition: transform 200ms var(--ease-out),
+              opacity 200ms var(--ease-out);
+}
+
+/* Large and far: longer, on a steep curve */
+.drawer {
+  transform: translateX(100%);
+  transition: transform 350ms var(--ease-drawer); /* closing */
+}
+.drawer[data-open] {
+  transform: none;
+  transition-duration: 500ms; /* opening */
+}</code></pre></div>
+      <p class="which" data-zh="React + Motion：同一个抽屉">React with Motion: the same drawer</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>&lt;AnimatePresence&gt;
+  {open &amp;&amp; (
+    &lt;motion.aside
+      initial={{ x: "100%" }}
+      animate={{ x: 0, transition: { duration: 0.5, ease: [0.32, 0.72, 0, 1] } }}
+      exit={{ x: "100%", transition: { duration: 0.35, ease: [0.32, 0.72, 0, 1] } }}
+    /&gt;
+  )}
+&lt;/AnimatePresence&gt;</code></pre></div>
+      <p class="which" data-zh="弹簧动画：&lt;code&gt;visualDuration&lt;/code&gt; 设定看起来到位的时间，之后才是落定">Springs: <code>visualDuration</code> sets when it looks like it has arrived. The settling happens after that</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>&lt;motion.div
+  animate={{ scale: 1 }}
+  transition={{ type: "spring", visualDuration: 0.3, bounce: 0 }}
+/&gt;</code></pre></div>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="这样跟你的 AI 说">Say this to your agent</h2>
+      <div class="ask"><button class="copy" data-zh="复制">Copy</button><p data-zh="先选缓动曲线，再定时长。菜单和 popover：进场 200ms，退场 150ms，用 cubic-bezier(0.23, 1, 0.32, 1)。横跨大半个屏幕的抽屉和底部弹层：进场 500ms，退场 350ms，用 cubic-bezier(0.32, 0.72, 0, 1)。进场和退场用普通 ease 时不要超过 300ms，任何时候都不用 ease-in。不要等动画结束才响应点击、输入或焦点；用 CSS transition，让抽屉在打开途中也能关闭。键盘快捷键不加动画。在 prefers-reduced-motion 下，把滑动换成 200ms 的透明度淡入淡出。">Pick the easing first, then the duration. Menus and popovers: 200ms in, 150ms out, cubic-bezier(0.23, 1, 0.32, 1). Drawers and sheets that cross a large part of the screen: 500ms in, 350ms out, cubic-bezier(0.32, 0.72, 0, 1). Enters and exits on plain ease stay at 300ms or less, and never use ease-in. Never wait for an animation to finish before accepting clicks, typing or focus, and use CSS transitions so a drawer can be closed while it's still opening. Don't animate keyboard shortcuts. Under prefers-reduced-motion, replace the slide with a 200ms opacity fade.</p></div>
+    </div>
+
+    <nav class="pn"><a href="#transform-origin">transform-origin<span data-zh="上一个术语">Previous term</span></a><a href="#border-radius">border-radius<span data-zh="下一个术语">Next term</span></a></nav>
+  </section>
+</main>
+
+<!-- ============ 5. BORDER-RADIUS ============ -->
+<main data-view="border-radius" hidden>
+  <section class="band head">
+    <span class="t n">5</span>
+    <div>
+      <h1 class="t">border-radius</h1>
+      <p class="plain" data-zh="同心圆角">Corners that share a center</p>
+      <p class="lead" data-zh="&lt;code&gt;border-radius&lt;/code&gt; 决定一个角有多圆。圆角套圆角时，里面的角要弯得更紧，就像操场跑道内侧的那条线。减去两者之间的内边距，间距转过拐角时才能和四边一样宽：&lt;b&gt;内圆角 = 外圆角 − 内边距&lt;/b&gt;。">How round a corner is. Put one rounded shape inside another and the inner corner has to be tighter, like the inside line of a lane on a running track. Subtract the padding between them, and the gap stays as wide around the bend as it is on the straight: <b>inner radius = outer radius − padding</b>.</p>
+    </div>
+  </section>
+  <section class="band body">
+    <div class="play">
+      <div class="nest">
+        <div id="npic">
+          <svg id="nsvg" viewBox="0 0 116 92" aria-hidden="true"><path class="out" id="nout"/><path class="gap" id="ngap"/><path class="in" id="nin"/><path class="cir dash" id="nco"/><circle class="cir" id="nci"/><circle class="cir" id="ndo"/><circle class="ctr" id="ndi"/></svg>
+          <p class="cap" id="nzoom" data-zh="放大 4 倍">Zoomed 4×</p>
+        </div>
+        <div>
+          <dl class="reads"><div><dt data-zh="&lt;i&gt;&lt;/i&gt;内圆角"><i></i>Inner radius</dt><dd id="nr">16px</dd></div><div><dt data-zh="四边间距">Side gap</dt><dd id="ns">8px</dd></div><div><dt data-zh="拐角间距">Corner gap</dt><dd id="ng">8px</dd></div></dl>
+          <p class="note" id="nnote" aria-live="polite"></p>
+          <div class="ctl"><label for="nR" data-zh="外圆角">Outer radius</label><input class="rng" id="nR" type="range" min="0" max="40" step="1" value="24"><output id="nRo" for="nR">24px</output></div>
+          <div class="ctl"><label for="nP" data-zh="内边距">Padding</label><input class="rng" id="nP" type="range" min="0" max="32" step="1" value="8"><output id="nPo" for="nP">8px</output></div>
+          <p class="pick" id="npick" data-zh="里面的角">Inner corner</p>
+          <div class="chips" id="nchips" role="group" aria-labelledby="npick"></div>
+          <div class="val"><code id="nv">border-radius: calc(24px - 8px);</code><button class="copy" data-copy="#nv" data-zh="复制">Copy</button></div>
+        </div>
+      </div>
+      <p class="cap" data-zh="灰色是卡片，蓝色是里面的形状。每个圆角都是圆的一段：虚线圆是卡片的，实线圆是里面的。点“照抄”，两个圆心就会分开，拐角处的间距也跟着变宽。">Grey is the card, blue is the shape inside it. Each corner is a piece of a circle: dashed for the card, solid for the inner shape. Press <b>Same number</b> and the two centers drift apart, so the gap swells at the corner.</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="用与不用">With and without</h2>
+      <div class="pair duo">
+        <div class="pane"><p class="lbl" data-zh="&lt;b&gt;不用&lt;/b&gt; &lt;span&gt;&lt;i class=&quot;dot2&quot;&gt;· &lt;/i&gt;24px，照抄&lt;/span&gt;"><b>Without</b> <span><i class="dot2">· </i>24px, copied</span></p><div class="stage"><div class="twice" style="--r:24px" aria-hidden="true"><div class="mini"><i></i><b data-zh="拿铁">Latte</b><span data-zh="热，大杯">Hot, large</span></div><div class="zoom"><i></i></div><p class="cap" data-zh="放大 4 倍">Zoomed 4×</p></div></div><p class="tm"><span data-zh="四边 &lt;b&gt;8px&lt;/b&gt;">Sides <b>8px</b></span><span data-zh="拐角 &lt;b&gt;11.3px&lt;/b&gt;">Corner <b>11.3px</b></span></p></div>
+        <div class="pane"><p class="lbl" data-zh="&lt;b&gt;用&lt;/b&gt; &lt;span&gt;&lt;i class=&quot;dot2&quot;&gt;· &lt;/i&gt;16px，减过&lt;/span&gt;"><b>With</b> <span><i class="dot2">· </i>16px, subtracted</span></p><div class="stage"><div class="twice" style="--r:16px" aria-hidden="true"><div class="mini"><i></i><b data-zh="拿铁">Latte</b><span data-zh="热，大杯">Hot, large</span></div><div class="zoom"><i></i></div><p class="cap" data-zh="放大 4 倍">Zoomed 4×</p></div></div><p class="tm"><span data-zh="四边 &lt;b&gt;8px&lt;/b&gt;">Sides <b>8px</b></span><span data-zh="拐角 &lt;b&gt;8px&lt;/b&gt;">Corner <b>8px</b></span></p></div>
+      </div>
+      <p class="cap" data-zh="同一张卡片，同样的内边距，只改了里面的圆角。两个都填 24 看起来很统一，但看卡片的人看不到数字，只看得到那圈间距。">Same card, same padding. Only the inner corner changed. Typing 24 twice feels consistent, but people don’t see the numbers. They see the gap.</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="经验法则">Rules of thumb</h2>
+      <ul class="rules">
+        <li data-zh="&lt;b&gt;圆角里面套圆角&lt;/b&gt;&lt;span&gt;内圆角 = 外圆角 − 内边距。卡片 24px，内边距 8px，图片 16px。&lt;/span&gt;"><b>A rounded shape inside a rounded shape</b><span>Inner = outer − padding. 24px card, 8px padding, 16px image.</span></li>
+        <li data-zh="&lt;b&gt;下拉菜单&lt;/b&gt;&lt;span&gt;菜单 14px，内边距 6px，每一行 8px。&lt;/span&gt;"><b>Dropdown menu</b><span>14px menu, 6px padding, 8px rows.</span></li>
+        <li data-zh="&lt;b&gt;里面的圆角已经定好了，比如按钮&lt;/b&gt;&lt;span&gt;从里往外算，外圆角 = 内圆角 + 内边距：按钮 12px，内边距 6px，面板 18px。&lt;/span&gt;"><b>The inner radius is already set, like a button</b><span>Go outward. Outer = inner + padding: 12px button, 6px padding, 18px panel.</span></li>
+        <li data-zh="&lt;b&gt;卡片有边框&lt;/b&gt;&lt;span&gt;边框也要减掉：24 − 1 − 8 = 15px。&lt;/span&gt;"><b>The card has a border</b><span>Subtract it too: 24 − 1 − 8 = 15px.</span></li>
+        <li data-zh="&lt;b&gt;套了三层&lt;/b&gt;&lt;span&gt;每一层都重新算一次：28px，内边距 8px，20px，内边距 6px，14px。&lt;/span&gt;"><b>Three layers</b><span>Do the sum again at each one: 28px, 8px padding, 20px, 6px padding, 14px.</span></li>
+        <li data-zh="&lt;b&gt;图片贴着卡片边缘&lt;/b&gt;&lt;span&gt;没有内边距，不用减。在卡片上加 &lt;code&gt;overflow: hidden&lt;/code&gt;。&lt;/span&gt;"><b>An image that runs to the card's edge</b><span>No padding, nothing to subtract. Put <code>overflow: hidden</code> on the card.</span></li>
+        <li data-zh="&lt;b&gt;胶囊形：开关、分段控件&lt;/b&gt;&lt;span&gt;两层都用 &lt;code&gt;999px&lt;/code&gt;。&lt;/span&gt;"><b>Pills: toggles, segmented controls</b><span><code>999px</code> on both.</span></li>
+        <li data-zh="&lt;b&gt;间距超过 24px，或者比外圆角还大&lt;/b&gt;&lt;span&gt;不用算。里面的元素保持平时的圆角，比外面的小就行。&lt;/span&gt;"><b>The gap is over 24px, or bigger than the outer radius</b><span>Skip the sum. Keep the inner shape's usual radius, smaller than the outer one.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="代码">In code</h2>
+      <p class="which" data-zh="CSS：改其中任何一个数字，里面的圆角都会跟着变">CSS: change either number and the inner corner follows</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>.card {
+  --radius: 24px;
+  --padding: 8px;
+  border-radius: var(--radius);
+  padding: var(--padding);
+}
+.card-image {
+  /* 24 - 8 = 16px. Change either number and the corner follows. */
+  border-radius: calc(var(--radius) - var(--padding));
+}</code></pre></div>
+      <p class="cap" data-zh="如果内边距比圆角还大，结果会小于零，浏览器按 0 处理，里面的角就变成直角。">If the padding is bigger than the radius, the result drops below zero and the browser uses 0, so the inner corner turns square.</p>
+      <p class="which" data-zh="Tailwind：选一对刚好对得上的">Tailwind: pick the pair that works out</p>
+      <div class="code"><button class="copy" data-zh="复制">Copy</button><pre><code>&lt;div class="rounded-3xl p-2"&gt;              &lt;!-- 24px, 8px padding --&gt;
+  &lt;img class="rounded-2xl" src="…" alt="…"&gt; &lt;!-- 24 - 8 = 16px --&gt;
+&lt;/div&gt;
+
+&lt;!-- Other pairs that work out:
+     rounded-3xl p-3  &gt;  rounded-xl   24 - 12 = 12px
+     rounded-2xl p-2  &gt;  rounded-lg   16 -  8 =  8px
+     rounded-2xl p-1  &gt;  rounded-xl   16 -  4 = 12px
+     rounded-xl  p-1  &gt;  rounded-lg   12 -  4 =  8px --&gt;</code></pre></div>
+    </div>
+
+    <div class="sec">
+      <h2 class="t" data-zh="这样跟你的 AI 说">Say this to your agent</h2>
+      <div class="ask"><button class="copy" data-zh="复制">Copy</button><p data-zh="不要把父元素的 border-radius 照抄给子元素。圆角元素里面套圆角元素时，内圆角 = 外圆角 − 内边距；父元素有边框的话，边框宽度也要减掉。例如：卡片 24px，内边距 8px，图片 16px。写成 calc(var(--radius) - var(--padding))，这样改任何一个值都不会错。如果子元素的圆角已经定好了，比如按钮，就从里往外算：外圆角 = 内圆角 + 内边距。胶囊形两层都用 999px。贴着卡片边缘的图片不要单独设圆角，在卡片上加 overflow: hidden。如果间距超过 24px，或者比外圆角还大，就不用这个公式，子元素保持平时的圆角，比父元素的小就行。">Never copy a parent's border-radius onto its child. When one rounded element sits inside another, inner radius = outer radius − padding, and subtract the border width too if the parent has a border. Example: 24px card, 8px padding, 16px image. Write it as calc(var(--radius) - var(--padding)) so it stays right when either value changes. If the child's radius is already fixed, like a button, work outward: outer = inner + padding. Pills keep 999px on both layers. An image that runs to the card's edge gets no radius of its own; put overflow: hidden on the card. If the gap is over 24px or bigger than the outer radius, skip the formula and keep the child's usual radius, smaller than the parent's.</p></div>
+    </div>
+
+    <nav class="pn"><a href="#duration">duration<span data-zh="上一个术语">Previous term</span></a><a href="#"><i style="font-style:normal" data-zh="全部术语">All terms</i><span data-zh="首页">Index</span></a></nav>
+  </section>
+</main>
+
+<style>
+.foot{padding-top:40px;padding-bottom:48px;color:var(--grey);font-size:14px;text-align:center}
+</style>
+<footer class="band foot" data-zh="工艺规则参考 Emil Kowalski 的设计工程技能。由 Yankun 制作。">Craft rules follow Emil Kowalski's design engineering skills. Made by Yankun.</footer>
+<span class="vh" id="live" role="status"></span>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EO = 'cubic-bezier(0.23, 1, 0.32, 1)';
+const EIO = 'cubic-bezier(0.77, 0, 0.175, 1)';
+const EDR = 'cubic-bezier(0.32, 0.72, 0, 1)';
+let slow = 1;
+let timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms * slow));
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+function play(el, kf, opt) {
+  const a = el.animate(kf, opt);
+  a.playbackRate = 1 / slow;
+  return a;
+}
+
+/* ---------- easing curve ---------- */
+// cubic-bezier() draws time and progress as two paths that share one hidden position, u.
+// Time only ever moves forward along u, so keep halving the range until u lands on the
+// moment we want, then read the progress there.
+function bezier(x1, y1, x2, y2) {
+  const along = (p1, p2, u) => { const r = 1 - u; return 3 * r * r * u * p1 + 3 * r * u * u * p2 + u ** 3; };
+  return time => {
+    if (time <= 0) return 0;
+    if (time >= 1) return 1;
+    let u = 0;
+    for (let step = .5; step > 1e-7; step /= 2) if (along(x1, x2, u + step) <= time) u += step;
+    return along(y1, y2, u);
+  };
+}
+
+/* ---------- home tiles ---------- */
+const specs = [];
+const EIO2 = 'cubic-bezier(0.77, 0, 0.175, 1)';
+function hold(a, b, e, on = .38, off = .5, back = .88) {
+  return [{ transform: a, easing: e }, { transform: b, offset: on }, { transform: b, offset: off, easing: e }, { transform: a, offset: back }, { transform: a }];
+}
+function startSpecs() {
+  // static pin rings for tile 3, drawn once
+  const ob = $('#tm3 .obox');
+  if (!ob.querySelector('.rg')) {
+    let h = '';
+    for (const y of [0, 50, 100]) for (const x of [0, 50, 100]) h += `<span class="rg" style="left:${x}%;top:${y}%"></span>`;
+    for (const [x, y] of [[0, 0], [50, 50], [100, 100]]) h += `<span class="pn2" style="left:${x}%;top:${y}%"></span>`;
+    ob.insertAdjacentHTML('beforeend', h);
+  }
+  if (reduce) { ob.querySelector('.pn2').style.opacity = 1; $$('#tm4 .bars i').forEach(i => { i.style.transform = 'scaleX(.9)'; }); return; }
+  if (specs.length) return;
+  // 1 · linear vs ease-out, same duration
+  const [g, b] = $$('#tm1 .ball');
+  specs.push(play(g, hold('translateX(0)', 'translateX(80cqw)', 'linear'), { duration: 2600, iterations: Infinity }));
+  specs.push(play(b, hold('translateX(0)', 'translateX(80cqw)', EO), { duration: 2600, iterations: Infinity }));
+  // 2 · middle square scales, neighbours and layout box stay put
+  specs.push(play($('#tm2 .sqr.b i'), hold('scale(1)', 'scale(1.35)', EO, .25, .55, .8), { duration: 2400, iterations: Infinity }));
+  // 3 · scale and rotate around a pin that moves: top left, center, bottom right
+  const O = ['0% 0%', '50% 50%', '100% 100%'], T = 6.6, kf = [];
+  O.forEach((o, k) => {
+    const s = k * 2.2;
+    kf.push({ offset: s / T, transform: 'none', transformOrigin: o });
+    kf.push({ offset: (s + .3) / T, transform: 'none', transformOrigin: o, easing: EIO2 });
+    kf.push({ offset: (s + 1.0) / T, transform: 'scale(.55) rotate(-12deg)', transformOrigin: o });
+    kf.push({ offset: (s + 1.3) / T, transform: 'scale(.55) rotate(-12deg)', transformOrigin: o, easing: EIO2 });
+    kf.push({ offset: (s + 2.0) / T, transform: 'none', transformOrigin: o });
+  });
+  kf.push({ offset: 1, transform: 'none', transformOrigin: O[0] });
+  specs.push(play($('#tm3 .sq2'), kf, { duration: T * 1000, iterations: Infinity }));
+  $$('#tm3 .pn2').forEach((p, k) => {
+    const st = 'steps(1, end)', a = k * 2.2 / T, z = (k + 1) * 2.2 / T;
+    const frames = k === 0
+      ? [{ offset: 0, opacity: 1, easing: st }, { offset: z, opacity: 0, easing: st }, { offset: 1, opacity: 1 }]
+      : [{ offset: 0, opacity: 0, easing: st }, { offset: a, opacity: 1, easing: st }, { offset: Math.min(z, 1), opacity: k === 2 ? 1 : 0, easing: st }, { offset: 1, opacity: k === 2 ? 1 : 0 }];
+    specs.push(play(p, frames, { duration: T * 1000, iterations: Infinity }));
+  });
+  // 4 · 300ms ease and 500ms drawer curve reach 90% together (slowed to 4x so the tick is readable)
+  [[300, 'ease'], [500, EDR]].forEach(([ms, e], i) => {
+    const T4 = 3800;
+    specs.push(play($$('#tm4 .bars i')[i], [{ transform: 'scaleX(0)', easing: e }, { transform: 'scaleX(1)', offset: ms * 4 / T4 }, { transform: 'scaleX(1)', offset: .8, easing: EO }, { transform: 'scaleX(0)', offset: .88 }, { transform: 'scaleX(0)' }], { duration: T4, iterations: Infinity }));
+  });
+  // 5 · the copied radius stays underneath and the subtracted one fades in over it, so the corner gap settles, then swells
+  const T5 = 2800, fade = (a, b) => [{ opacity: a }, { opacity: a, offset: 1200 / T5, easing: 'ease' }, { opacity: b, offset: 1400 / T5 }, { opacity: b, offset: 2600 / T5, easing: 'ease' }, { opacity: a }];
+  $$('#tm5 .s').forEach(e => specs.push(play(e, fade(0, 1), { duration: T5, iterations: Infinity })));
+  $$('#tm5 b.c').forEach(e => specs.push(play(e, fade(1, 0), { duration: T5, iterations: Infinity })));
+}
+// pause tile loops while they're off-screen
+const tileObs = new IntersectionObserver(es => es.forEach(e => e.target.getAnimations({ subtree: true }).forEach(a => e.isIntersecting ? a.play() : a.pause())));
+$$('.media').forEach(m => tileObs.observe(m));
+
+/* ---------- 1. curve editor ---------- */
+const P = { x1: .23, y1: 1, x2: .32, y2: 1 };
+const presets = [
+  ['Strong ease-out', .23, 1, .32, 1],
+  ['ease', .25, .1, .25, 1],
+  ['ease-in', .42, 0, 1, 1],
+  ['ease-out', 0, 0, .58, 1],
+  ['ease-in-out', .42, 0, .58, 1],
+  ['Strong ease-in-out', .77, 0, .175, 1],
+  ['Drawer', .32, .72, 0, 1],
+  ['Overshoot', .34, 1.56, .64, 1],
+  ['linear', 0, 0, 1, 1]
+];
+const U = 240, sxy = (x, y) => [x * U, (1 - y) * U];
+const f2 = v => String(Math.round(v * 100) / 100);
+function drawCurve() {
+  const [ax, ay] = sxy(P.x1, P.y1), [bx, by] = sxy(P.x2, P.y2);
+  $('#cpath').setAttribute('d', `M0 ${U} C${ax} ${ay} ${bx} ${by} ${U} 0`);
+  $('#l1').setAttribute('x1', 0); $('#l1').setAttribute('y1', U); $('#l1').setAttribute('x2', ax); $('#l1').setAttribute('y2', ay);
+  $('#l2').setAttribute('x1', U); $('#l2').setAttribute('y1', 0); $('#l2').setAttribute('x2', bx); $('#l2').setAttribute('y2', by);
+  $('#h1').setAttribute('transform', `translate(${ax} ${ay})`);
+  $('#h2').setAttribute('transform', `translate(${bx} ${by})`);
+  $('#h1').setAttribute('aria-valuetext', `${f2(P.x1)}, ${f2(P.y1)}`);
+  $('#h2').setAttribute('aria-valuetext', `${f2(P.x2)}, ${f2(P.y2)}`);
+  $('#cbv').textContent = `cubic-bezier(${f2(P.x1)}, ${f2(P.y1)}, ${f2(P.x2)}, ${f2(P.y2)})`;
+  ease = bezier(P.x1, P.y1, P.x2, P.y2);
+  $$('#chips button').forEach((b, i) => { const p = presets[i]; b.setAttribute('aria-pressed', String(p[1] === P.x1 && p[2] === P.y1 && p[3] === P.x2 && p[4] === P.y2)); });
+}
+let ease = bezier(P.x1, P.y1, P.x2, P.y2);
+const ZHP = { 'Strong ease-out': '强 ease-out', 'Strong ease-in-out': '强 ease-in-out', Drawer: '抽屉', Overshoot: '回弹' };
+$('#chips').innerHTML = presets.map(p => `<button type="button" aria-pressed="false" data-zh="${ZHP[p[0]] || p[0]}">${p[0]}</button>`).join('');
+$$('#chips button').forEach((b, i) => b.addEventListener('click', () => { [, P.x1, P.y1, P.x2, P.y2] = presets[i]; drawCurve(); cbStart = performance.now(); }));
+const svg = $('#curve');
+const cl = (v, a, b) => Math.min(b, Math.max(a, v));
+function toUnit(e) {
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+  return [cl(q.x / U, 0, 1), cl(1 - q.y / U, -.6, 1.7)];
+}
+[['#h1', 'x1', 'y1'], ['#h2', 'x2', 'y2']].forEach(([id, kx, ky]) => {
+  const h = $(id);
+  h.addEventListener('pointerdown', e => { h.setPointerCapture(e.pointerId); h.dataset.drag = '1'; });
+  h.addEventListener('pointermove', e => { if (!h.dataset.drag) return; const [x, y] = toUnit(e); P[kx] = Math.round(x * 100) / 100; P[ky] = Math.round(y * 100) / 100; drawCurve(); });
+  const end = () => { delete h.dataset.drag; };
+  h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  h.addEventListener('keydown', e => {
+    const d = e.shiftKey ? .1 : .01;
+    if (e.key === 'ArrowLeft') P[kx] = cl(P[kx] - d, 0, 1); else if (e.key === 'ArrowRight') P[kx] = cl(P[kx] + d, 0, 1);
+    else if (e.key === 'ArrowUp') P[ky] = cl(P[ky] + d, -.6, 1.7); else if (e.key === 'ArrowDown') P[ky] = cl(P[ky] - d, -.6, 1.7);
+    else return;
+    e.preventDefault(); P[kx] = Math.round(P[kx] * 100) / 100; P[ky] = Math.round(P[ky] * 100) / 100; drawCurve();
+  });
+});
+drawCurve();
+let cbRaf = 0, cbStart = 0;
+function cbTick(now) {
+  const run = 1000 * slow, hold = 600 * slow, cyc = 2 * (run + hold);
+  let k = (now - cbStart) % cyc, t, back = false;
+  if (k < run) t = k / run; else if (k < run + hold) t = 1; else if (k < 2 * run + hold) { t = (k - run - hold) / run; back = true; } else { t = 1; back = true; }
+  const v = ease(t), lin = t;
+  const tr = $('#dr').parentElement, w = tr.clientWidth - 24;
+  const pos = back ? 1 - v : v, lpos = back ? 1 - lin : lin;
+  $('#dr').style.transform = `translateX(${pos * w}px)`;
+  $('#dg').style.transform = `translateX(${lpos * w}px)`;
+  const [mx, my] = sxy(t, v);
+  $('#mk').setAttribute('cx', mx); $('#mk').setAttribute('cy', my);
+  cbRaf = requestAnimationFrame(cbTick);
+}
+function cbPlay() { cancelAnimationFrame(cbRaf); cbStart = performance.now(); if (reduce) { const [mx, my] = sxy(1, 1); $('#mk').setAttribute('cx', mx); $('#mk').setAttribute('cy', my); return; } cbRaf = requestAnimationFrame(cbTick); }
+$('#curve').addEventListener('pointerup', () => { if (reduce) cbOnce(); });
+function cbOnce() { /* reduced motion: one pass on demand */ cbStart = performance.now(); const stop = performance.now() + 1000 * slow; const f = n => { cbTick(n); cancelAnimationFrame(cbRaf); if (n < stop) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+
+/* ---------- comparisons ---------- */
+const enterUp = [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }];
+const cmp = {
+  ease: { sel: '.panel', kf: [enterUp, enterUp], ease: ['ease', EO], dur: 300, out: 220 },
+  size: { sel: '.card.mid', kf: [[{ width: '72px', height: '72px' }, { width: '96px', height: '96px' }], [{ transform: 'scale(1)' }, { transform: 'scale(1.3333)' }]], ease: [EO, EO], dur: 300, out: 240 },
+  origin: { sel: '.menu', kf: [[{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none' }], [{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none' }]], ease: [EO, EO], dur: 260, out: 200 }
+};
+function cmpOnce(name, open, instant) {
+  const c = cmp[name];
+  $$(`[data-cmp="${name}"] .pane`).forEach((pane, i) => {
+    const el = $(c.sel, pane);
+    const kf = open ? c.kf[i] : [...c.kf[i]].reverse();
+    play(el, kf, { duration: instant ? 0 : open ? c.dur : c.out, easing: c.ease[i], fill: 'both' });
+  });
+}
+function cmpLoop(name) {
+  cmpOnce(name, false, true);
+  if (reduce) { later(() => cmpOnce(name, true), 300); return; }
+  const cycle = () => { later(() => cmpOnce(name, true), 400); later(() => cmpOnce(name, false), 1700); later(cycle, 2600); };
+  cycle();
+}
+$$('[data-replay]').forEach(b => b.addEventListener('click', () => { clearTimers(); cmpLoop(b.dataset.replay); }));
+
+/* ---------- 2. busy thread ---------- */
+let laneAnims = [];
+function startLanes() {
+  laneAnims.forEach(a => a.cancel());
+  const w = $('#roadA').clientWidth - 40;
+  const o = { duration: 1400, iterations: Infinity, direction: 'alternate', easing: EIO };
+  if (reduce) return;
+  laneAnims = [play($('#bA'), [{ left: '0px' }, { left: w + 'px' }], o), play($('#bB'), [{ transform: 'translateX(0)' }, { transform: `translateX(${w}px)` }], o)];
+}
+const roadObs = new ResizeObserver(() => { if (!$('[data-view="transform"]').hidden) startLanes(); });
+roadObs.observe($('#roadA'));
+$('#busy').addEventListener('click', () => {
+  const b = $('#busy'); b.style.width = b.offsetWidth + 'px'; // hold the width so the short label doesn't shrink the button
+  b.disabled = true; b.textContent = T('busy');
+  requestAnimationFrame(() => setTimeout(() => {
+    const end = performance.now() + 2000;
+    const chunk = () => {
+      if (performance.now() > end) { b.disabled = false; b.textContent = T('busyBtn'); b.style.width = ''; return; }
+      const stop = performance.now() + 220; while (performance.now() < stop) {}
+      setTimeout(chunk, 30);
+    };
+    chunk();
+  }, 30));
+});
+
+/* ---------- 3. anchor pins ---------- */
+const pins = [['top left', 0, 0], ['top', 50, 0], ['top right', 100, 0], ['left', 0, 50], ['center', 50, 50], ['right', 100, 50], ['bottom left', 0, 100], ['bottom', 50, 100], ['bottom right', 100, 100]];
+$('#pinbox').insertAdjacentHTML('beforeend', pins.map(p => `<button class="pin" type="button" aria-label="Pin at ${p[0]}" aria-pressed="${p[0] === 'top left'}" style="left:${p[1]}%;top:${p[2]}%"></button>`).join(''));
+let sqAnim = null;
+function setPin(i, tapped) {
+  const [name, x, y] = pins[i];
+  $('#sq').style.transformOrigin = `${x}% ${y}%`;
+  $('#ovv').textContent = `transform-origin: ${name};`;
+  $$('#pinbox .pin').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  if (reduce && tapped) { play($('#sq'), [{ transform: 'none' }, { transform: 'scale(.55) rotate(-12deg)' }, { transform: 'none' }], { duration: 1600, easing: EIO }); }
+}
+$$('#pinbox .pin').forEach((b, i) => b.addEventListener('click', () => setPin(i, true)));
+function startSq() {
+  if (sqAnim || reduce) return;
+  sqAnim = play($('#sq'), [{ transform: 'none', easing: EIO }, { transform: 'scale(.55) rotate(-12deg)', offset: .42 }, { transform: 'scale(.55) rotate(-12deg)', offset: .54, easing: EIO }, { transform: 'none', offset: .96 }, { transform: 'none' }], { duration: 2600, iterations: Infinity });
+}
+setPin(0);
+
+/* ---------- 4. felt time ---------- */
+const D = { ms: 500, i: 0, right: false };
+const dCurves = ['Drawer', 'Strong ease-out', 'ease', 'ease-in', 'linear'].map(n => {
+  const [, ...p] = presets.find(q => q[0] === n);
+  return { n, f: bezier(...p), css: /^[a-z]/.test(n) ? n : `cubic-bezier(${p.join(', ')})` };
+});
+// "arrived" = 90% of the distance covered
+function arrives(f, ms) { let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (f(m) < .9) lo = m; else hi = m; } return Math.round(hi * ms); }
+$('#dchips').innerHTML = dCurves.map(c => `<button type="button" aria-pressed="false" data-zh="${ZHP[c.n] || c.n}">${c.n}</button>`).join('');
+function drawDur() {
+  const c = dCurves[D.i], at = arrives(c.f, D.ms);
+  $('#dout').textContent = $('#dstop').textContent = `${D.ms}ms`;
+  $('#darr').textContent = `${at}ms`;
+  $('#dms').setAttribute('aria-valuetext', `${D.ms}ms, 90% at ${at}ms`);
+  $('#drun').style.width = `${D.ms / 8}%`; // the full bar is 800ms
+  $('#dblue').style.width = `${at / D.ms * 100}%`;
+  $('#dv').textContent = `transition: transform ${D.ms}ms ${c.css};`;
+  $$('#dchips button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === D.i)));
+}
+let dAnims = [], dWait = 0;
+// Each run goes to the other end, starting from wherever the block is now, so nothing ever jumps back to the start.
+function durGo() {
+  clearTimeout(dWait);
+  const car = $('#dcar'), head = $('#dhead'), w = car.offsetWidth;
+  if (!w) return;
+  const from = new DOMMatrix(getComputedStyle(car).transform).m41 / w * 100;
+  D.right = !D.right;
+  const to = `translateX(${D.right ? 100 : 0}%)`;
+  dAnims.forEach(a => a.cancel());
+  car.style.transform = to;
+  dAnims = [
+    play(car, [{ transform: `translateX(${from}%)` }, { transform: to }], { duration: D.ms, easing: dCurves[D.i].css }),
+    // the clock hand runs at an even speed: through the blue while the block travels, through the grey while it lands
+    play(head, [{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }], { duration: D.ms, fill: 'both' }),
+    play(head, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: D.ms, fill: 'both' }),
+  ];
+}
+$('#dms').addEventListener('input', e => { D.ms = +e.target.value; drawDur(); clearTimeout(dWait); if (!reduce) dWait = setTimeout(durGo, 180); });
+$$('#dchips button').forEach((b, i) => b.addEventListener('click', () => { D.i = i; drawDur(); if (!reduce) durGo(); }));
+$('#dgo').addEventListener('click', durGo);
+D.ms = +$('#dms').value; // a reload can restore the slider
+drawDur();
+// The pair opens by itself once, the first time it scrolls into view. After that the button is in charge.
+let dSeen = false;
+function setDrawers(open) { [$('#dopen'), ...$$('#dpair .dwr')].forEach(x => x.toggleAttribute('data-open', open)); }
+$('#dopen').addEventListener('click', () => { dSeen = true; setDrawers(!$('#dopen').hasAttribute('data-open')); });
+new IntersectionObserver(([e]) => {
+  if ($('[data-view="duration"]').hidden) { dSeen = false; setDrawers(false); return; }
+  if (e.isIntersecting && !dSeen && !reduce) later(() => { if (!dSeen) { dSeen = true; setDrawers(true); } }, 400);
+}, { threshold: .6 }).observe($('#dpair'));
+
+/* ---------- 5. nested corner ---------- */
+// R: card radius, p: padding, m: how the inner corner is chosen, r: the inner radius being drawn. All in real px.
+const N = { R: 24, p: 8, m: 0, r: 16 }, NW = 116, NH = 92; // the drawing is the top-left 116 × 92px of a card
+const nModes = [
+  ['Subtract', '相减', () => Math.max(0, N.R - N.p)],
+  ['Same number', '照抄', () => N.R],
+  ['Square', '直角', () => 0],
+];
+const nestEase = bezier(.77, 0, .175, 1);
+let nZoom = 4, nRaf = 0;
+// Text the script changes. Both languages are stored on the element, so the EN / 中文 switch keeps working.
+function say(el, en, zh) {
+  if (el.dataset.en === en) return;
+  el.dataset.en = en; el.dataset.zh = zh;
+  el.textContent = document.documentElement.lang === 'zh-CN' ? zh : en;
+}
+function nestNote(r) {
+  if (cornerGap(r) < -.05) return ['The inner corner pokes out past the card.', '里面的角戳到卡片外面了。'];
+  if (N.p > 24) return ['Far enough apart to choose separately.', '离得够远，各自选圆角就好。'];
+  if (!N.p) return ['No padding, so nothing to subtract.', '没有内边距，不用减。'];
+  if (r === N.R - N.p) return ['One center, one even gap.', '圆心重合，间距处处一样。'];
+  if (!r && N.p > N.R) return ['Nothing left to subtract.', '已经减到 0 了。'];
+  return r ? ['Two centers, so the gap swells at the corner.', '圆心有两个，拐角处的间距变宽了。'] : ['The gap pinches at the corner.', '拐角处的间距变窄了。'];
+}
+// Measured along the 45° diagonal, where the two curves are furthest from the sides.
+const cornerGap = r => N.p * Math.SQRT2 + (r - N.R) * (Math.SQRT2 - 1);
+const cornerPath = (at, r) => `M${at} ${NH}V${at + r}A${r} ${r} 0 0 1 ${at + r} ${at}H${NW}V${NH}Z`;
+function drawNest() {
+  const { R, p, r } = N, g = cornerGap(r), c = p + r, k = 1 - Math.SQRT1_2;
+  const set = (id, o) => { for (const a in o) $(id).setAttribute(a, o[a]); };
+  set('#nout', { d: cornerPath(0, R) });
+  set('#nin', { d: cornerPath(p, r) });
+  // both gaps: along the diagonal, and across the straight side near the bottom
+  set('#ngap', { d: (g > 0 ? `M${R * k} ${R * k}L${p + r * k} ${p + r * k}` : '') + `M0 ${NH - 8}H${p}` });
+  // the card's circle skips the quarter that lies on the card's own edge
+  set('#nco', { d: R ? `M${R} 0A${R} ${R} 0 1 1 0 ${R}` : '' });
+  set('#nci', { cx: c, cy: c, r });
+  // a corner with no radius has no circle and no center
+  set('#ndo', { cx: R, cy: R, r: R ? 7 / nZoom : 0 });
+  set('#ndi', { cx: c, cy: c, r: r ? 3.5 / nZoom : 0 });
+  const px = v => `${Math.round(Math.max(0, v) * 10) / 10}px`;
+  $('#nr').textContent = `${Math.round(r)}px`; $('#ns').textContent = px(p); $('#ng').textContent = px(g);
+  $('#nRo').textContent = `${R}px`; $('#nPo').textContent = `${p}px`;
+  $('#nR').setAttribute('aria-valuetext', `${R}px`); $('#nP').setAttribute('aria-valuetext', `${p}px`);
+  $('#nv').textContent = `border-radius: ${[`calc(${R}px - ${p}px)`, `${R}px`, '0'][N.m]};`;
+  say($('#nnote'), ...nestNote(nModes[N.m][2]()));
+  $$('#nchips button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === N.m)));
+}
+// Sliders set the corner directly. A chip slides it there (300ms), so you can watch the two centers meet or part.
+function nestTo(r, slide) {
+  cancelAnimationFrame(nRaf);
+  const from = N.r, t0 = performance.now();
+  const step = now => {
+    const t = slide && !reduce ? (now - t0) / (300 * slow) : 1;
+    N.r = t < 1 ? from + (r - from) * nestEase(t) : r;
+    drawNest();
+    if (t < 1) nRaf = requestAnimationFrame(step);
+  };
+  step(t0);
+}
+$('#nchips').innerHTML = nModes.map(m => `<button type="button" aria-pressed="false" data-zh="${m[1]}">${m[0]}</button>`).join('');
+$$('#nchips button').forEach((b, i) => b.addEventListener('click', () => { N.m = i; nestTo(nModes[i][2](), true); }));
+[['#nR', 'R'], ['#nP', 'p']].forEach(([id, key]) => {
+  const read = () => { N[key] = +$(id).value; nestTo(nModes[N.m][2]()); };
+  $(id).addEventListener('input', read);
+  read(); // a reload can restore the sliders
+});
+// Zoom in half steps, so the label under the drawing is always exactly right.
+new ResizeObserver(([e]) => {
+  if (!e.contentRect.width) return;
+  nZoom = Math.min(4, Math.floor(e.contentRect.width / NW * 2) / 2);
+  $('#nsvg').style.width = `${NW * nZoom}px`;
+  say($('#nzoom'), `Zoomed ${nZoom}×`, `放大 ${nZoom} 倍`);
+  drawNest();
+}).observe($('#npic'));
+
+/* ---------- copy ---------- */
+// Each button holds both labels stacked in one cell; [data-done] cross-fades between them (CSS), so a second click mid-fade just retargets.
+$$('.copy').forEach(b => {
+  b.removeAttribute('data-zh');
+  b.innerHTML = '<span class="a" data-zh="复制">Copy</span><span class="b" aria-hidden="true" data-en="Copied" data-zh="已复制">Copied</span>';
+  let t;
+  b.addEventListener('click', async () => {
+    const src = b.dataset.copy ? $(b.dataset.copy) : (b.parentElement.querySelector('pre code, p'));
+    let k = 'copied';
+    try { await navigator.clipboard.writeText(src.textContent); }
+    catch { const r = document.createRange(); r.selectNodeContents(src); const s = getSelection(); s.removeAllRanges(); s.addRange(r); k = 'selected'; }
+    b.lastChild.textContent = $('#live').textContent = T(k);
+    b.dataset.done = '';
+    clearTimeout(t); t = setTimeout(() => {
+      delete b.dataset.done; $('#live').textContent = '';
+      t = setTimeout(() => { b.lastChild.textContent = T('copied'); }, 250); // once it has faded out, put the usual label back
+    }, 1400);
+  });
+});
+
+/* ---------- code blocks ---------- */
+// a block that scrolls sideways has to be reachable by keyboard; one that fits shouldn't be an extra tab stop
+const preObs = new ResizeObserver(es => es.forEach(({ target: p }) => { if (p.scrollWidth > p.clientWidth) p.tabIndex = 0; else p.removeAttribute('tabindex'); }));
+$$('.code pre').forEach(p => preObs.observe(p));
+
+/* ---------- slow motion ---------- */
+$('#slow').addEventListener('click', () => {
+  slow = slow === 1 ? 4 : 1;
+  $('#slow').setAttribute('aria-pressed', String(slow === 4));
+  document.documentElement.style.setProperty('--slow', slow);
+  document.getAnimations().forEach(a => { a.playbackRate = 1 / slow; });
+  const v = current(); clearTimers(); if (v !== 'home') enter(v);
+});
+
+// ---------- header: living logo ----------
+function setHome(isHome) {
+  $('#hdrs').hidden = !isHome;
+}
+const amp = $('#amp'), hB = $('.hB');
+let ampAnim = null;
+const AMP = {
+  'cubic-bezier': ['50% 50%', hold('translateY(0)', 'translateY(-.2em)', EO, .3, .5, .8)],
+  transform: ['50% 50%', hold('scale(1)', 'scale(1.3)', EO, .25, .55, .8)],
+  'transform-origin': ['12% 18%', hold('none', 'scale(.6) rotate(-14deg)', EIO2, .35, .5, .85)],
+  // the lesson's own times on a 2600ms loop: 500ms in, 350ms out, same steep curve
+  duration: ['50% 50%', hold('scale(1) rotate(0deg)', 'scale(.84) rotate(-20deg)', EDR, 500 / 2600, .55, .55 + 350 / 2600)],
+  // shrinks around its own middle: before and after share one center
+  'border-radius': ['50% 50%', hold('scale(1)', 'scale(.68)', EIO2, .35, .5, .85)],
+};
+function ampPlay(m) {
+  ampAnim?.cancel();
+  const [o, kf] = AMP[m];
+  amp.style.transformOrigin = o;
+  hB.classList.toggle('origin', m === 'transform-origin');
+  ampAnim = reduce ? null : play(amp, kf, { duration: 2600, iterations: Infinity });
+}
+// dropdown (listbox) that scales in from the edge it opens from
+const ddb = $('#ddb'), ddl = $('#ddl'), ops = $$('#ddl li');
+let ddOpen = false, act = 4;
+function mark() { ops.forEach((o, i) => o.classList.toggle('act', i === act)); ddl.setAttribute('aria-activedescendant', ops[act].id); }
+// The motion is the .ddl / .ddl[data-open] transition in CSS; visibility keeps the closed list out of the tab order and the accessibility tree.
+function ddShow() {
+  ddOpen = true; ddl.dataset.open = ''; ddb.setAttribute('aria-expanded', 'true');
+  act = Math.max(0, ops.findIndex(o => o.getAttribute('aria-selected') === 'true')); mark(); ddl.focus();
+}
+function ddHide(focusBtn) {
+  if (!ddOpen) return;
+  ddOpen = false; delete ddl.dataset.open; ddb.setAttribute('aria-expanded', 'false');
+  if (focusBtn) ddb.focus();
+}
+function choose(i) {
+  ops.forEach((o, j) => o.setAttribute('aria-selected', String(j === i)));
+  $('#ddv').textContent = ops[i].querySelector('code').textContent;
+  ampPlay(ops[i].dataset.m);
+  ddHide(true);
+}
+ddb.addEventListener('click', () => (ddOpen ? ddHide() : ddShow()));
+ddb.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); ddShow(); } });
+ddl.addEventListener('keydown', e => {
+  if (e.key === 'Tab') { ddHide(); return; }
+  if (e.key === 'ArrowDown') { act = Math.min(ops.length - 1, act + 1); mark(); }
+  else if (e.key === 'ArrowUp') { act = Math.max(0, act - 1); mark(); }
+  else if (e.key === 'Home') { act = 0; mark(); }
+  else if (e.key === 'End') { act = ops.length - 1; mark(); }
+  else if (e.key === 'Enter' || e.key === ' ') choose(act);
+  else if (e.key === 'Escape') ddHide(true);
+  else return;
+  e.preventDefault();
+});
+ops.forEach((o, i) => { o.addEventListener('click', () => choose(i)); o.addEventListener('pointermove', () => { if (act !== i) { act = i; mark(); } }); });
+document.addEventListener('pointerdown', e => { if (ddOpen && !e.target.closest('.dd2')) ddHide(); });
+ampPlay('border-radius');
+
+// ---------- language ----------
+let lang = 'en';
+const STR = {
+  en: { copy: 'Copy', copied: 'Copied', selected: 'Selected', busy: 'Busy…', busyBtn: 'Make the browser busy for 2 seconds' },
+  zh: { copy: '复制', copied: '已复制', selected: '已选中', busy: '正忙…', busyBtn: '让浏览器忙 2 秒' },
+};
+const T = k => STR[lang][k];
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  $$('[data-zh]').forEach(el => {
+    if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+    el.innerHTML = l === 'zh' ? el.dataset.zh : el.dataset.en;
+  });
+  $$('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  $('#lang').dataset.on = l; // moves the thumb
+  try { localStorage.setItem('pp-lang', l); } catch {}
+}
+$$('#lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+// a saved language is restored with the thumb already in place, not sliding over on load
+try { if (localStorage.getItem('pp-lang') === 'zh') { const g = $('#lang'); g.classList.add('still'); setLang('zh'); g.offsetWidth; g.classList.remove('still'); } } catch {}
+
+
+/* ---------- card hover glow ---------- */
+// One lap from the top-left corner in 1200ms, then a lap every 5s for as long as the pointer (or keyboard focus) stays.
+const GLOW = { first: 1200, loop: 5000, kick: 4 };
+const glows = $$('a.tile').map(a => {
+  const g = document.createElement('span'); g.className = 'glow'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = '<i></i>';
+  a.before(g); // before the link, so it paints behind the card
+  return { a, g, i: g.firstChild, spin: null, t: 0 };
+});
+// Even speed along the edge. A disc turning at a constant rate sweeps the edge unevenly: on a square the lit point
+// travels twice as fast at a corner as at the middle of a side. So we walk the card's rounded outline at a constant
+// distance per second and look up the disc angle that points at each spot.
+// Returns angleAt(f): f = laps travelled clockwise from the middle of the top-left corner; degrees, 0 = straight up.
+function outline(w, h, r) {
+  const a = w / 2, b = h / 2; r = Math.max(0, Math.min(r, a, b));
+  const q = Math.PI * r / 2, ew = w - 2 * r, eh = h - 2 * r, P = 4 * q + 2 * ew + 2 * eh;
+  const arc = (cx, cy, from) => t => { const p = (from + 90 * t) * Math.PI / 180; return [cx + r * Math.cos(p), cy + r * Math.sin(p)]; };
+  const segs = [ // clockwise from the left end of the top-left corner: [length, t 0..1 => [x, y] from the centre]
+    [q, arc(-a + r, -b + r, 180)], [ew, t => [-a + r + ew * t, -b]],
+    [q, arc(a - r, -b + r, 270)], [eh, t => [a, -b + r + eh * t]],
+    [q, arc(a - r, b - r, 0)], [ew, t => [a - r - ew * t, b]],
+    [q, arc(-a + r, b - r, 90)], [eh, t => [-a, b - r - eh * t]],
+  ];
+  const pointAt = d => { d = ((d % P) + P) % P; for (const [len, fn] of segs) { if (len > 0 && d <= len) return fn(d / len); d -= len; } return [-a, -b]; };
+  const N = 1440, tab = []; // fine enough that each small corner arc gets ~25 samples
+  for (let k = 0; k <= N; k++) { const [x, y] = pointAt(q / 2 + P * k / N); let t = Math.atan2(x, -y) * 180 / Math.PI; while (k && t < tab[k - 1] - 180) t += 360; tab.push(t); }
+  return f => { const n = Math.floor(f), x = (f - n) * N, i = Math.min(N - 1, Math.floor(x)); return tab[i] + (tab[i + 1] - tab[i]) * (x - i) + 360 * n; };
+}
+function glowSpin(o) { // start from the corner
+  o.spin?.forEach(a => a.cancel());
+  const w = o.g.offsetWidth, h = o.g.offsetHeight, d = Math.hypot(w, h) + 40; // the disc always covers the whole card
+  Object.assign(o.i.style, { width: d + 'px', height: d + 'px', margin: `${-d / 2}px 0 0 ${-d / 2}px` });
+  const angleAt = outline(w, h, parseFloat(getComputedStyle(o.g).borderTopLeftRadius) || 0), at = f => ({ transform: `rotate(${angleAt(f)}deg)` });
+  if (reduce) { o.i.style.transform = at(0).transform; o.spin = null; return; } // reduced motion: the arc rests at the corner and only fades
+  // First lap: an ease-out that lands on the loop's speed instead of on zero. An ordinary ease-out coasts to a stop,
+  // so the glow would sit still at the corner and then lurch into the loop. Here the speed only ever falls and ends
+  // at exactly loop speed (s = loop speed as a share of the first lap's average speed), so the hand-off has no seam.
+  const s = Math.min(1, GLOW.first / GLOW.loop), ease = u => s * u + (1 - s) * (1 - (1 - u) ** GLOW.kick);
+  const lap = Array.from({ length: 121 }, (_, k) => at(ease(k / 120))), loop = Array.from({ length: 481 }, (_, k) => at(k / 480));
+  o.spin = [play(o.i, lap, { duration: GLOW.first, fill: 'both' }), play(o.i, loop, { duration: GLOW.loop, iterations: Infinity, delay: GLOW.first })];
+}
+function glowOn(o) { clearTimeout(o.t); if (!o.spin) glowSpin(o); o.g.classList.add('on'); } // coming back mid fade-out keeps the current angle
+function glowOff(o, now) {
+  if (!now && (o.a.matches(':hover') || o.a.matches(':focus-visible'))) return;
+  o.g.classList.remove('on'); clearTimeout(o.t);
+  const stop = () => { o.spin?.forEach(a => a.cancel()); o.spin = null; };
+  if (now) stop(); else o.t = setTimeout(stop, 280); // keep turning until the 200ms fade has finished
+}
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+glows.forEach(o => {
+  o.a.addEventListener('pointerenter', e => { if (finePointer.matches && e.pointerType !== 'touch') glowOn(o); });
+  o.a.addEventListener('pointerleave', () => glowOff(o));
+  o.a.addEventListener('focus', () => { if (o.a.matches(':focus-visible')) glowOn(o); });
+  o.a.addEventListener('blur', () => glowOff(o));
+});
+addEventListener('resize', () => glows.forEach(o => { if (o.spin) glowSpin(o); }));
+
+/* ---------- routing ---------- */
+const views = ['cubic-bezier', 'transform', 'transform-origin', 'duration', 'border-radius'];
+const current = () => { const h = location.hash.slice(1); return views.includes(h) ? h : 'home'; };
+const names = { 'cubic-bezier': 'cubic-bezier()', transform: 'transform', 'transform-origin': 'transform-origin', duration: 'duration', 'border-radius': 'border-radius' };
+function enter(v) {
+  cancelAnimationFrame(cbRaf);
+  if (v === 'cubic-bezier') { cbPlay(); cmpLoop('ease'); }
+  if (v === 'transform') { startLanes(); cmpLoop('size'); }
+  if (v === 'transform-origin') { startSq(); cmpLoop('origin'); }
+  if (v === 'duration' && !reduce) later(durGo, 500);
+  if (v === 'home') startSpecs();
+}
+let booted = false;
+function route() {
+  const v = current();
+  const swap = () => {
+    $$('[data-view]').forEach(m => { m.hidden = m.dataset.view !== v; });
+    setHome(v === 'home');
+    document.title = v === 'home' ? 'Pixel & Prop' : `${names[v]} · Pixel & Prop`;
+    clearTimers();
+    glows.forEach(o => glowOff(o, true)); // a card that was clicked is now hidden and never gets pointerleave
+    enter(v);
+    window.scrollTo(0, 0);
+  };
+  // after first load, pages cross-fade (200ms, opacity only) instead of cutting
+  // (if the browser skips the fade, e.g. on resize, swap still runs; the rejection is only noise)
+  if (booted && document.startViewTransition) document.startViewTransition(swap).ready.catch(() => {}); else swap();
+  booted = true;
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+
+<script>
+/* Added for the portfolio: hide everything but the demo asked for, and talk to the page it is on. */
+{
+  const WHAT = { menus: '[data-cmp=origin]', tiles: '.grid', logo: '#hdr h1' };
+  const solo = document.documentElement.dataset.solo, one = WHAT[solo] && document.querySelector(WHAT[solo]);
+  if (one) {
+    one.dataset.one = '';
+    for (let el = one; el !== document.body; el = el.parentElement) {
+      if (el !== one) el.dataset.way = '';
+      for (const s of el.parentElement.children) if (s !== el && !/^(SCRIPT|STYLE)$/.test(s.tagName)) s.dataset.off = '';
+    }
+    const say = (m) => parent.postMessage({ pp: solo, ...m }, '*');
+    if (solo !== 'logo') new ResizeObserver(() => say({ height: Math.ceil(one.getBoundingClientRect().bottom + parseFloat(getComputedStyle(document.body).paddingBottom)) })).observe(one);
+    addEventListener('message', (e) => {
+      const { term, slow } = e.data || {};
+      if (term) document.querySelector('#ddl [data-m="' + CSS.escape(term) + '"]')?.click();
+      if (slow !== undefined && String(slow) !== document.querySelector('#slow').getAttribute('aria-pressed')) document.querySelector('#slow').click();
+    });
+    /* a tile opens its lesson on the real site, not in this frame */
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a) { e.preventDefault(); e.stopPropagation(); open('https://pixelandprop.dev/terms/' + a.hash.slice(1), '_blank', 'noopener'); }
+    }, true);
+    (document.fonts?.ready ?? Promise.resolve()).then(() => say({ ready: true }));
+  }
+}
+</script>
+</body>
+</html>

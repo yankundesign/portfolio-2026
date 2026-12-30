@@ -472,6 +472,17 @@
     flex: none;
   }
 
+  .pairs .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5cqw 4cqw;
+  }
+
+  .pairs .slot {
+    width: auto;
+    min-width: 0;
+  }
+
   .caption {
     flex-direction: column;
     align-items: flex-start;

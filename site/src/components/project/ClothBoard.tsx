@@ -119,7 +119,7 @@ export default function ClothBoard({ board, eager = false, className, landing }:
     <RevealOnScroll as="figure" variant="set" threshold={0.12} shown={landing?.arriving} className={[styles.figure, className ?? ''].join(' ').trim()}>
       <div
         ref={frameRef}
-        className={[styles.board, tone !== 'cloth' ? styles[tone] : '', board.tall ? styles.tall : '', board.fill ? styles.filled : '', board.fit ? styles.fitted : '']
+        className={[styles.board, tone !== 'cloth' ? styles[tone] : '', board.tall ? styles.tall : '', board.pairs ? styles.pairs : '', board.fill ? styles.filled : '', board.fit ? styles.fitted : '']
           .filter(Boolean)
           .join(' ')}
         style={vars}

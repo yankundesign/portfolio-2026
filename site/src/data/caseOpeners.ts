@@ -2,6 +2,7 @@ import type { Board } from './notebookCase';
 import { header as workflows } from './controlHubAgenticNotebook';
 import { header as chai } from './chaiNotebook';
 import { header as ebb } from './ebbNotebook';
+import { header as pixelAndProp } from './pixelAndPropNotebook';
 import { header as fieldglass } from './sapFieldglassNotebook';
 
 /** The still a board opens on: the image, or a recording's poster. */
@@ -21,5 +22,6 @@ export const openingStill: Readonly<Record<string, string | null>> = {
   'control-hub-agentic': still(workflows.hero),
   chai: still(chai.hero),
   ebb: still(ebb.hero),
+  'pixel-and-prop': still(pixelAndProp.hero),
   'sap-fieldglass': still(fieldglass.hero),
 };

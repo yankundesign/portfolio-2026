@@ -25,9 +25,8 @@ import SpaceTuneMount from './components/shared/SpaceTuneMount'
  * between them; every other path renders through Routes as before.
  *
  * The playground is the one page that can lie over that place: opened from the
- * homepage's fourth line or the works page's sixth cover, it is a window that
- * grows out of what was clicked, and the page it came from stays mounted under
- * it. A direct visit to /playground (and a phone, and reduced motion) gets it
+ * homepage's fourth line, it is a window that grows out of the hand of cards
+ * under it, and the homepage stays mounted beneath. A direct visit to /playground (and a phone, and reduced motion) gets it
  * as an ordinary route.
  */
 const SITE = 'Yankun Wang'

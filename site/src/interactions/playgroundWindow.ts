@@ -1,12 +1,11 @@
 /**
  * PlaygroundWindow — what the playground opens from.
  *
- * The playground has two ways in: its cover on the works page, the sixth, and
- * the hand of cards under the homepage's fourth line. Opened from either, the
- * page lies over the page it came from, and its frame grows from the cover (or
- * the hand) to the window; closing sends it back. Each of the
- * two registers here while it is on the page, so the playground can ask where
- * it is now.
+ * The playground opens from the hand of cards under the homepage's fourth line.
+ * The page then lies over the homepage, and its frame grows from the hand to
+ * the window; closing sends it back. The hand registers here while it is on
+ * the page, so the playground can ask where it is now. (Until December 30, 2026
+ * it was also the works page's sixth cover, and opened from there.)
  *
  * One for the app, like plateCarry.
  */
@@ -14,7 +13,7 @@
 export interface Box { l: number; t: number; w: number; h: number }
 
 /** The page the playground lies over. */
-export type PlaygroundBase = '/' | '/works';
+export type PlaygroundBase = '/';
 
 export interface PlaygroundOpener {
   /** Where the window opens from and closes to, as it is now. */
@@ -39,7 +38,7 @@ class PlaygroundWindow {
   private armed = -Infinity;
   private pending: (() => void) | null = null;
 
-  /** The cover, or the hand, while it is on the page. Returns the way to take it away. */
+  /** The hand, while it is on the page. Returns the way to take it away. */
   register(base: PlaygroundBase, opener: PlaygroundOpener): () => void {
     this.openers[base] = opener;
     return () => { if (this.openers[base] === opener) delete this.openers[base]; };
@@ -60,7 +59,7 @@ class PlaygroundWindow {
   /** The page this history state lies over, if it was opened over one in this load of the app. */
   under(state: unknown): PlaygroundBase | null {
     const s = state as PlaygroundState | null;
-    return s?.over === this.session && (s.from === '/' || s.from === '/works') ? s.from : null;
+    return s?.over === this.session && s.from === '/' ? s.from : null;
   }
 
   /** Something to do once the page under the playground is the page again. */

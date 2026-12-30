@@ -1,14 +1,13 @@
 import { useEffect, useRef } from 'react';
 import type { Project } from '../../data/projects';
 import { plateCarry } from '../../interactions/plateCarry';
-import { playgroundWindow } from '../../interactions/playgroundWindow';
 import WorksList, { type WorksListProps } from './WorksList';
 import styles from './NotebookWorks.module.css';
 
 export type NotebookWorksProps = Required<Pick<WorksListProps, 'projects' | 'at' | 'onPoint' | 'onOpen'>>;
 
 /** A work pointed at may be opened next: have its case study's opening still ready. */
-const expect = (project: Project) => { if (!project.externalUrl && !project.path) plateCarry.expect(project.slug); };
+const expect = (project: Project) => { if (!project.externalUrl) plateCarry.expect(project.slug); };
 
 /**
  * NotebookWorks — what the open notebook shows: the works page.
@@ -18,10 +17,8 @@ const expect = (project: Project) => { if (!project.externalUrl && !project.path
  * left page is under the cover's lining until the cover is down, so the lining
  * has the same print on it (Notebook's `lining`).
  *
- * Two things fly from here. A cover is carried into its case study, and the
- * case study's opening board is carried home to it (PlateCarry). The
- * Playground's cover is what its page opens out of and closes back to
- * (PlaygroundWindow).
+ * A cover is carried into its case study, and the case study's opening board
+ * is carried home to it (PlateCarry).
  */
 export default function NotebookWorks(props: NotebookWorksProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -33,19 +30,6 @@ export default function NotebookWorks(props: NotebookWorksProps) {
     if (!cover) return;
     plateCarry.home(cover);
     return () => plateCarry.leave(cover);
-  }, []);
-
-  useEffect(() => {
-    const link = rootRef.current?.querySelector<HTMLElement>('[data-work="playground"]');
-    const cover = link?.querySelector<HTMLElement>('[data-cover]');
-    if (!link || !cover) return;
-    return playgroundWindow.register('/works', {
-      box() {
-        const r = cover.getBoundingClientRect();
-        return r.width ? { l: r.left, t: r.top, w: r.width, h: r.height } : null;
-      },
-      closed: () => link.focus({ preventScroll: true }),
-    });
   }, []);
 
   return (

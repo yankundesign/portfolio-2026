@@ -4,6 +4,7 @@ import seq from './SequenceBoard.module.css'
 import board from './ClothBoard.module.css'
 import credits from './Credits.module.css'
 import road from './RoadmapDrawing.module.css'
+import px from './PixelAndPropFigures.module.css'
 
 /**
  * Every kind of text in the notebook case studies, for the type panel
@@ -51,20 +52,21 @@ export const TYPE_ROLES: TypeRole[] = [
 
   { id: 'claim', name: 'Claim', group: 'Lines', sel: list(nb.claim), maxSize: 64 },
   { id: 'section', name: 'Section title', group: 'Lines', sel: list(nb.pairTitle), maxSize: 64 },
-  { id: 'quote', name: 'Quote', group: 'Lines', sel: list([nb.findingPhrase, 'p'], [nb.quote, 'p']), maxSize: 64 },
+  { id: 'quote', name: 'Quote', group: 'Lines', sel: list([nb.findingPhrase, 'p'], [nb.quote, 'p'], px.saidWords, px.says), maxSize: 64 },
   { id: 'result', name: 'Result', group: 'Lines', sel: list([fig.result, 'dt'], [nb.results, 'dd']), maxSize: 64 },
   { id: 'lesson', name: 'Lesson', group: 'Lines', sel: list(nb.lessonLine), maxSize: 64 },
   { id: 'stage', name: 'Stage title', group: 'Lines', sel: list(road.word, nb.stripWord), maxSize: 64 },
 
   { id: 'drawing', name: 'Drawing words', group: 'Small words', sel: list(fig.word, [fig.modelFlow, 'li']), maxSize: 40 },
   { id: 'step', name: 'Step names', group: 'Small words', sel: list(seq.word), maxSize: 40 },
+  { id: 'code', name: 'Terms in code', group: 'Small words', sel: list(px.saidTerm), maxSize: 40 },
   { id: 'items', name: 'Stage items', group: 'Small words', sel: list(road.items), maxSize: 40 },
 
   {
     id: 'reading',
     name: 'Reading text',
     group: 'Reading',
-    sel: list(nb.body, nb.lead, nb.entryText, nb.stripText, [nb.glanceItem, 'dd'], [fig.result, 'dd']),
+    sel: list(nb.body, nb.lead, nb.entryText, nb.stripText, [nb.glanceItem, 'dd'], [fig.result, 'dd'], px.gets),
     selOwnLeading: list([fig.ledger, 'li']),
     maxSize: 32,
     measured: true,
@@ -92,6 +94,7 @@ export const CASE_STUDIES = [
   { slug: 'control-hub-agentic', name: 'Control Hub Workflows', short: 'Workflows' },
   { slug: 'chai', name: 'Control Hub AI Assistant', short: 'Assistant' },
   { slug: 'ebb', name: 'Ebb', short: 'Ebb' },
+  { slug: 'pixel-and-prop', name: 'Pixel & Prop', short: 'Pixel & Prop' },
   { slug: 'sap-fieldglass', name: 'SAP Fieldglass', short: 'Fieldglass' },
 ] as const
 

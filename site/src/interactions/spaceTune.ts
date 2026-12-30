@@ -1,4 +1,5 @@
 import list from '../components/notebook/WorksList.module.css'
+import { WORKS } from '../data/works'
 
 /**
  * SpaceTune: what the spacing panel (?tune=space) does to the works page.
@@ -85,8 +86,9 @@ function load(): Store {
   return EMPTY
 }
 
-/** The list a reader sees: the one with all six (the lining has the left page's two). */
-const seen = () => document.querySelector(`.${list.works} [data-work="playground"]`)?.closest<HTMLElement>(`.${list.works}`) ?? null
+/** The list a reader sees: the one with all six (the lining has the left page's two), so the one with the last of them. */
+const LAST = WORKS[WORKS.length - 1].slug
+const seen = () => document.querySelector(`.${list.works} [data-work="${LAST}"]`)?.closest<HTMLElement>(`.${list.works}`) ?? null
 
 export class SpaceTune {
   private state: SpaceState = {

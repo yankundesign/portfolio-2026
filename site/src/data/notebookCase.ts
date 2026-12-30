@@ -1,7 +1,7 @@
 /**
  * Types shared by the notebook case-study layout (NotebookCase.tsx,
- * ClothBoard.tsx): Control Hub Workflows, the Control Hub AI Assistant, Ebb
- * and SAP Fieldglass.
+ * ClothBoard.tsx): Control Hub Workflows, the Control Hub AI Assistant, Ebb,
+ * Pixel & Prop and SAP Fieldglass.
  */
 
 /** One screen tipped onto a board. Sizes are the capture's own pixels. */
@@ -91,6 +91,8 @@ export interface Board {
    * mat (Smart Search, 1.0 → 2.0): a board around it is a second frame.
    */
   tone?: BoardTone;
+  /** Four sheets of one shape (Pixel & Prop): two by two on a phone, not one under the other. */
+  pairs?: boolean;
   /**
    * A whole page, read by scrolling (the Fieldglass homepages): the screen
    * takes the board's width, and the window's height no longer holds it back.
@@ -132,7 +134,7 @@ export interface CaseHeader {
 
 /**
  * Where a case study sits in the notebook: its number of the total
- * ("02 / 05"), and the project after it. Derived from the works page's
+ * ("02 / 06"), and the project after it. Derived from the works page's
  * contents, so reordering projects.ts renumbers every case study.
  */
 export function casePosition(slug: string, contents: readonly { slug: string; title: string; caption: string }[]) {

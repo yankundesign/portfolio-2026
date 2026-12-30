@@ -98,27 +98,22 @@ function Zao({ on, still }: CoverProps) {
   );
 }
 
-/** The playground's thinking states: six, and at rest it is planning. */
-const STATES = 6;
-const RESTS_ON = 1;
-const EACH_MS = 900;
+/** Its home page's cards, as they lie on a phone: a column, and the one the frame cuts. */
+const CARDS = [3, 4, 5, 6];
 
-function Playground({ on, still }: CoverProps) {
-  const [shown, setShown] = useState(RESTS_ON);
-  useEffect(() => {
-    if (!on) return;
-    const next = () => setShown((i) => (i + 1) % STATES);
-    const first = window.setTimeout(next, 120), rest = window.setInterval(next, EACH_MS);
-    return () => { window.clearTimeout(first); window.clearInterval(rest); setShown(RESTS_ON); };
-  }, [on]);
-  const states = still ? [RESTS_ON] : Array.from({ length: STATES }, (_, i) => i);
+function PixelAndProp({ on, still }: CoverProps) {
   return (
-    <Cover name="playground" on={on}>
-      <div className={styles.under} />
-      {states.map((i) => [
-        <img key={`card-${i}`} className={styles.card} src={at(`think-${i}`)} loading={lazy(still)} data-shown={i === shown || undefined} alt={i === RESTS_ON ? 'Thinking states: a small brushed character on a card, planning.' : ''} />,
-        <img key={`dock-${i}`} className={styles.dock} src={at(`dock-${i}`)} loading={lazy(still)} data-shown={i === shown || undefined} alt="" />,
-      ])}
+    <Cover name="pixel" on={on}>
+      {CARDS.map((card, n) => (
+        <img
+          key={card}
+          className={styles.win}
+          style={{ '--col': n % 2, '--row': Math.floor(n / 2) } as CSSProperties}
+          src={at(`pixel-${card}`)}
+          loading={lazy(still)}
+          alt={n === 0 ? 'Cards from Pixel & Prop, one for each term. In front, 003, transform-origin: a blue square turns around a pin at its corner.' : ''}
+        />
+      ))}
     </Cover>
   );
 }
@@ -127,9 +122,9 @@ const COVERS: Record<string, (props: CoverProps) => ReactNode> = {
   'control-hub-agentic': Workflows,
   chai: Assistant,
   ebb: Ebb,
-  'sap-fieldglass': Fieldglass,
   zao: Zao,
-  playground: Playground,
+  'pixel-and-prop': PixelAndProp,
+  'sap-fieldglass': Fieldglass,
 };
 
 /**

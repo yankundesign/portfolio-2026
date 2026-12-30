@@ -31,10 +31,10 @@ export interface PlaygroundRouteProps {
  * running. A wall, pictures first: a tile's caption is its name and one fact,
  * and everything else is one click in.
  *
- * It has two ways in, the works page's sixth cover and the homepage's fourth
- * line, and from either it opens as a window: the frame grows from the cover
- * to the page (PlaygroundPage). “← Works” and Esc close it back from the top
- * of the page. A direct visit, a phone and reduced motion get the page plainly.
+ * It opens from the homepage's fourth line, as a window: the frame grows from
+ * the hand of cards under it to the page (PlaygroundPage). “← Home” and Esc
+ * close it back from the top of the page. A direct visit, a phone and reduced
+ * motion get the page plainly.
  *
  * The pieces are driven by plain functions (interactions/playground/); each
  * tile's component is its markup and one effect.
@@ -51,10 +51,10 @@ export default function PlaygroundRoute({ over = false }: PlaygroundRouteProps) 
   const pageRef = useRef<PlaygroundPage | null>(null);
   const openedRef = useRef<{ close: () => void } | null>(null);
 
-  // Arrived from the homepage or the works page: back is back. A direct visit goes to the works page.
+  // Arrived from the homepage: back is back. A direct visit goes there.
   const left = useCallback(() => {
     if (from) navigate(-1);
-    else navigate('/works');
+    else navigate('/');
   }, [from, navigate]);
   const leftRef = useRef(left);
   useEffect(() => { leftRef.current = left; }, [left]);
@@ -111,11 +111,11 @@ export default function PlaygroundRoute({ over = false }: PlaygroundRouteProps) 
               <a
                 ref={backRef}
                 className="back-link mono"
-                href={from ?? '/works'}
-                aria-label={from === '/' ? 'Back to the homepage' : 'Back to Works'}
+                href="/"
+                aria-label="Back to the homepage"
                 onClick={leave}
               >
-                <i aria-hidden="true">←</i> <span>{from === '/' ? 'Home' : 'Works'}</span>
+                <i aria-hidden="true">←</i> <span>Home</span>
               </a>
               <span>Playground</span>
               <span>2025–2026</span>

@@ -1,0 +1,43 @@
+/*
+ * PixelAndPropFigures — the case study's own two drawings (Ways, Said) and its
+ * last line. They sit in a notebook case study's article and read its type and
+ * grid. Ink on paper: the one blue is the product's.
+ */
+
+/* ---- One request, said three ways: a ruled column each ---- */
+.ways { list-style: none; margin: clamp(2.25rem, 4vw, 3rem) 0 0; padding: 0; row-gap: 1.5rem; }
+.ways li { grid-column: span 4; }
+.says { margin: 0; font-family: var(--font-reading); font-size: var(--text-line); font-weight: var(--weight-line); line-height: 1.3; letter-spacing: -0.022em; white-space: nowrap; }
+.says code { font-family: var(--font-mono); font-size: 0.86em; font-weight: 400; letter-spacing: -0.04em; }
+.says[data-quote] { font-style: italic; text-indent: -0.42em; }
+.gets { margin: 0.35rem 0 0; font-family: var(--font-reading); font-size: var(--text-reading); font-weight: var(--weight-reading, 330); line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 899px) { .ways li { grid-column: 1 / -1; } .says[data-quote] { text-indent: 0; } }
+
+/* ---- Five complaints and the word for each ---- */
+.said { align-items: center; row-gap: 2rem; margin-top: var(--board-gap, clamp(2rem, 4vw, 3rem)); }
+.saidList { list-style: none; margin: 0; padding: 0; }
+.saidRow {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: baseline; width: 100%; padding: 1.15rem 0 1.2rem; border: 0; background: none;
+  color: var(--ink); text-align: left; cursor: pointer;
+}
+.saidRow::before, .saidRow::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: var(--ink-muted); }
+.saidRow::after { background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+.saidRow[data-now]::after { transform: none; }
+.saidRow[data-run]::after { animation: ink var(--dwell) linear both; }
+@keyframes ink { from { transform: scaleX(0); } to { transform: none; } }
+.saidWords { font-family: var(--font-reading); font-style: italic; font-size: var(--text-line); font-weight: var(--weight-line); line-height: 1.26; letter-spacing: -0.02em; text-indent: -0.42em; padding-left: 0.42em; }
+.saidTerm { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 400; letter-spacing: -0.02em; }
+.saidWords, .saidTerm { opacity: 0.68; transition: opacity 240ms var(--ease-out); }
+.saidRow[data-now] > *, .saidRow:hover > * { opacity: 1; }
+.saidRow:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+/* Stacked, the logo goes over the list: both are in view, and it is what the list is about. */
+@media (max-width: 899px) { .said > :last-child { order: -1; } }
+@media (min-width: 900px) { .saidList { padding-right: clamp(0rem, 2vw, 2rem); } }
+@media (max-width: 479px) { .saidRow { grid-template-columns: minmax(0, 1fr); row-gap: 0.35rem; } }
+
+/* ---- The last line, off from the board over it ---- */
+.close { align-items: first baseline; margin-top: clamp(4rem, 7vw, 5.5rem); }
+@media (max-width: 899px) { .close > :last-child { margin-top: 1rem; } }
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .saidRow[data-run]::after { animation: none; } }

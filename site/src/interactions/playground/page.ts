@@ -14,7 +14,7 @@ export interface PlaygroundPageOptions {
   edge: HTMLElement;
   /** The link that goes back; it takes the focus when the page was opened by keyboard. */
   back: HTMLElement;
-  /** The page lies over the homepage or the works page, and opened from something there. */
+  /** The page lies over the homepage, and opened from the hand there. */
   over: boolean;
   /** The page it was opened from. */
   from?: PlaygroundBase;
@@ -27,10 +27,9 @@ export interface PlaygroundPageOptions {
 /**
  * PlaygroundPage — the page as a window.
  *
- * One number, u: 0 is the cover on the works page (or the hand on the homepage), 1
- * is the window. The page lies over the page it came from, clipped to the
+ * One number, u: 0 is the hand of cards on the homepage, 1 is the window. The page lies over the page it came from, clipped to the
  * frame. As on the works page, the frame moves and the picture changes inside
- * it: the cover gives way to the page's paper before the frame has grown, then
+ * it: the hand gives way to the page's paper before the frame has grown, then
  * the frame's four edges move out to the window's. The page's ink comes in
  * once the frame is two thirds of the way; on the way back it goes first.
  *
@@ -87,7 +86,7 @@ export class PlaygroundPage {
   }
 
   /**
-   * “← Works”, or Esc. From the top of the page the window closes back to where
+   * “← Home”, or Esc. From the top of the page the window closes back to where
    * it opened from; further down, and wherever there is no window, the page
    * goes with a short cross-fade.
    */
