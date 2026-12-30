@@ -1289,23 +1289,6 @@
   --type-s: 1.125rem;
 }
 
-/* What is set large, at full size: the poster line 100px, a chapter's word and
-   the next project 60px, the title's line 24px. The title (--type-xl, 156px)
-   and a big number (--type-l, 68px) keep the scale's own. On a phone all of
-   them are the scale's. */
-.even .subtitle {
-  font-size: 1.5rem;
-}
-
-.even .markWord,
-.even .nextTitle {
-  font-size: clamp(2.5rem, 4.06vw, 3.75rem);
-}
-
-.even .posterPhrase p {
-  font-size: clamp(3.5rem, 6.8vw, 6.25rem);
-}
-
 .even .lead {
   font-size: var(--text-reading);
   line-height: var(--leading-reading);
@@ -1388,19 +1371,19 @@
   border-top: 0;
 }
 
-/* ==== Geist for the lines (all four case studies) ====================
-   `data-face="geist"` on the article. Fraunces is kept for what is set large:
-   the title and its line, the chapter words, the poster line, a big number,
-   the next project. Every other line is Geist, quotes too, at one size (22px)
-   and one weight (360); a quote is its italic. What is read is 16px at 330, on
-   24px. The words in the drawings and under the steps are the reading size at
-   400 (CaseFigures.module.css, SequenceBoard.module.css,
-   RoadmapDrawing.module.css). Mono is 300 throughout.
+/* ==== Geist (all four case studies) ==================================
+   `data-face="geist"` on the article. Fraunces is the project's title, and
+   nothing else on the page. Every line is Geist, quotes too, at one size (22px)
+   and one weight (360); a quote is its italic. What is set large is Geist as
+   well: the chapter words and the next project, the poster line, a big number.
+   What is read is 16px at 330, on 24px. The words in the drawings and under the
+   steps are the reading size at 400 (CaseFigures.module.css,
+   SequenceBoard.module.css, RoadmapDrawing.module.css). Mono is 300 throughout.
 
-   Asked for on 2026-12-21; the sizes and weights are Yankun's, set in the type
-   panel (?tune=type). The About page shares these pieces and keeps Fraunces,
-   and the tokens' own values. */
-
+   Asked for on 2026-12-21, for the lines; those sizes and weights are Yankun's,
+   set in the type panel (?tune=type). On 2026-12-30 the rest followed, all but
+   the title. The About page shares these pieces and keeps Fraunces, and the
+   tokens' own values. */
 .article:global([data-face='geist']) {
   --text-line: 1.375rem;
   --weight-line: 360;
@@ -1437,6 +1420,55 @@
   font-style: italic;
   line-height: 1.26;
   letter-spacing: -0.02em;
+}
+
+/* The title's line is a line like any other, on the title's baseline. */
+:global([data-face='geist']) .subtitle {
+  bottom: 0.6rem;
+  font-family: var(--font-reading);
+  font-style: normal;
+  font-size: var(--text-line);
+  font-weight: var(--weight-line);
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  font-variation-settings: normal;
+}
+
+/* What is set large. Geist is wider and heavier than Fraunces at one size, so
+   each is about seven tenths of what it was in Fraunces, and the bigger it is,
+   the lighter and tighter. */
+:global([data-face='geist']) .markWord,
+:global([data-face='geist']) .nextTitle {
+  font-family: var(--font-reading);
+  font-style: normal;
+  font-size: clamp(2rem, 2.8vw, 2.5rem);
+  font-weight: var(--weight-line);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-variation-settings: normal;
+}
+
+:global([data-face='geist']) .figure dt {
+  font-family: var(--font-reading);
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  font-weight: 330;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variation-settings: normal;
+}
+
+/* A quote, in the italic. As a result (.posterSpread) it is a figure, upright. */
+:global([data-face='geist']) .posterPhrase p {
+  font-family: var(--font-reading);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-variation-settings: normal;
+}
+
+:global([data-face='geist']) .posterSpread .posterPhrase p {
+  font-style: normal;
 }
 
 /* One of a chapter's numbered parts (the brief's four): more room over it

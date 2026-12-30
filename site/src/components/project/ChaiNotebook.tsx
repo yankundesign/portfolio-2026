@@ -44,8 +44,8 @@ const workflows = casePosition(roadmapNext.slug, contents);
  * whole spread.
  *
  * It takes the even setting (`.even`), as Workflows does: one size for every
- * line on the left page, one for the right, no rules over blocks. Its lines
- * are Geist (`data-face`): Fraunces is kept for what is set large.
+ * line on the left page, one for the right, no rules over blocks. It is
+ * set in Geist (`data-face`): Fraunces is the title only.
  *
  * The chapters follow CHAI's own roadmap (find, understand, fix), drawn in
  * ink in the first chapter; each job in the drawing links to its chapter.

@@ -47,10 +47,10 @@
   --font-mono-geist: 'Geist Mono', var(--font-mono);
   /* Reading face: the case studies' running prose (2026-12-06). Geist, to one
    * spec: weight 330 at 16px on 28.5px; the case studies set it on 24px
-   * (NotebookCase.module.css). Fraunces keeps every title, claim and
-   * quote there, and on the About page; the CV keeps Fraunces for body
-   * too, and the homepage's few lines about Yankun are Geist, as an aside. The
-   * works page sets an open row's summary and its captions in it.
+   * (NotebookCase.module.css). Fraunces is only the title there; the
+   * About page keeps it for claims and quotes too, and the CV for body. The
+   * homepage's few lines about Yankun are Geist, as an aside, and so are all
+   * the words on the works page.
    * --measure-reading caps a line at about 70 characters (Geist averages
    * 0.45em a character). Asides are margin notes and other short-line text:
    * a narrow column takes tighter leading and a little more weight. */
@@ -64,10 +64,9 @@
   --text-aside: 0.9375rem;         /* 15px */
   --leading-aside: 1.6;            /* 24px */
   --weight-aside: 350;
-  /* A line set in Geist: a claim, a section's title, a tile's name. Where a page
-   * keeps Fraunces for what is set large (data-face='geist' on a case study,
-   * and the playground). 24px on a desktop, 22px on a phone; a case study has
-   * its own, 22px at 360. */
+  /* A line set in Geist: a claim, a section's title, a tile's name (the case
+   * studies, by data-face='geist', and the playground). 24px on a desktop,
+   * 22px on a phone; a case study has its own, 22px at 360. */
   --text-line: clamp(1.375rem, 1.125rem + 0.5vw, 1.5rem);
   --weight-line: 400;
   /* Small words in Geist: a drawing's labels, the names under its steps. */

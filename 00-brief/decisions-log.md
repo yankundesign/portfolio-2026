@@ -4,6 +4,18 @@ Track design and build decisions as they're made.
 
 ---
 
+## 2026-12-30 · Case studies: the serif is the title, and nothing else
+
+**Decision:** On the four case studies Fraunces is the project's title only. The title's line, the chapter words, the big numbers, the poster line and the next project are Geist, as the claims and quotes have been since December 21. Geist is wider and heavier at one size, so what is set large is about seven tenths of its old size: chapter words and the next project 40px (were 58), numbers 48px (were 66), the poster line 72px (was 98), in a 1440px window. “Should we pause?” keeps an italic, since it is a quote; “3% → 18%” and “1,000+” are upright.
+
+**Why:** Yankun asked for less serif, first on the Pixel & Prop prototype, then on all four. The title is now the one display moment on each page.
+
+**Unchanged:** the homepage, the works page, About, the playground, the CV, and the older case study layouts (`?v=3`).
+
+**Source:** the end of the Geist section in `site/src/components/project/NotebookCase.module.css`.
+
+---
+
 ## 2026-12-29 · Works: quieter grounds behind the covers
 
 **Decision:** "Hushed". Behind each cover's screen, the ground keeps its project's hue and its light and dark, with 38% of the colour it had. Ebb's watercolour keeps about half of its colour, since it had the least to lose, and ZAO's stone was already this quiet and is as it was. Measured beside the screens, the six together have 44% of the colour they had. The shadows under the screens on the Workflows, AI Assistant and SAP Fieldglass covers are a little lighter to suit. The screens are untouched.

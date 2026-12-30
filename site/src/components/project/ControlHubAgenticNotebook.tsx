@@ -37,8 +37,7 @@ const beatNumber = (n: number) => `${String(n).padStart(2, '0')} / ${String(brie
  * layout, v5. Shared pieces and styles: NotebookCase.tsx and
  * NotebookCase.module.css; this page takes their even setting (`.even`): one
  * size for every line on the left page, one for the right, no rules over
- * blocks. Its lines are Geist (`data-face`): Fraunces is kept for what is set
- * large.
+ * blocks. It is set in Geist (`data-face`): Fraunces is the title only.
  *
  * The story follows the December 2026 deck, and shows the work more than it
  * tells it:

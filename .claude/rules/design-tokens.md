@@ -33,10 +33,11 @@ Only two colors (ink + paper). No grays, no accent colors. If a third color feel
 | Homepage: the line under the name | Geist Mono (`--font-mono-geist`) | 400 | 14px / 24px |
 | The notebook's cover: title, years | Geist | 400, 300 | 4.24% and 2.88% of the cover's width (18px and 12px at 1440 × 900); 1.25 times that at 900px and under (`--type` in `FieldCover.module.css`), tracking -0.015em and 0.01em |
 | Homepage: the index | Fraunces | 350 | 16px; its marks Geist Mono, 11px, tracked 0.12em |
-| Case-study chapter word, next project | Fraunces | 300i, 300 | 60px (40px on a phone), tracking -0.025em |
-| Case-study poster line | Fraunces | 300i | 100px (56px on a phone), lh 0.95, tracking -0.04em |
-| Case-study title's line | Fraunces | 300i | 24px, lh 1.15 |
-| Case studies: a line (claim, section title, result, lesson, stage) | Geist | 360 (`--weight-line`) | 22px (`--text-line`), lh 1.22, tracking -0.022em |
+| Case studies: the title (the only Fraunces on the page) | Fraunces | 300, 300i | `--type-xl`, 153px at 1440 (56px on a phone), lh 0.92, tracking -0.045em |
+| Case-study chapter word, next project | Geist | 360 | 40px (32px on a phone), lh 1.05, tracking -0.035em |
+| Case-study big number | Geist | 330 | 48px (36px on a phone), lh 1, tracking -0.04em |
+| Case-study poster line | Geist | 300 (300i when it is a quote) | 72px (40px on a phone), lh 1.02, tracking -0.045em |
+| Case studies: a line (the title's line, claim, section title, result, lesson, stage) | Geist | 360 (`--weight-line`) | 22px (`--text-line`), lh 1.22, tracking -0.022em |
 | Case studies: a quote | Geist | 360i | 22px (`--text-line`), lh 1.26, tracking -0.02em |
 | Playground: an opened tile's title | Geist | 400 | 24px (22px on a phone), lh 1.22, tracking -0.022em |
 | Case studies and playground: small words (steps, drawing labels, tile names) | Geist | 400 (`--weight-word`; 540 for the scene that is playing) | 16px |
